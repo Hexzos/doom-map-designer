@@ -11,7 +11,7 @@ sys.path.insert(0, str(SRC_DIR))
 from dmd.core.level import Level
 from dmd.core.project import Project
 from dmd.exporters.doom3_map_exporter import Doom3MapExporter
-from dmd.objects.corridor import Corridor
+from dmd.objects.corridor import connect_rooms_with_corridor
 from dmd.objects.room import Room
 
 
@@ -44,13 +44,14 @@ def main():
         ceiling_thickness=16,
     )
 
-    corridor = Corridor.between_rooms(
+    corridor = connect_rooms_with_corridor(
         name="corridor_a",
         room_a=room_a,
         room_b=room_b,
         width=192,
         height=192,
         orientation="x",
+        level=level,
     )
 
     level.add_room(room_a)
@@ -65,7 +66,7 @@ def main():
         PROJECT_ROOT
         / "examples"
         / "generated"
-        / "dmd_m2_room_to_room_corridor.map",
+        / "dmd_m2_connectors.map",
     )
 
     print("Doom 3 MAP generated:")

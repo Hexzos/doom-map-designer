@@ -117,8 +117,30 @@ An axis-aligned Corridor can also be placed automatically between two Rooms.
 The placement uses the facing exterior Room-wall boundaries, centers the
 Corridor within the shared transverse interior range, and calculates its
 length from the Room positions. Such a Corridor is Open/Open and touches both
-Room shells precisely. Room walls remain intact, so this is a spatial contact
-rather than a navigable Opening; wall cutting belongs to a later milestone.
+Room shells precisely. The placement-only API can preserve intact walls, while
+the structural connection API also creates the matching Room Openings.
+
+Room walls now support one rectangular Opening per affected wall. An Opening
+is defined in wall-local horizontal coordinates and world Z, and the wall is
+generated directly as positive Left, Right, Top, and (when elevated) Bottom
+fragments around it. Room-to-Room Corridor connections create aligned Openings
+on both facing walls, producing a navigable structural passage. The generic
+Opening model is intended to support future Doors, Windows, and Vents, but
+those systems are not implemented.
+
+Connectors and Connections provide the logical model behind this geometry:
+
+- a **Connector** is a world-space connection interface owned by a Room or
+  Corridor, with a position, facing normal, usable width, and usable height;
+- a **Connection** is an exclusive validated relationship between two aligned,
+  equally sized Connectors with opposing normals;
+- an **Opening** is the physical absence and reconstruction of Wall geometry;
+- a **Corridor** is the architectural space joining regions.
+
+Corridors expose persistent Start and End Connectors, Rooms may own multiple
+wall Connectors, and Levels can retain Connections. These are internal DMD
+semantics and do not create Doom entities. Doors and visportals may later be
+associated with a Connection, but neither is implemented.
 
 ### Floor
 

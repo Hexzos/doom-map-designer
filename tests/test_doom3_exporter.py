@@ -11,7 +11,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from dmd.core.project import Project
 from dmd.core.level import Level
 from dmd.exporters.doom3_map_exporter import Doom3MapExporter
-from dmd.objects.corridor import Corridor
+from dmd.objects.corridor import Corridor, connect_rooms_with_corridor
 from dmd.objects.room import Room
 
 
@@ -138,3 +138,26 @@ def test_export_room_to_room_corridor_level(tmp_path: Path):
     assert "// primitive 0" in map_text
     assert "// primitive 15" in map_text
     assert "// primitive 16" not in map_text
+
+
+def test_export_room_connection_with_openings(tmp_path: Path):
+    room_a = make_room("room_a")
+    room_b = make_room("room_b", x=1120)
+    corridor = connect_rooms_with_corridor(
+        "corridor_a_b", room_a, room_b, 192, 192, orientation="x",
+    )
+    level = Level(
+        name="M2.3",
+        rooms=[room_a, room_b],
+        corridors=[corridor],
+    )
+
+    output_path = Doom3MapExporter().export_project(
+        Project(name="M2.3", levels=[level]),
+        tmp_path / "openings.map",
+    )
+    map_text = output_path.read_text(encoding="utf-8")
+
+    assert map_text.count("brushDef3") == 20
+    assert "// primitive 19" in map_text
+    assert "// primitive 20" not in map_text

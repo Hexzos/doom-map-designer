@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from dmd.core.config import (
     DEFAULT_CEILING_THICKNESS,
@@ -9,6 +9,12 @@ from dmd.core.extrusion import ExtrusionDefinition
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Bounds2D, Brush, create_box_brush
 from dmd.core.shell import StructuralShell
+from dmd.objects.connector import Connector
+from dmd.objects.opening import (
+    Opening,
+    WallSide,
+    split_wall_around_opening,
+)
 
 
 @dataclass
@@ -28,6 +34,28 @@ class Room:
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
 
     material: str = "_emptyname"
+    openings: dict[WallSide, list[Opening]] = field(default_factory=dict)
+    connectors: list[Connector] = field(default_factory=list)
+
+    def add_connector(self, connector: Connector) -> None:
+        if connector.owner is not self:
+            raise ValueError("Connector owner must be this Room")
+        self.connectors.append(connector)
+
+    def add_wall_opening(self, wall: WallSide, opening: Opening) -> None:
+        """Attach a validated rectangular Opening to one Room wall."""
+        self.validate_wall_opening(wall, opening)
+        self.openings.setdefault(wall, []).append(opening)
+
+    def validate_wall_opening(self, wall: WallSide, opening: Opening) -> None:
+        """Validate an Opening without changing the Room."""
+        wall_length = self.depth if wall in (WallSide.WEST, WallSide.EAST) else self.width
+        if opening.offset < 0 or opening.offset + opening.width > wall_length:
+            raise ValueError("Opening extends outside Room wall range")
+        if opening.bottom_z < self.z:
+            raise ValueError("Opening bottom is below Room wall range")
+        if opening.top_z > self.z + self.height:
+            raise ValueError("Opening top exceeds Room wall height")
 
     @property
     def interior_bounds(self) -> Bounds2D:
@@ -108,57 +136,79 @@ class Room:
             )
         ]
 
-        # West wall
-        wall_brushes = [
-            create_box_brush(
-                x0 - wt,
-                y0 - wt,
-                z0,
-                x0,
-                y1 + wt,
-                z1,
-                self.material,
-            ),
-
-        # East wall
-            create_box_brush(
-                x1,
-                y0 - wt,
-                z0,
-                x1 + wt,
-                y1 + wt,
-                z1,
-                self.material,
-            ),
-
-        # South wall
-            create_box_brush(
-                x0,
-                y0 - wt,
-                z0,
-                x1,
-                y0,
-                z1,
-                self.material,
-            ),
-
-        # North wall
-            create_box_brush(
-                x0,
-                y1,
-                z0,
-                x1,
-                y1 + wt,
-                z1,
-                self.material,
-            ),
-        ]
+        wall_brushes = []
+        for side in WallSide:
+            wall_brushes.extend(self._generate_wall_brushes(side))
 
         return StructuralShell(
             floor_brushes=floor_brushes,
             wall_brushes=wall_brushes,
             ceiling_brushes=ceiling_brushes,
         )
+
+    def _generate_wall_brushes(self, side: WallSide) -> list[Brush]:
+        openings = self.openings.get(side, [])
+        if len(openings) > 1:
+            raise ValueError("Multiple openings on one wall are not supported yet")
+
+        x0 = self.x
+        x1 = self.x + self.width
+        y0 = self.y
+        y1 = self.y + self.depth
+        z0 = self.z
+        z1 = self.z + self.height
+        wt = self.wall_thickness
+
+        if not openings:
+            bounds = {
+                WallSide.WEST: (x0 - wt, y0 - wt, x0, y1 + wt),
+                WallSide.EAST: (x1, y0 - wt, x1 + wt, y1 + wt),
+                WallSide.SOUTH: (x0, y0 - wt, x1, y0),
+                WallSide.NORTH: (x0, y1, x1, y1 + wt),
+            }[side]
+            min_x, min_y, max_x, max_y = bounds
+            return [create_box_brush(
+                min_x, min_y, z0, max_x, max_y, z1, self.material,
+            )]
+
+        opening = openings[0]
+        vertical_wall = side in (WallSide.WEST, WallSide.EAST)
+        wall_min_u = (y0 - wt) if vertical_wall else x0
+        wall_max_u = (y1 + wt) if vertical_wall else x1
+        interior_start_u = y0 if vertical_wall else x0
+        fragments = split_wall_around_opening(
+            wall_min_u,
+            wall_max_u,
+            z0,
+            z1,
+            interior_start_u + opening.offset,
+            opening,
+        )
+
+        brushes = []
+        for fragment in fragments:
+            if side is WallSide.WEST:
+                bounds = (
+                    x0 - wt, fragment.min_u, fragment.min_z,
+                    x0, fragment.max_u, fragment.max_z,
+                )
+            elif side is WallSide.EAST:
+                bounds = (
+                    x1, fragment.min_u, fragment.min_z,
+                    x1 + wt, fragment.max_u, fragment.max_z,
+                )
+            elif side is WallSide.SOUTH:
+                bounds = (
+                    fragment.min_u, y0 - wt, fragment.min_z,
+                    fragment.max_u, y0, fragment.max_z,
+                )
+            else:
+                bounds = (
+                    fragment.min_u, y1, fragment.min_z,
+                    fragment.max_u, y1 + wt, fragment.max_z,
+                )
+            brushes.append(create_box_brush(*bounds, self.material))
+        return brushes
 
     def generate_brushes(self) -> list[Brush]:
         """Generate the room shell as a flat M0-compatible brush list."""

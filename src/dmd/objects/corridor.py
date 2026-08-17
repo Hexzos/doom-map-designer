@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 from typing import TYPE_CHECKING
 
@@ -11,6 +11,7 @@ from dmd.core.extrusion import ExtrusionDefinition
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Brush, create_box_brush
 from dmd.core.shell import StructuralShell
+from dmd.objects.connector import Connector, Point3D, Vector3D
 
 if TYPE_CHECKING:
     from dmd.objects.room import Room
@@ -40,10 +41,49 @@ class Corridor:
     end_cap: bool = False
     material: str = "_emptyname"
     orientation: Literal["x", "y"] = "y"
+    start_connector: Connector = field(init=False)
+    end_connector: Connector = field(init=False)
 
     def __post_init__(self) -> None:
         if self.orientation not in ("x", "y"):
             raise ValueError("Corridor orientation must be 'x' or 'y'")
+        self._create_endpoint_connectors()
+
+    def _create_endpoint_connectors(self) -> None:
+        center_z = self.z + self.height / 2
+        if self.orientation == "x":
+            start_position = Point3D(self.x, self.y + self.width / 2, center_z)
+            end_position = Point3D(
+                self.x + self.length, self.y + self.width / 2, center_z,
+            )
+            start_normal = Vector3D(-1, 0, 0)
+            end_normal = Vector3D(1, 0, 0)
+        else:
+            start_position = Point3D(self.x + self.width / 2, self.y, center_z)
+            end_position = Point3D(
+                self.x + self.width / 2, self.y + self.length, center_z,
+            )
+            start_normal = Vector3D(0, -1, 0)
+            end_normal = Vector3D(0, 1, 0)
+
+        self.start_connector = Connector(
+            id=f"{self.name}_start",
+            owner=self,
+            position=start_position,
+            normal=start_normal,
+            width=self.width,
+            height=self.height,
+            endpoint_role="start",
+        )
+        self.end_connector = Connector(
+            id=f"{self.name}_end",
+            owner=self,
+            position=end_position,
+            normal=end_normal,
+            width=self.width,
+            height=self.height,
+            endpoint_role="end",
+        )
 
     @classmethod
     def between_rooms(
@@ -222,3 +262,86 @@ class Corridor:
 
     def generate_brushes(self) -> list[Brush]:
         return self.generate_shell().generate_brushes()
+
+
+def connect_rooms_with_corridor(
+    name: str,
+    room_a: "Room",
+    room_b: "Room",
+    width: float,
+    height: float,
+    orientation: Literal["x", "y"],
+    level=None,
+    **kwargs,
+) -> Corridor:
+    """Create an open Corridor and matching openings in both Rooms."""
+    from dmd.core.connection import Connection
+    from dmd.objects.opening import Opening, WallSide
+
+    corridor = Corridor.between_rooms(
+        name,
+        room_a,
+        room_b,
+        width,
+        height,
+        orientation,
+        **kwargs,
+    )
+    if orientation == "x":
+        room_a_side = WallSide.EAST
+        room_b_side = WallSide.WEST
+        room_a_offset = corridor.y - room_a.y
+        room_b_offset = corridor.y - room_b.y
+        room_a_normal = Vector3D(1, 0, 0)
+        room_b_normal = Vector3D(-1, 0, 0)
+    else:
+        room_a_side = WallSide.NORTH
+        room_b_side = WallSide.SOUTH
+        room_a_offset = corridor.x - room_a.x
+        room_b_offset = corridor.x - room_b.x
+        room_a_normal = Vector3D(0, 1, 0)
+        room_b_normal = Vector3D(0, -1, 0)
+
+    room_a_connector = Connector(
+        id=f"{name}_room_a",
+        owner=room_a,
+        position=corridor.start_connector.position,
+        normal=room_a_normal,
+        width=corridor.start_connector.width,
+        height=corridor.start_connector.height,
+    )
+    room_b_connector = Connector(
+        id=f"{name}_room_b",
+        owner=room_b,
+        position=corridor.end_connector.position,
+        normal=room_b_normal,
+        width=corridor.end_connector.width,
+        height=corridor.end_connector.height,
+    )
+
+    opening_a = Opening(
+        name=f"{name}_start",
+        offset=room_a_offset,
+        width=room_a_connector.width,
+        bottom_z=room_a_connector.position.z - room_a_connector.height / 2,
+        height=room_a_connector.height,
+    )
+    opening_b = Opening(
+        name=f"{name}_end",
+        offset=room_b_offset,
+        width=room_b_connector.width,
+        bottom_z=room_b_connector.position.z - room_b_connector.height / 2,
+        height=room_b_connector.height,
+    )
+    room_a.validate_wall_opening(room_a_side, opening_a)
+    room_b.validate_wall_opening(room_b_side, opening_b)
+    connection_a = Connection(room_a_connector, corridor.start_connector)
+    connection_b = Connection(corridor.end_connector, room_b_connector)
+    room_a.add_connector(room_a_connector)
+    room_b.add_connector(room_b_connector)
+    room_a.add_wall_opening(room_a_side, opening_a)
+    room_b.add_wall_opening(room_b_side, opening_b)
+    if level is not None:
+        level.add_connection(connection_a)
+        level.add_connection(connection_b)
+    return corridor

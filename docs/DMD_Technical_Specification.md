@@ -30,6 +30,26 @@ Geometry 2D -> Footprint -> Extrusion -> Hollow shell -> Brushes -> Doom 3 MAP
 The Doom 3 exporter serializes resolved brushes and entities only; it does not
 construct architectural geometry.
 
+## Connections and structural openings
+
+A `Connector` is a logical, world-space interface owned by an architectural
+object. It records position, facing normal, usable passage width and height,
+and connection state. Corridors expose persistent Start and End Connectors;
+Rooms may own multiple wall Connectors.
+
+A `Connection` is the logical relationship between two compatible Connectors.
+It requires coincident positions, equal dimensions, opposing normals, and
+available endpoints. Levels retain these relationships without exporting them
+as Doom entities.
+
+An `Opening` is different: it is the physical absence and reconstruction of
+part of a Wall. Room-to-Room Corridor connections derive Opening dimensions
+from their Connectors, then generate positive wall fragments around the
+passage. A `Corridor` remains the architectural space between regions.
+
+Doors and visportals may later be associated with Connections and Openings,
+but neither system is currently implemented.
+
 ## Future SVG interpretation
 
 TODO: closed valid SVG geometry becomes a `ClosedArea`, then a hollow shell.
