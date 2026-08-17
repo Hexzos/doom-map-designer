@@ -1,0 +1,401 @@
+# Doom Map Designer
+
+Doom Map Designer (DMD) is an open-source level-design and blockout tool
+initially focused on Doom 3, id Tech 4, DoomEdit, and dhewm3.
+
+DMD adds an architectural design layer before traditional 3D level editing. A
+designer creates the main layout as 2D vector geometry; DMD interprets that
+geometry, applies vertical information along the Z axis, generates volumetric
+id Tech 4 brush geometry, and exports an editable `.map`. The result can then be
+refined in DoomEdit or another compatible id Tech 4 editor.
+
+DMD is a companion to DoomEdit, not a replacement for it.
+
+## Workflow
+
+```text
+2D Vector Layout
+        ↓
+Doom Map Designer
+        ↓
+2D Geometry Interpretation
+        ↓
+Z-Axis Extrusion
+        ↓
+3D Structural Geometry
+        ↓
+id Tech 4 Brushes
+        ↓
+Doom 3 .map
+        ↓
+DoomEdit / compatible editor
+        ↓
+Detailed Level Design
+```
+
+The goal is to let designers concentrate first on layout, scale, navigation,
+connectivity, spatial organization, and vertical relationships instead of
+manually constructing every initial brush in a 3D editor.
+
+## 2D Vector Philosophy
+
+DMD is designed around vector geometry viewed primarily from above:
+
+```text
+X = horizontal axis
+Y = horizontal axis
+Z = vertical axis generated or configured by DMD
+```
+
+SVG is planned as the primary vector interchange format. A future importer is
+intended to accept valid SVG layouts from applications such as Inkscape, Adobe
+Illustrator, Affinity Designer, and other SVG-capable vector tools. SVG import
+is not implemented yet.
+
+## Footprints, Extrusion, and Editable Geometry
+
+DMD performs a controlled architectural extrusion of 2D geometry:
+
+```text
+SVG / 2D Geometry
+        ↓
+Footprint XY
+        ↓
+Extrusion Definition
+        ↓
+Z Height
+        ↓
+Structural Shell
+        ↓
+Floor + Walls + Ceiling
+        ↓
+Brush Geometry
+        ↓
+.map
+```
+
+The generated result remains normal id Tech 4 brush geometry and can be edited
+after export.
+
+Navigable spaces such as Rooms and future Corridors are modeled as hollow
+structural shells:
+
+```text
+Room
+├── Floor
+├── Walls
+└── Ceiling
+```
+
+These elements remain semantically distinct inside DMD even when all of them
+are ultimately serialized as brushes. This distinction will support different
+materials, openings, doors, vents, templates, validation rules, SVG metadata,
+and geometry-processing behavior.
+
+### Floor
+
+`Floor` is the physical lower structural surface of a space. It does not mean
+an architectural level or storey. Its current default thickness is 16 Doom
+units.
+
+### Wall
+
+`Wall` represents vertical structural geometry. The model associates a Wall
+with a 2D edge so future geometry generation can support diagonal walls,
+irregular rooms, polygons, curve approximations, and imported SVG geometry—not
+only North/South/East/West rectangular walls.
+
+### Ceiling
+
+`Ceiling` is the physical upper structural surface. Although Floor and Ceiling
+may use similar brush geometry, they remain separate semantic concepts.
+
+## Project, Level, and Deck
+
+The conceptual hierarchy is:
+
+```text
+Project
+│
+├── Level
+│   ├── Decks
+│   ├── Objects
+│   │   ├── Rooms
+│   │   ├── Corridors
+│   │   ├── Walls
+│   │   ├── Openings
+│   │   └── Other geometry
+│   └── Generated Geometry
+│
+└── Level
+```
+
+- **Project** represents a complete DMD project, mod, campaign, or map
+  collection. The current model can contain Levels and retains direct Room
+  ownership for compatibility with the initial milestones.
+- **Level** represents a single map and is intended to become the logical unit
+  exported as an id Tech 4 `.map`.
+- **Deck** is a logical vertical section of a Level. It organizes elevation; it
+  is not physical geometry.
+
+In short, `Deck != Floor`. A Deck currently stores a `base_z`, while full
+object-to-Deck elevation resolution is planned:
+
+```text
+Deck 1: base_z = 384
+
+Room A: z_offset = 0  → effective_z = 384
+Room B: z_offset = 64 → effective_z = 448
+```
+
+## Geometry Interpretation
+
+Topology alone will not determine the meaning of imported geometry. The
+planned model distinguishes hollow spaces, solid volumes, and open wall paths:
+
+```text
+2D Geometry
+│
+├── Closed Shape
+│   ├── Hollow Space
+│   │   ├── Room
+│   │   ├── Corridor
+│   │   └── Chamber
+│   └── Solid Volume
+│       ├── Pillar
+│       ├── Platform
+│       ├── Structural Block
+│       └── Other solid geometry
+│
+└── Open Path
+    └── Wall Geometry
+```
+
+Solid-volume extrusion and generic SVG topology interpretation are not yet
+implemented.
+
+A closed valid shape may eventually represent an extrudable area, but DMD must
+first determine whether the intended operation is Hollow, Solid, or something
+else. An open path must not automatically become a Room; it is intended to
+become a `WallPath` that produces Wall geometry. Invalid or ambiguous geometry
+should enter a validation or missing-data workflow instead of being guessed
+aggressively.
+
+## SVG Metadata Philosophy
+
+Future SVG files may carry optional DMD-specific metadata such as:
+
+```xml
+data-dmd-type="room"
+data-dmd-name="Control Room"
+
+data-dmd-deck="1"
+data-dmd-z="0"
+data-dmd-z-offset="64"
+data-dmd-height="256"
+
+data-dmd-wall-thickness="16"
+data-dmd-floor-thickness="16"
+data-dmd-ceiling-thickness="16"
+```
+
+These names illustrate the intended format; the SVG metadata specification is
+still subject to change.
+
+```text
+More useful metadata
+        ↓
+Less interpretation required
+        ↓
+More automatic import
+```
+
+When required information is absent, the planned application should group
+missing properties into one review workflow rather than display a separate
+popup for every field.
+
+## Grid and Convexity
+
+The current design default is a 16-Doom-unit grid. Generated structural
+geometry is intended to snap to the project grid so subsequent DoomEdit work is
+predictable. The default exists as shared configuration, but user-configurable
+grid handling and SVG snapping are not implemented yet.
+
+id Tech 4 brushes are convex. Arbitrary concave footprints will therefore need
+future decomposition:
+
+```text
+Convex Footprint
+        ↓
+Simple Brush Geometry
+
+Concave Footprint
+        ↓
+Convex Decomposition
+        ↓
+Multiple Brushes
+```
+
+Concave decomposition is a planned geometry system, not a current feature.
+
+## Current Technical Target
+
+```text
+Game: Doom 3
+Engine: id Tech 4
+MAP format: Version 2
+Brush format: brushDef3
+Primary editor: DoomEdit
+Development/testing source port: dhewm3
+```
+
+Doom 3 is the only current target. Support for other Doom games, id Tech 4
+games, or engines may be considered later but is outside the present scope.
+
+## Current Development Status
+
+Implemented and tested in the current codebase:
+
+- rectangular Room generation;
+- hollow Room shells containing Floor, four Walls, and Ceiling;
+- explicit structural roles for Floor, Wall, and Ceiling;
+- rectangular footprints and extrusion definitions;
+- Project, Level, and Deck base models;
+- multiple Rooms aggregated into one brush collection;
+- Doom 3 `Version 2` and `brushDef3` serialization;
+- a single `worldspawn` containing continuously indexed brushes;
+- basic `info_player_start` and light export.
+
+The initial generated Room and the two-Room test map have been opened and
+visually validated in DoomEdit. The current two-Room example is available at
+`examples/generated/dmd_m1_two_rooms.map`.
+
+## What DMD Is
+
+DMD aims to become:
+
+- a 2D-to-3D level blockout tool;
+- a vector-based architectural designer;
+- an id Tech 4 `.map` generator;
+- a DoomEdit companion tool;
+- a rapid spatial prototyping tool;
+- a way to reduce repetitive early brush construction.
+
+## What DMD Is Not
+
+DMD is not intended to replace DoomEdit or another compatible id Tech 4
+editor. Final materials, detailed brush work, patch meshes, lighting, entity
+placement, gameplay scripting, AI setup, GUIs, models, effects, optimization,
+and final polish remain editor-side work.
+
+```text
+DMD
+ ↓
+Architectural Blockout
+ ↓
+Export .map
+ ↓
+DoomEdit
+ ↓
+Detailed Level Development
+```
+
+## Planned Development
+
+Planned work is separate from the implemented functionality above. The general
+direction is:
+
+```text
+Level Model
+    ↓
+Multiple Rooms
+    ↓
+Corridors
+    ↓
+Connectors / Openings
+    ↓
+Decks / Vertical Layout
+    ↓
+Generic 2D Footprints
+    ↓
+Extrusion Architecture
+    ↓
+Hollow / Solid Geometry
+    ↓
+SVG Import
+    ↓
+Curved Geometry
+    ↓
+Validation
+    ↓
+Leak Detection Assistance
+    ↓
+Desktop UI
+```
+
+Some base models near the beginning of this sequence already exist, but their
+full editing and import workflows do not.
+
+Leak detection is planned as assistance, not as a guarantee that generated
+maps are leak-free. Future validation may identify open or incomplete geometry,
+invalid footprints, shells that cannot be formed, potential leaks, invalid
+brushes, disconnected geometry, missing metadata, and invalid SVG topology.
+
+## Design Philosophy
+
+### Accessible Blockout
+
+Designers should be able to establish the main architecture without manually
+constructing every initial brush.
+
+### Open Formats
+
+DMD prefers interoperable formats such as SVG and Doom 3 `.map`.
+
+### DoomEdit Remains Important
+
+DMD creates the architectural foundation; DoomEdit remains responsible for
+detailed level development.
+
+### Designer Control
+
+DMD should not aggressively guess ambiguous geometry. Explicit metadata should
+take priority over inference.
+
+### Editable Output
+
+Generated `.map` geometry should remain normal id Tech 4 geometry that can be
+edited after export.
+
+### Incremental Development
+
+New geometry systems should be introduced in small, testable milestones and
+validated in DoomEdit.
+
+## Long-Term Vision
+
+Doom Map Designer aims to give level designers a workflow closer to
+architectural drafting: design spaces in 2D, define their vertical
+relationships, generate the structural 3D blockout, and continue detailed
+development inside the engine editor.
+
+The purpose is not to automate level design itself. It is to automate the
+repetitive volumetric translation from a 2D layout into editable id Tech 4
+blockout geometry.
+
+## Open Source and Contributions
+
+DMD is intended as an open-source project. Contributions, testing, technical
+feedback, id Tech 4 mapping knowledge, and geometry research may be welcomed as
+the project matures. A formal contribution process has not yet been published.
+
+## License
+
+A project license has not yet been finalized.
+
+## Disclaimer
+
+Doom Map Designer is an independent community/open-source project. It is not
+affiliated with or endorsed by id Software, Bethesda Softworks, ZeniMax Media,
+or the developers of dhewm3. Doom, Doom 3, id Tech, and related names belong to
+their respective owners.
