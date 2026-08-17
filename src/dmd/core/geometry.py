@@ -2,6 +2,24 @@ from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
+class Bounds2D:
+    """Axis-aligned bounds in the XY plane."""
+
+    min_x: float
+    max_x: float
+    min_y: float
+    max_y: float
+
+    @property
+    def center_x(self) -> float:
+        return (self.min_x + self.max_x) / 2
+
+    @property
+    def center_y(self) -> float:
+        return (self.min_y + self.max_y) / 2
+
+
+@dataclass(frozen=True)
 class Plane:
     a: float
     b: float

@@ -1,0 +1,224 @@
+from dataclasses import dataclass
+from typing import Literal
+from typing import TYPE_CHECKING
+
+from dmd.core.config import (
+    DEFAULT_CEILING_THICKNESS,
+    DEFAULT_FLOOR_THICKNESS,
+    DEFAULT_WALL_THICKNESS,
+)
+from dmd.core.extrusion import ExtrusionDefinition
+from dmd.core.footprint import Footprint2D, Point2D
+from dmd.core.geometry import Brush, create_box_brush
+from dmd.core.shell import StructuralShell
+
+if TYPE_CHECKING:
+    from dmd.objects.room import Room
+
+
+@dataclass
+class Corridor:
+    """Axis-aligned hollow passage with optional terminal caps.
+
+    Length is longitudinal, width is transverse, and height follows Z. For X
+    orientation, start/end are the minimum/maximum X endpoints. For Y
+    orientation, they are the minimum/maximum Y endpoints. A cap generates a
+    structural wall at that endpoint; it is not an Opening or Connector.
+    """
+
+    name: str
+    x: float
+    y: float
+    z: float
+    width: float
+    length: float
+    height: float
+    wall_thickness: float = DEFAULT_WALL_THICKNESS
+    floor_thickness: float = DEFAULT_FLOOR_THICKNESS
+    ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
+    start_cap: bool = False
+    end_cap: bool = False
+    material: str = "_emptyname"
+    orientation: Literal["x", "y"] = "y"
+
+    def __post_init__(self) -> None:
+        if self.orientation not in ("x", "y"):
+            raise ValueError("Corridor orientation must be 'x' or 'y'")
+
+    @classmethod
+    def between_rooms(
+        cls,
+        name: str,
+        room_a: "Room",
+        room_b: "Room",
+        width: float,
+        height: float,
+        orientation: Literal["x", "y"],
+        **kwargs,
+    ) -> "Corridor":
+        """Create an open Corridor spanning the facing outer Room walls.
+
+        For X, ``room_a`` must be left of ``room_b``. For Y, ``room_a`` must
+        be below ``room_b``. Transverse placement is centered in the Rooms'
+        shared interior range.
+        """
+        if orientation == "x":
+            start = room_a.bounds.max_x
+            end = room_b.bounds.min_x
+            overlap_min = max(
+                room_a.interior_bounds.min_y,
+                room_b.interior_bounds.min_y,
+            )
+            overlap_max = min(
+                room_a.interior_bounds.max_y,
+                room_b.interior_bounds.max_y,
+            )
+            error = "Rooms do not provide a valid horizontal corridor span"
+        elif orientation == "y":
+            start = room_a.bounds.max_y
+            end = room_b.bounds.min_y
+            overlap_min = max(
+                room_a.interior_bounds.min_x,
+                room_b.interior_bounds.min_x,
+            )
+            overlap_max = min(
+                room_a.interior_bounds.max_x,
+                room_b.interior_bounds.max_x,
+            )
+            error = "Rooms do not provide a valid vertical corridor span"
+        else:
+            raise ValueError("Corridor orientation must be 'x' or 'y'")
+
+        length = end - start
+        if length <= 0 or overlap_max - overlap_min < width:
+            raise ValueError(error)
+
+        transverse_start = (overlap_min + overlap_max - width) / 2
+        if orientation == "x":
+            x, y = start, transverse_start
+        else:
+            x, y = transverse_start, start
+
+        return cls(
+            name=name,
+            x=x,
+            y=y,
+            z=room_a.z,
+            width=width,
+            length=length,
+            height=height,
+            start_cap=False,
+            end_cap=False,
+            orientation=orientation,
+            **kwargs,
+        )
+
+    @property
+    def x_span(self) -> float:
+        return self.length if self.orientation == "x" else self.width
+
+    @property
+    def y_span(self) -> float:
+        return self.width if self.orientation == "x" else self.length
+
+    @property
+    def footprint(self) -> Footprint2D:
+        return Footprint2D(points=[
+            Point2D(self.x, self.y),
+            Point2D(self.x + self.x_span, self.y),
+            Point2D(self.x + self.x_span, self.y + self.y_span),
+            Point2D(self.x, self.y + self.y_span),
+        ])
+
+    @property
+    def extrusion(self) -> ExtrusionDefinition:
+        return ExtrusionDefinition(
+            base_z=self.z,
+            height=self.height,
+            wall_thickness=self.wall_thickness,
+            floor_thickness=self.floor_thickness,
+            ceiling_thickness=self.ceiling_thickness,
+        )
+
+    def generate_shell(self) -> StructuralShell:
+        """Build an intentionally open or capped rectangular shell."""
+        x0 = self.x
+        x1 = self.x + self.x_span
+        y0 = self.y
+        y1 = self.y + self.y_span
+        z0 = self.z
+        z1 = self.z + self.height
+        wt = self.wall_thickness
+
+        if self.orientation == "x":
+            shell_x0 = x0 - wt if self.start_cap else x0
+            shell_x1 = x1 + wt if self.end_cap else x1
+            shell_y0 = y0 - wt
+            shell_y1 = y1 + wt
+        else:
+            shell_x0 = x0 - wt
+            shell_x1 = x1 + wt
+            shell_y0 = y0 - wt if self.start_cap else y0
+            shell_y1 = y1 + wt if self.end_cap else y1
+
+        floor_brushes = [create_box_brush(
+            shell_x0,
+            shell_y0,
+            z0 - self.floor_thickness,
+            shell_x1,
+            shell_y1,
+            z0,
+            self.material,
+        )]
+        ceiling_brushes = [create_box_brush(
+            shell_x0,
+            shell_y0,
+            z1,
+            shell_x1,
+            shell_y1,
+            z1 + self.ceiling_thickness,
+            self.material,
+        )]
+        if self.orientation == "x":
+            wall_brushes = [
+                create_box_brush(
+                    shell_x0, y0 - wt, z0, shell_x1, y0, z1, self.material,
+                ),
+                create_box_brush(
+                    shell_x0, y1, z0, shell_x1, y1 + wt, z1, self.material,
+                ),
+            ]
+            if self.start_cap:
+                wall_brushes.append(create_box_brush(
+                    x0 - wt, y0, z0, x0, y1, z1, self.material,
+                ))
+            if self.end_cap:
+                wall_brushes.append(create_box_brush(
+                    x1, y0, z0, x1 + wt, y1, z1, self.material,
+                ))
+        else:
+            wall_brushes = [
+                create_box_brush(
+                    x0 - wt, shell_y0, z0, x0, shell_y1, z1, self.material,
+                ),
+                create_box_brush(
+                    x1, shell_y0, z0, x1 + wt, shell_y1, z1, self.material,
+                ),
+            ]
+            if self.start_cap:
+                wall_brushes.append(create_box_brush(
+                    x0, y0 - wt, z0, x1, y0, z1, self.material,
+                ))
+            if self.end_cap:
+                wall_brushes.append(create_box_brush(
+                    x0, y1, z0, x1, y1 + wt, z1, self.material,
+                ))
+
+        return StructuralShell(
+            floor_brushes=floor_brushes,
+            wall_brushes=wall_brushes,
+            ceiling_brushes=ceiling_brushes,
+        )
+
+    def generate_brushes(self) -> list[Brush]:
+        return self.generate_shell().generate_brushes()

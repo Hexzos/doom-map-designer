@@ -21,12 +21,18 @@ class Project:
         self.rooms.append(room)
 
     def generate_brushes(self) -> list[Brush]:
-        """Return all direct and level-owned room brushes."""
-        return [
+        """Return all brushes owned directly or by project levels."""
+        direct_brushes = [
             brush
-            for room in self.iter_rooms()
+            for room in self.rooms
             for brush in room.generate_brushes()
         ]
+        level_brushes = [
+            brush
+            for level in self.levels
+            for brush in level.generate_brushes()
+        ]
+        return [*direct_brushes, *level_brushes]
 
     def iter_rooms(self):
         yield from self.rooms

@@ -7,7 +7,7 @@ from dmd.core.config import (
 )
 from dmd.core.extrusion import ExtrusionDefinition
 from dmd.core.footprint import Footprint2D, Point2D
-from dmd.core.geometry import Brush, create_box_brush
+from dmd.core.geometry import Bounds2D, Brush, create_box_brush
 from dmd.core.shell import StructuralShell
 
 
@@ -28,6 +28,25 @@ class Room:
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
 
     material: str = "_emptyname"
+
+    @property
+    def interior_bounds(self) -> Bounds2D:
+        return Bounds2D(
+            min_x=self.x,
+            max_x=self.x + self.width,
+            min_y=self.y,
+            max_y=self.y + self.depth,
+        )
+
+    @property
+    def bounds(self) -> Bounds2D:
+        """XY bounds of the complete structural shell, including walls."""
+        return Bounds2D(
+            min_x=self.x - self.wall_thickness,
+            max_x=self.x + self.width + self.wall_thickness,
+            min_y=self.y - self.wall_thickness,
+            max_y=self.y + self.depth + self.wall_thickness,
+        )
 
     @property
     def footprint(self) -> Footprint2D:

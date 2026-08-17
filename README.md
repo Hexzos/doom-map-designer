@@ -77,7 +77,7 @@ Brush Geometry
 The generated result remains normal id Tech 4 brush geometry and can be edited
 after export.
 
-Navigable spaces such as Rooms and future Corridors are modeled as hollow
+Navigable spaces such as Rooms and Corridors are modeled as hollow
 structural shells:
 
 ```text
@@ -91,6 +91,34 @@ These elements remain semantically distinct inside DMD even when all of them
 are ultimately serialized as brushes. This distinction will support different
 materials, openings, doors, vents, templates, validation rules, SVG metadata,
 and geometry-processing behavior.
+
+Rectangular Corridors are now implemented as intentionally open structural
+shells containing one Floor, one Ceiling, and two side Walls. Their semantic
+`start` and `end` endpoints can independently receive optional structural caps:
+
+```text
+Corridor
+├── Floor
+├── Ceiling
+├── Side Walls
+├── Start Cap (optional)
+└── End Cap (optional)
+```
+
+Both endpoints are open by default (`start_cap = False`, `end_cap = False`). A
+cap closes the Corridor endpoint with a Wall; it is not an Opening, Connector,
+Door, portal, or visportal. The current implementation supports X and Y axis
+alignment. For X, Start/End are the minimum/maximum X endpoints; for Y, they
+are the minimum/maximum Y endpoints. Future Corridors may instead originate
+from centerlines, footprints, or SVG geometry and support corners, diagonals,
+curves, rings, and vertical transitions.
+
+An axis-aligned Corridor can also be placed automatically between two Rooms.
+The placement uses the facing exterior Room-wall boundaries, centers the
+Corridor within the shared transverse interior range, and calculates its
+length from the Room positions. Such a Corridor is Open/Open and touches both
+Room shells precisely. Room walls remain intact, so this is a spatial contact
+rather than a navigable Opening; wall cutting belongs to a later milestone.
 
 ### Floor
 
@@ -262,6 +290,7 @@ Implemented and tested in the current codebase:
 - rectangular footprints and extrusion definitions;
 - Project, Level, and Deck base models;
 - multiple Rooms aggregated into one brush collection;
+- axis-aligned Corridors with independently optional Start and End Caps;
 - Doom 3 `Version 2` and `brushDef3` serialization;
 - a single `worldspawn` containing continuously indexed brushes;
 - basic `info_player_start` and light export.

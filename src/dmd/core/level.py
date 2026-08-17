@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 
 from dmd.core.deck import Deck
 from dmd.core.geometry import Brush
+from dmd.objects.corridor import Corridor
 from dmd.objects.room import Room
 
 
@@ -12,6 +13,7 @@ class Level:
     name: str
     decks: list[Deck] = field(default_factory=list)
     rooms: list[Room] = field(default_factory=list)
+    corridors: list[Corridor] = field(default_factory=list)
 
     def add_deck(self, deck: Deck) -> None:
         self.decks.append(deck)
@@ -19,9 +21,9 @@ class Level:
     def add_room(self, room: Room) -> None:
         self.rooms.append(room)
 
+    def add_corridor(self, corridor: Corridor) -> None:
+        self.corridors.append(corridor)
+
     def generate_brushes(self) -> list[Brush]:
-        return [
-            brush
-            for room in self.rooms
-            for brush in room.generate_brushes()
-        ]
+        objects = [*self.rooms, *self.corridors]
+        return [brush for obj in objects for brush in obj.generate_brushes()]
