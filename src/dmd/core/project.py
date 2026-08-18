@@ -38,3 +38,10 @@ class Project:
         yield from self.rooms
         for level in self.levels:
             yield from level.rooms
+
+    def iter_room_contexts(self):
+        for room in self.rooms:
+            yield room, None
+        for level in self.levels:
+            for room in level.rooms:
+                yield room, level

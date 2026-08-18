@@ -56,8 +56,8 @@ class Doom3MapExporter:
         include_player_start: bool = True,
         include_light: bool = True,
     ) -> Path:
-        rooms = list(project.iter_rooms())
-        if not rooms:
+        room_contexts = list(project.iter_room_contexts())
+        if not room_contexts:
             raise ValueError("Project contains no rooms")
 
         output_path = Path(output_path)
@@ -78,12 +78,13 @@ class Doom3MapExporter:
         lines.append("}")
 
         entity_index = 1
-        first_room = rooms[0]
+        first_room, first_room_level = room_contexts[0]
 
         # Place shared entities relative to the first room.
         player_x = first_room.x + first_room.width / 2
         player_y = first_room.y + first_room.depth / 2
-        player_z = first_room.z + 1
+        first_room_z = first_room.effective_z(first_room_level)
+        player_z = first_room_z + 1
 
         if include_player_start:
             lines.extend([
@@ -103,7 +104,7 @@ class Doom3MapExporter:
             entity_index += 1
 
         if include_light:
-            light_z = first_room.z + first_room.height - 32
+            light_z = first_room_z + first_room.height - 32
 
             lines.extend([
                 f"// entity {entity_index}",

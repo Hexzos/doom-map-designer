@@ -47,7 +47,7 @@ def test_rectangular_room_generates_hollow_shell():
 
 
 def test_project_can_generate_rooms_owned_by_a_level():
-    deck = Deck(name="Deck 1", base_z=384)
+    deck = Deck(id="deck_1", name="Deck 1", index=1, base_z=384)
     level = Level(name="level_one", decks=[deck], rooms=[make_room()])
     project = Project(name="Campaign", levels=[level])
 

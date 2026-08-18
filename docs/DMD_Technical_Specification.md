@@ -9,8 +9,39 @@ made of Floor, Walls, and Ceiling using Doom 3/id Tech 4-compatible brushes.
 `Project` represents a project, mod, or campaign and owns exportable `Level`
 instances. A `Level` may own logical vertical `Deck` divisions and architectural
 objects such as rooms. A Deck supplies a `base_z`; it is not a physical floor.
-Objects may later resolve elevation from an explicit Z or from
-`deck.base_z + z_offset`.
+
+Deck IDs and logical indexes are unique within a Level, indexes may be
+negative, and Decks can be queried in `base_z` order. Rooms and Corridors may
+carry a `deck_id` and `z_offset`. Their effective interior elevation is resolved
+centrally using this priority:
+
+```text
+explicit z
+    ↓
+Deck.base_z + object.z_offset
+```
+
+Objects with an explicit Z remain valid without Deck assignment. Missing Deck
+references fail clearly when resolution is requested. `Deck != Floor`: Deck is
+logical vertical organization, while Floor is physical brush geometry.
+
+`z_offset` is a local elevation within a logical Deck; it does not create a new
+Deck. For example, Rooms at offsets 0 and 64 on a Deck with `base_z = 16` have
+effective interior elevations 16 and 80 while both remain assigned to that
+same Deck.
+
+A Deck's occupied range is the minimum outer structural bottom through the
+maximum outer structural top of its assigned Rooms and Corridors, including
+Floor and Ceiling thickness. Levels can report adjacent occupied-range overlap
+and explicitly suggest a next Deck Z from the lower Deck's highest structural
+Z plus clearance, snapped upward to the project grid. Suggestions never move
+existing Decks automatically.
+
+TODO: future SVG import may use `data-dmd-deck` or SVG groups/layers such as
+`deck_-1`, `deck_0`, and `deck_1`. It may sort definitions, honor explicit Z,
+and request or suggest missing placement. A future GUI may provide XY, XZ, YZ,
+and 3D views plus a Deck panel with explicit or suggested Z values. Interactive
+confirmation and automatic SVG-based Deck placement are not implemented.
 
 `Floor`, `Wall`, and `Ceiling` have distinct semantic roles. Closed XY
 footprints use an `ExtrusionDefinition` to produce a `StructuralShell` whose
@@ -49,6 +80,13 @@ passage. A `Corridor` remains the architectural space between regions.
 
 Doors and visportals may later be associated with Connections and Openings,
 but neither system is currently implemented.
+
+Horizontal Connectors relate architecture at a compatible elevation within a
+Deck-aware layout. Deck assignment affects effective Z only and never shifts
+an object's X/Y coordinates. Connections remain local to their explicitly
+chosen object identities; no cross-Deck relationship is inferred. A future
+Vertical Connector may model stairs, lifts, shafts, or other transitions
+across Decks, but no such connector is currently implemented.
 
 ## Future SVG interpretation
 

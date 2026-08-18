@@ -9,6 +9,7 @@ from dmd.core.extrusion import ExtrusionDefinition
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Bounds2D, Brush, create_box_brush
 from dmd.core.shell import StructuralShell
+from dmd.core.vertical import resolve_object_z
 from dmd.objects.connector import Connector
 from dmd.objects.opening import (
     Opening,
@@ -23,7 +24,7 @@ class Room:
 
     x: float
     y: float
-    z: float
+    z: float | None
 
     width: float
     depth: float
@@ -36,25 +37,37 @@ class Room:
     material: str = "_emptyname"
     openings: dict[WallSide, list[Opening]] = field(default_factory=dict)
     connectors: list[Connector] = field(default_factory=list)
+    deck_id: str | None = None
+    z_offset: float = 0
+
+    def effective_z(self, level=None) -> float:
+        return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
+
+    def outer_bottom_z(self, level=None) -> float:
+        return self.effective_z(level) - self.floor_thickness
+
+    def outer_top_z(self, level=None) -> float:
+        return self.effective_z(level) + self.height + self.ceiling_thickness
 
     def add_connector(self, connector: Connector) -> None:
         if connector.owner is not self:
             raise ValueError("Connector owner must be this Room")
         self.connectors.append(connector)
 
-    def add_wall_opening(self, wall: WallSide, opening: Opening) -> None:
+    def add_wall_opening(self, wall: WallSide, opening: Opening, level=None) -> None:
         """Attach a validated rectangular Opening to one Room wall."""
-        self.validate_wall_opening(wall, opening)
+        self.validate_wall_opening(wall, opening, level)
         self.openings.setdefault(wall, []).append(opening)
 
-    def validate_wall_opening(self, wall: WallSide, opening: Opening) -> None:
+    def validate_wall_opening(self, wall: WallSide, opening: Opening, level=None) -> None:
         """Validate an Opening without changing the Room."""
         wall_length = self.depth if wall in (WallSide.WEST, WallSide.EAST) else self.width
         if opening.offset < 0 or opening.offset + opening.width > wall_length:
             raise ValueError("Opening extends outside Room wall range")
-        if opening.bottom_z < self.z:
+        effective_z = self.effective_z(level)
+        if opening.bottom_z < effective_z:
             raise ValueError("Opening bottom is below Room wall range")
-        if opening.top_z > self.z + self.height:
+        if opening.top_z > effective_z + self.height:
             raise ValueError("Opening top exceeds Room wall height")
 
     @property
@@ -95,7 +108,7 @@ class Room:
             ceiling_thickness=self.ceiling_thickness,
         )
 
-    def generate_shell(self) -> StructuralShell:
+    def generate_shell(self, level=None) -> StructuralShell:
         """Build the six-brush hollow shell for a rectangular room."""
 
         x0 = self.x
@@ -104,8 +117,8 @@ class Room:
         y0 = self.y
         y1 = self.y + self.depth
 
-        z0 = self.z
-        z1 = self.z + self.height
+        z0 = self.effective_z(level)
+        z1 = z0 + self.height
 
         wt = self.wall_thickness
         ft = self.floor_thickness
@@ -138,7 +151,7 @@ class Room:
 
         wall_brushes = []
         for side in WallSide:
-            wall_brushes.extend(self._generate_wall_brushes(side))
+            wall_brushes.extend(self._generate_wall_brushes(side, level))
 
         return StructuralShell(
             floor_brushes=floor_brushes,
@@ -146,7 +159,7 @@ class Room:
             ceiling_brushes=ceiling_brushes,
         )
 
-    def _generate_wall_brushes(self, side: WallSide) -> list[Brush]:
+    def _generate_wall_brushes(self, side: WallSide, level=None) -> list[Brush]:
         openings = self.openings.get(side, [])
         if len(openings) > 1:
             raise ValueError("Multiple openings on one wall are not supported yet")
@@ -155,8 +168,8 @@ class Room:
         x1 = self.x + self.width
         y0 = self.y
         y1 = self.y + self.depth
-        z0 = self.z
-        z1 = self.z + self.height
+        z0 = self.effective_z(level)
+        z1 = z0 + self.height
         wt = self.wall_thickness
 
         if not openings:
@@ -210,6 +223,6 @@ class Room:
             brushes.append(create_box_brush(*bounds, self.material))
         return brushes
 
-    def generate_brushes(self) -> list[Brush]:
+    def generate_brushes(self, level=None) -> list[Brush]:
         """Generate the room shell as a flat M0-compatible brush list."""
-        return self.generate_shell().generate_brushes()
+        return self.generate_shell(level).generate_brushes()

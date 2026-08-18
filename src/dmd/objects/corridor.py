@@ -11,6 +11,7 @@ from dmd.core.extrusion import ExtrusionDefinition
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Brush, create_box_brush
 from dmd.core.shell import StructuralShell
+from dmd.core.vertical import resolve_object_z
 from dmd.objects.connector import Connector, Point3D, Vector3D
 
 if TYPE_CHECKING:
@@ -30,7 +31,7 @@ class Corridor:
     name: str
     x: float
     y: float
-    z: float
+    z: float | None
     width: float
     length: float
     height: float
@@ -43,14 +44,30 @@ class Corridor:
     orientation: Literal["x", "y"] = "y"
     start_connector: Connector = field(init=False)
     end_connector: Connector = field(init=False)
+    deck_id: str | None = None
+    z_offset: float = 0
 
     def __post_init__(self) -> None:
         if self.orientation not in ("x", "y"):
             raise ValueError("Corridor orientation must be 'x' or 'y'")
-        self._create_endpoint_connectors()
+        if self.z is not None:
+            self._create_endpoint_connectors(self.z)
 
-    def _create_endpoint_connectors(self) -> None:
-        center_z = self.z + self.height / 2
+    def effective_z(self, level=None) -> float:
+        return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
+
+    def outer_bottom_z(self, level=None) -> float:
+        return self.effective_z(level) - self.floor_thickness
+
+    def outer_top_z(self, level=None) -> float:
+        return self.effective_z(level) + self.height + self.ceiling_thickness
+
+    def ensure_connectors(self, level=None) -> None:
+        if not hasattr(self, "start_connector"):
+            self._create_endpoint_connectors(self.effective_z(level))
+
+    def _create_endpoint_connectors(self, effective_z: float) -> None:
+        center_z = effective_z + self.height / 2
         if self.orientation == "x":
             start_position = Point3D(self.x, self.y + self.width / 2, center_z)
             end_position = Point3D(
@@ -94,6 +111,7 @@ class Corridor:
         width: float,
         height: float,
         orientation: Literal["x", "y"],
+        level=None,
         **kwargs,
     ) -> "Corridor":
         """Create an open Corridor spanning the facing outer Room walls.
@@ -143,13 +161,15 @@ class Corridor:
             name=name,
             x=x,
             y=y,
-            z=room_a.z,
+            z=room_a.effective_z(level),
             width=width,
             length=length,
             height=height,
             start_cap=False,
             end_cap=False,
             orientation=orientation,
+            deck_id=room_a.deck_id,
+            z_offset=room_a.z_offset,
             **kwargs,
         )
 
@@ -180,14 +200,14 @@ class Corridor:
             ceiling_thickness=self.ceiling_thickness,
         )
 
-    def generate_shell(self) -> StructuralShell:
+    def generate_shell(self, level=None) -> StructuralShell:
         """Build an intentionally open or capped rectangular shell."""
         x0 = self.x
         x1 = self.x + self.x_span
         y0 = self.y
         y1 = self.y + self.y_span
-        z0 = self.z
-        z1 = self.z + self.height
+        z0 = self.effective_z(level)
+        z1 = z0 + self.height
         wt = self.wall_thickness
 
         if self.orientation == "x":
@@ -260,8 +280,8 @@ class Corridor:
             ceiling_brushes=ceiling_brushes,
         )
 
-    def generate_brushes(self) -> list[Brush]:
-        return self.generate_shell().generate_brushes()
+    def generate_brushes(self, level=None) -> list[Brush]:
+        return self.generate_shell(level).generate_brushes()
 
 
 def connect_rooms_with_corridor(
@@ -285,6 +305,7 @@ def connect_rooms_with_corridor(
         width,
         height,
         orientation,
+        level=level,
         **kwargs,
     )
     if orientation == "x":
@@ -333,14 +354,14 @@ def connect_rooms_with_corridor(
         bottom_z=room_b_connector.position.z - room_b_connector.height / 2,
         height=room_b_connector.height,
     )
-    room_a.validate_wall_opening(room_a_side, opening_a)
-    room_b.validate_wall_opening(room_b_side, opening_b)
+    room_a.validate_wall_opening(room_a_side, opening_a, level)
+    room_b.validate_wall_opening(room_b_side, opening_b, level)
     connection_a = Connection(room_a_connector, corridor.start_connector)
     connection_b = Connection(corridor.end_connector, room_b_connector)
     room_a.add_connector(room_a_connector)
     room_b.add_connector(room_b_connector)
-    room_a.add_wall_opening(room_a_side, opening_a)
-    room_b.add_wall_opening(room_b_side, opening_b)
+    room_a.add_wall_opening(room_a_side, opening_a, level)
+    room_b.add_wall_opening(room_b_side, opening_b, level)
     if level is not None:
         level.add_connection(connection_a)
         level.add_connection(connection_b)

@@ -311,6 +311,8 @@ Implemented and tested in the current codebase:
 - explicit structural roles for Floor, Wall, and Ceiling;
 - rectangular footprints and extrusion definitions;
 - Project, Level, and Deck base models;
+- basic multi-Deck vertical layouts using `base_z`, per-object `z_offset`, and
+  explicit-Z compatibility;
 - multiple Rooms aggregated into one brush collection;
 - axis-aligned Corridors with independently optional Start and End Caps;
 - Doom 3 `Version 2` and `brushDef3` serialization;
