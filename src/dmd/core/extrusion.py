@@ -6,7 +6,9 @@ from dmd.core.config import (
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
-from dmd.core.footprint import Footprint2D, UnsupportedGeometryError
+from dmd.core.analysis import GeometryComplexityAnalyzer, GeometryLimits
+from dmd.core.decomposition import decompose_to_convex
+from dmd.core.footprint import Footprint2D, UnsupportedGeometryError, Vertex
 from dmd.core.geometry import create_convex_prism_brush
 from dmd.core.shell import StructuralShell
 
@@ -52,30 +54,50 @@ def _offset_convex_polygon(
     return result
 
 
-def build_convex_hollow_shell(
+def build_hollow_shell(
     footprint: Footprint2D,
     extrusion: ExtrusionDefinition,
     material: str = "_emptyname",
+    limits: GeometryLimits | None = None,
 ) -> StructuralShell:
-    """Extrude a closed convex footprint into a hollow structural shell."""
-    footprint.validate()
-    if not footprint.closed:
-        raise UnsupportedGeometryError("Room extrusion requires a closed Footprint2D")
-    if not footprint.is_convex:
+    """Extrude a feasible closed footprint into a hollow structural shell."""
+    analysis = GeometryComplexityAnalyzer(limits).analyze(
+        footprint, extrusion.wall_thickness,
+    )
+    if not analysis.hollow_supported:
+        alternative = " Solid extrusion may be supported." if analysis.solid_supported else ""
+        details = "; ".join([*analysis.errors, *analysis.warnings])
         raise UnsupportedGeometryError(
-            "Concave footprints require convex decomposition, which is not implemented in M4."
+            f"Requested Hollow geometry is unsupported. {details}.{alternative}".strip()
         )
 
     inner = [(vertex.x, vertex.y) for vertex in footprint.normalized_vertices()]
     outer = _offset_convex_polygon(inner, extrusion.wall_thickness)
     z0 = extrusion.base_z
     z1 = z0 + extrusion.height
-    floor = create_convex_prism_brush(
-        outer, z0 - extrusion.floor_thickness, z0, material,
-    )
-    ceiling = create_convex_prism_brush(
-        outer, z1, z1 + extrusion.ceiling_thickness, material,
-    )
+    outer_footprint = Footprint2D(vertices=[
+        Vertex(f"outer_{index}", point[0], point[1])
+        for index, point in enumerate(outer)
+    ])
+    floor_parts = decompose_to_convex(outer_footprint)
+    floor_brushes = [
+        create_convex_prism_brush(
+            [(vertex.x, vertex.y) for vertex in part.normalized_vertices()],
+            z0 - extrusion.floor_thickness,
+            z0,
+            material,
+        )
+        for part in floor_parts
+    ]
+    ceiling_brushes = [
+        create_convex_prism_brush(
+            [(vertex.x, vertex.y) for vertex in part.normalized_vertices()],
+            z1,
+            z1 + extrusion.ceiling_thickness,
+            material,
+        )
+        for part in floor_parts
+    ]
     walls = [
         create_convex_prism_brush(
             [inner[index], inner[(index + 1) % len(inner)],
@@ -87,7 +109,11 @@ def build_convex_hollow_shell(
         for index in range(len(inner))
     ]
     return StructuralShell(
-        floor_brushes=[floor],
+        floor_brushes=floor_brushes,
         wall_brushes=walls,
-        ceiling_brushes=[ceiling],
+        ceiling_brushes=ceiling_brushes,
     )
+
+
+# M4 compatibility name; the builder now also supports feasible concave input.
+build_convex_hollow_shell = build_hollow_shell

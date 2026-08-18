@@ -89,6 +89,7 @@ class Footprint2D:
         edges: list[Edge] | None = None,
         closed: bool = True,
         points: list[Point2D] | None = None,
+        validate_on_init: bool = True,
     ) -> None:
         if vertices is None:
             vertices = [
@@ -99,7 +100,8 @@ class Footprint2D:
         self.closed = closed
         self.edges = list(edges) if edges is not None else self._build_edges()
         self._bind_edges()
-        self.validate()
+        if validate_on_init:
+            self.validate()
 
     @property
     def points(self) -> list[Vertex]:
@@ -293,3 +295,32 @@ def snap_value(value: float, grid_size: float = 16) -> float:
 
 def snap_vertex(vertex: Vertex, grid_size: float = 16) -> None:
     vertex.move_to(snap_value(vertex.x, grid_size), snap_value(vertex.y, grid_size))
+
+
+def create_circle_footprint(
+    center_x: float,
+    center_y: float,
+    radius: float,
+    segments: int = 16,
+    snap_to_grid: bool = False,
+    grid_size: float = 16,
+    max_segments: int = 64,
+) -> Footprint2D:
+    """Approximate a circle with straight editable Edges."""
+    from math import cos, pi, sin
+
+    if radius <= 0:
+        raise ValueError("Circle radius must be greater than zero")
+    if segments < 3:
+        raise ValueError("Circle approximation requires at least 3 segments")
+    if segments > max_segments:
+        raise ValueError("Circle segment count exceeds the configured limit")
+    vertices = []
+    for index in range(segments):
+        angle = 2 * pi * index / segments
+        x = center_x + radius * cos(angle)
+        y = center_y + radius * sin(angle)
+        if snap_to_grid:
+            x, y = snap_value(x, grid_size), snap_value(y, grid_size)
+        vertices.append(Vertex(f"v{index}", x, y))
+    return Footprint2D(vertices=vertices)

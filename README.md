@@ -37,6 +37,46 @@ The goal is to let designers concentrate first on layout, scale, navigation,
 connectivity, spatial organization, and vertical relationships instead of
 manually constructing every initial brush in a 3D editor.
 
+## Why Doom Map Designer Exists
+
+Level design often moves through several separate stages: conceptual sketches
+or floor plans, a refined 2D layout, recreation as a 3D blockout or greybox,
+and detailed work inside the engine editor. Existing 2D planning tools,
+grid-based level generators, brush editors, 3D blockout tools, and vector
+design applications can each support parts of this process. Related tools and
+workflows exist, but they often address individual stages of the pipeline
+rather than keeping the 2D architectural design and generated 3D blockout
+within a single parametric workflow.
+
+As a result, designers may still need to redraw or translate an approved layout
+between applications before it becomes editable level geometry. DMD aims to
+reduce that manual reconstruction by treating the 2D vector layout as editable
+architectural source geometry—not merely as a visual reference:
+
+```text
+Concept / 2D Vector Layout
+        ↓
+Doom Map Designer
+        ↓
+Semantic Geometry Interpretation
+        ↓
+Z Extrusion
+        ↓
+Editable Structural Blockout
+        ↓
+id Tech 4 .map
+        ↓
+DoomEdit / compatible editor
+        ↓
+Detailed Level Development
+```
+
+The long-term goal is to preserve design intent while reducing the need to
+recreate conceptual layouts from scratch during the transition to 3D. DMD
+handles architectural planning and blockout generation; DoomEdit remains the
+place for detailed geometry, lighting, entities, scripting, gameplay, and
+final polish.
+
 ## 2D Vector Philosophy
 
 DMD is designed around vector geometry viewed primarily from above:
@@ -315,6 +355,10 @@ Implemented and tested in the current codebase:
   explicit-Z compatibility;
 - editable Vertex/Edge topology and hollow extrusion of closed convex 2D
   footprints, including diagonal Walls;
+- selected concave Hollow footprints through validated convex decomposition,
+  geometry feasibility analysis, and initial convex/concave Solid extrusion;
+- editability-oriented merging of concave structural surfaces into fewer,
+  larger convex brush regions where valid;
 - multiple Rooms aggregated into one brush collection;
 - axis-aligned Corridors with independently optional Start and End Caps;
 - Doom 3 `Version 2` and `brushDef3` serialization;

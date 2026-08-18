@@ -6,6 +6,7 @@ from dmd.core.deck import Deck
 from dmd.core.geometry import Brush
 from dmd.objects.corridor import Corridor
 from dmd.objects.room import Room
+from dmd.objects.solid import Solid
 
 
 @dataclass
@@ -17,6 +18,7 @@ class Level:
     rooms: list[Room] = field(default_factory=list)
     corridors: list[Corridor] = field(default_factory=list)
     connections: list[Connection] = field(default_factory=list)
+    solids: list[Solid] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         deck_ids = [deck.id for deck in self.decks]
@@ -50,10 +52,15 @@ class Level:
         self.get_deck(deck_id)
         return [corridor for corridor in self.corridors if corridor.deck_id == deck_id]
 
+    def get_solids_on_deck(self, deck_id: str) -> list[Solid]:
+        self.get_deck(deck_id)
+        return [solid for solid in self.solids if solid.deck_id == deck_id]
+
     def get_deck_occupied_range(self, deck_id: str) -> tuple[float, float] | None:
         objects = [
             *self.get_rooms_on_deck(deck_id),
             *self.get_corridors_on_deck(deck_id),
+            *self.get_solids_on_deck(deck_id),
         ]
         if not objects:
             return None
@@ -93,6 +100,9 @@ class Level:
     def add_connection(self, connection: Connection) -> None:
         self.connections.append(connection)
 
+    def add_solid(self, solid: Solid) -> None:
+        self.solids.append(solid)
+
     def generate_brushes(self) -> list[Brush]:
-        objects = [*self.rooms, *self.corridors]
+        objects = [*self.rooms, *self.corridors, *self.solids]
         return [brush for obj in objects for brush in obj.generate_brushes(self)]

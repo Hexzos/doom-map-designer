@@ -5,7 +5,7 @@ from dmd.core.config import (
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
-from dmd.core.extrusion import ExtrusionDefinition, build_convex_hollow_shell
+from dmd.core.extrusion import ExtrusionDefinition, build_hollow_shell
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Bounds2D, Brush, create_box_brush
 from dmd.core.shell import StructuralShell
@@ -158,7 +158,7 @@ class Room:
         if self._footprint is not None:
             if self.openings:
                 raise ValueError("Openings on arbitrary Edges are not implemented in M4")
-            return build_convex_hollow_shell(
+            return build_hollow_shell(
                 self._footprint,
                 ExtrusionDefinition(
                     base_z=self.effective_z(level),

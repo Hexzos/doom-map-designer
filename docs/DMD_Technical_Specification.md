@@ -92,6 +92,70 @@ Edge topology directly. A future GUI should call core operations such as
 `move_vertex`, `move_edge`, `split_edge`, and `remove_vertex`; moving connected
 architecture may later trigger Connector, Corridor, and Opening recalculation.
 
+## Geometry analysis, concavity, and Solids
+
+Closed geometry is not automatically a Hollow Room. M5 introduces
+`GeometryComplexityAnalyzer`, `GeometryAnalysisResult`, and centralized
+`GeometryLimits`. Analysis considers topology validity, self-intersection,
+Vertex/Edge counts, area, convexity, edge length, internal angles, estimated
+convex parts and brushes, wall-strip clearance, and requested wall thickness.
+It reports separate `hollow_supported` and `solid_supported` decisions with
+structured warnings and errors. Complexity is contextual and classified as
+Simple, Moderate, Complex, or Unsupported.
+
+Simple concave polygons are deterministically decomposed through ear clipping.
+Every resulting part must be convex and positive-area, and their summed area
+must match the source footprint. Concave Hollow Floors and Ceilings use those
+convex parts, while Walls continue to derive only from original boundary Edges;
+decomposition seams never create Walls. Wall-thickness feasibility rejects
+non-adjacent strip clearance that would collapse, and configured part/brush
+limits prevent accidental output explosion.
+
+`Solid` is a separate semantic object representing a filled structural volume.
+Convex Solids use one brush; concave Solids use validated convex pieces. A
+failed Hollow request is never silently converted to Solid, even when analysis
+reports Solid as a viable alternative.
+
+Circle geometry is represented as a configurable straight-edge polygon
+approximation, with optional explicit grid snapping and segment limits. Actual
+curves are not supported.
+
+The future SVG decision pipeline is:
+
+```text
+SVG Shape -> Vertex/Edge -> Footprint2D -> Geometry Analysis
+          -> Explicit Semantic Intent -> Hollow / Solid / Review / Skip
+```
+
+Unsupported future imports should be skipped and grouped for review rather
+than repaired or converted automatically. SVG parsing and that review UI are
+not implemented.
+
+## Editable convex decomposition
+
+Concave structural surfaces use a deterministic, editability-oriented merge
+pass after initial ear clipping. Only parts sharing a positive-length boundary
+are candidates. Their union is accepted only when its reconstructed convex
+hull is valid and preserves the combined area. Merging repeats until no valid
+convex union remains.
+
+Candidate selection prioritizes validity and area preservation, then fewer
+parts, removal of multi-signal slivers, fewer diagonal and non-grid seams, and
+more proportional areas. Existing topology is preferred and the source
+Footprint is never distorted. These practical heuristics do not claim a
+globally optimal convex partition.
+
+Floor and Ceiling are composite logical structural surfaces: each remains one
+semantic surface while owning zero or more physical brush parts. Both reuse the
+same 2D subdivision plan when no cutout differs between them. A decomposition
+seam is implementation geometry—not a designer Edge, Wall, Opening, or
+Connector—although it may remain visible as a selectable brush boundary in
+DoomEdit. Hollow Walls continue to come only from original Footprint Edges.
+
+Future Floor/Ceiling holes should operate through 2D footprint difference,
+optimized convex decomposition, and extrusion rather than generic 3D CSG.
+Cutouts and polygon difference are not implemented in M5.1.
+
 ## Connections and structural openings
 
 A `Connector` is a logical, world-space interface owned by an architectural

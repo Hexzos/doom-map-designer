@@ -8,6 +8,7 @@ class SurfaceRole(Enum):
     FLOOR = "floor"
     WALL = "wall"
     CEILING = "ceiling"
+    STRUCTURAL_SOLID = "structural_solid"
 
 
 @dataclass

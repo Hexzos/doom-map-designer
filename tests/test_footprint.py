@@ -149,7 +149,7 @@ def test_self_intersecting_footprint_is_rejected():
         ])
 
 
-def test_concave_footprint_is_detected_and_not_extruded():
+def test_concave_footprint_is_detected_and_extruded_after_decomposition():
     footprint = Footprint2D(vertices=[
         Vertex("a", 0, 0), Vertex("b", 256, 0), Vertex("c", 128, 128),
         Vertex("d", 256, 256), Vertex("e", 0, 256),
@@ -157,8 +157,10 @@ def test_concave_footprint_is_detected_and_not_extruded():
     room = Room.from_footprint("concave", footprint, z=16, height=256)
 
     assert not footprint.is_convex
-    with pytest.raises(UnsupportedGeometryError, match="convex decomposition"):
-        room.generate_brushes()
+    shell = room.generate_shell()
+    assert len(shell.floor_brushes) > 1
+    assert len(shell.wall_brushes) == len(footprint.edges)
+    assert len(shell.ceiling_brushes) == len(shell.floor_brushes)
 
 
 def test_grid_helpers_do_not_snap_silently():
