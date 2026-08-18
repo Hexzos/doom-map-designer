@@ -87,10 +87,20 @@ Y = horizontal axis
 Z = vertical axis generated or configured by DMD
 ```
 
-SVG is planned as the primary vector interchange format. A future importer is
-intended to accept valid SVG layouts from applications such as Inkscape, Adobe
-Illustrator, Affinity Designer, and other SVG-capable vector tools. SVG import
-is not implemented yet.
+SVG is the planned primary vector interchange format. DMD can currently parse
+supported SVG structure, report whether its vectors are suitable, and convert
+approved closed elements into its internal editable `Footprint2D` geometry.
+DMD can classify those Footprints as Room, Corridor, Solid, or unresolved
+semantic candidates while preserving explicit DMD metadata. Approved
+candidates can be materialized as editable production Room, Corridor, and
+Solid objects. DMD can export the resulting single-Level structural blockout as
+a Doom 3 Version 2 `.map` through its supported architectural SVG profile and
+suitability validation. This is not general-purpose SVG-to-map conversion.
+
+DMD is not a general SVG-to-3D converter. It targets vector geometry suitable
+for architectural level blockout. Complex illustrations, logos, traced
+artwork, and excessively detailed vectors may be rejected or partially
+accepted to protect map validity and editability.
 
 ## Footprints, Extrusion, and Editable Geometry
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <rect id="rect" x="1" y="2" width="30" height="20" rx="3" ry="4"/>
+  <polygon id="polygon" points="0,0 10,0 10,10"/>
+  <polyline id="polyline" points="0,0 5,5 10,0"/>
+  <line id="line" x1="1" y1="2" x2="3" y2="4"/>
+  <circle id="circle" cx="10" cy="20" r="5"/>
+  <ellipse id="ellipse" cx="30" cy="40" rx="8" ry="4"/>
+</svg>

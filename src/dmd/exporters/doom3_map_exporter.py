@@ -81,8 +81,8 @@ class Doom3MapExporter:
         first_room, first_room_level = room_contexts[0]
 
         # Place shared entities relative to the first room.
-        player_x = first_room.x + first_room.width / 2
-        player_y = first_room.y + first_room.depth / 2
+        player_x = first_room.interior_bounds.center_x
+        player_y = first_room.interior_bounds.center_y
         first_room_z = first_room.effective_z(first_room_level)
         player_z = first_room_z + 1
 

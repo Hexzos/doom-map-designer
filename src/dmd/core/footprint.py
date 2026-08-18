@@ -307,20 +307,38 @@ def create_circle_footprint(
     max_segments: int = 64,
 ) -> Footprint2D:
     """Approximate a circle with straight editable Edges."""
-    from math import cos, pi, sin
-
-    if radius <= 0:
-        raise ValueError("Circle radius must be greater than zero")
-    if segments < 3:
-        raise ValueError("Circle approximation requires at least 3 segments")
-    if segments > max_segments:
-        raise ValueError("Circle segment count exceeds the configured limit")
     vertices = []
-    for index in range(segments):
-        angle = 2 * pi * index / segments
-        x = center_x + radius * cos(angle)
-        y = center_y + radius * sin(angle)
+    for index, point in enumerate(circle_approximation_points(
+        center_x, center_y, radius, radius, segments, max_segments,
+    )):
+        x, y = point.x, point.y
         if snap_to_grid:
             x, y = snap_value(x, grid_size), snap_value(y, grid_size)
         vertices.append(Vertex(f"v{index}", x, y))
     return Footprint2D(vertices=vertices)
+
+
+def circle_approximation_points(
+    center_x: float,
+    center_y: float,
+    radius_x: float,
+    radius_y: float,
+    segments: int = 16,
+    max_segments: int = 64,
+) -> list[Point2D]:
+    """Shared bounded circle/ellipse approximation without topology creation."""
+    from math import cos, pi, sin
+
+    if radius_x <= 0 or radius_y <= 0:
+        raise ValueError("Circle and ellipse radius values must be greater than zero")
+    if segments < 3:
+        raise ValueError("Circle approximation requires at least 3 segments")
+    if segments > max_segments:
+        raise ValueError("Circle segment count exceeds the configured limit")
+    return [
+        Point2D(
+            center_x + radius_x * cos(2 * pi * index / segments),
+            center_y + radius_y * sin(2 * pi * index / segments),
+        )
+        for index in range(segments)
+    ]

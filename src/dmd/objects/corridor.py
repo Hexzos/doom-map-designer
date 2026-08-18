@@ -7,7 +7,7 @@ from dmd.core.config import (
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
-from dmd.core.extrusion import ExtrusionDefinition
+from dmd.core.extrusion import ExtrusionDefinition, build_hollow_shell
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Brush, create_box_brush
 from dmd.core.shell import StructuralShell
@@ -46,12 +46,42 @@ class Corridor:
     end_connector: Connector = field(init=False)
     deck_id: str | None = None
     z_offset: float = 0
+    _footprint: Footprint2D | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if self.orientation not in ("x", "y"):
             raise ValueError("Corridor orientation must be 'x' or 'y'")
-        if self.z is not None:
+        if self.z is not None and self._footprint is None:
             self._create_endpoint_connectors(self.z)
+
+    @classmethod
+    def from_footprint(
+        cls,
+        name: str,
+        footprint: Footprint2D,
+        z: float | None,
+        height: float,
+        wall_thickness: float = DEFAULT_WALL_THICKNESS,
+        floor_thickness: float = DEFAULT_FLOOR_THICKNESS,
+        ceiling_thickness: float = DEFAULT_CEILING_THICKNESS,
+        material: str = "_emptyname",
+        deck_id: str | None = None,
+        z_offset: float = 0,
+    ) -> "Corridor":
+        """Create a semantic Corridor around generic editable topology."""
+        bounds = footprint.bounds
+        orientation: Literal["x", "y"] = "x" if bounds.width >= bounds.depth else "y"
+        width = bounds.depth if orientation == "x" else bounds.width
+        length = bounds.width if orientation == "x" else bounds.depth
+        return cls(
+            name=name, x=bounds.min_x, y=bounds.min_y, z=z,
+            width=width, length=length, height=height,
+            wall_thickness=wall_thickness,
+            floor_thickness=floor_thickness,
+            ceiling_thickness=ceiling_thickness,
+            material=material, orientation=orientation,
+            deck_id=deck_id, z_offset=z_offset, _footprint=footprint,
+        )
 
     def effective_z(self, level=None) -> float:
         return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
@@ -63,6 +93,8 @@ class Corridor:
         return self.effective_z(level) + self.height + self.ceiling_thickness
 
     def ensure_connectors(self, level=None) -> None:
+        if self._footprint is not None:
+            raise ValueError("Automatic Connectors for generic Corridor Footprints are not implemented")
         if not hasattr(self, "start_connector"):
             self._create_endpoint_connectors(self.effective_z(level))
 
@@ -183,6 +215,8 @@ class Corridor:
 
     @property
     def footprint(self) -> Footprint2D:
+        if self._footprint is not None:
+            return self._footprint
         return Footprint2D(points=[
             Point2D(self.x, self.y),
             Point2D(self.x + self.x_span, self.y),
@@ -202,6 +236,17 @@ class Corridor:
 
     def generate_shell(self, level=None) -> StructuralShell:
         """Build an intentionally open or capped rectangular shell."""
+        if self._footprint is not None:
+            return build_hollow_shell(
+                self._footprint,
+                ExtrusionDefinition(
+                    base_z=self.effective_z(level), height=self.height,
+                    wall_thickness=self.wall_thickness,
+                    floor_thickness=self.floor_thickness,
+                    ceiling_thickness=self.ceiling_thickness,
+                ),
+                self.material,
+            )
         x0 = self.x
         x1 = self.x + self.x_span
         y0 = self.y
