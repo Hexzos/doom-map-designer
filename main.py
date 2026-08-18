@@ -8,94 +8,51 @@ SRC_DIR = PROJECT_ROOT / "src"
 sys.path.insert(0, str(SRC_DIR))
 
 
-from dmd.core.deck import Deck
-from dmd.core.level import Level
+from dmd.core.footprint import Footprint2D, Vertex
 from dmd.core.project import Project
 from dmd.exporters.doom3_map_exporter import Doom3MapExporter
-from dmd.objects.corridor import connect_rooms_with_corridor
 from dmd.objects.room import Room
 
 
 def main():
-    project = Project(name="DMD M3 Final Multi-Deck Test")
-    level = Level(name="dmd_m3_multideck_layout")
-    level.add_deck(Deck("deck_0", "Lower Deck", 0, 16))
-    level.add_deck(Deck("deck_1", "Upper Deck", 1, 400))
+    project = Project(name="DMD M4 Editable Footprints")
 
-    room_a = Room(
-        name="room_a",
+    legacy_room = Room(
+        name="legacy_rectangle",
         x=0,
         y=0,
-        z=None,
+        z=16,
         width=512,
         depth=512,
         height=256,
-        wall_thickness=16,
-        floor_thickness=16,
-        ceiling_thickness=16,
-        deck_id="deck_0",
-    )
-    room_b = Room(
-        name="room_b",
-        x=1024,
-        y=0,
-        z=None,
-        width=512,
-        depth=512,
-        height=256,
-        wall_thickness=16,
-        floor_thickness=16,
-        ceiling_thickness=16,
-        deck_id="deck_0",
     )
 
-    corridor_ab = connect_rooms_with_corridor(
-        "corridor_ab", room_a, room_b, 192, 192, "x", level=level,
+    polygon_footprint = Footprint2D(vertices=[
+        Vertex("v0", 768, 128),
+        Vertex("v1", 896, 0),
+        Vertex("v2", 1280, 0),
+        Vertex("v3", 1280, 512),
+        Vertex("v4", 768, 512),
+    ])
+    polygon_room = Room.from_footprint(
+        "convex_pentagon", polygon_footprint, z=16, height=256,
     )
-    level.add_room(room_a)
-    level.add_corridor(corridor_ab)
-    level.add_room(room_b)
 
-    room_c = Room(
-        name="room_c",
-        x=256,
-        y=640,
-        z=None,
-        width=512,
-        depth=512,
-        height=256,
-        deck_id="deck_1",
+    edited_footprint = Footprint2D(vertices=[
+        Vertex("v0", 1536, 128),
+        Vertex("v1", 1664, 0),
+        Vertex("v2", 2048, 0),
+        Vertex("v3", 2048, 512),
+        Vertex("v4", 1536, 512),
+    ])
+    edited_footprint.move_vertex("v2", 2112, 64)
+    edited_room = Room.from_footprint(
+        "vertex_edited_pentagon", edited_footprint, z=16, height=256,
     )
-    room_d = Room(
-        name="room_d",
-        x=1280,
-        y=640,
-        z=None,
-        width=512,
-        depth=512,
-        height=256,
-        deck_id="deck_1",
-    )
-    corridor_cd = connect_rooms_with_corridor(
-        "corridor_cd", room_c, room_d, 192, 192, "x", level=level,
-    )
-    level.add_room(room_c)
-    level.add_corridor(corridor_cd)
-    level.add_room(room_d)
 
-    room_e = Room(
-        name="room_e",
-        x=768,
-        y=1280,
-        z=None,
-        width=512,
-        depth=512,
-        height=256,
-        deck_id="deck_1",
-        z_offset=64,
-    )
-    level.add_room(room_e)
-    project.add_level(level)
+    project.add_room(legacy_room)
+    project.add_room(polygon_room)
+    project.add_room(edited_room)
 
     exporter = Doom3MapExporter()
 
@@ -104,7 +61,7 @@ def main():
         PROJECT_ROOT
         / "examples"
         / "generated"
-        / "dmd_m3_multideck_layout.map",
+        / "dmd_m4_editable_footprints.map",
     )
 
     print("Doom 3 MAP generated:")

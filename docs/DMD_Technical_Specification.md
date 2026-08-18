@@ -61,6 +61,37 @@ Geometry 2D -> Footprint -> Extrusion -> Hollow shell -> Brushes -> Doom 3 MAP
 The Doom 3 exporter serializes resolved brushes and entities only; it does not
 construct architectural geometry.
 
+## Editable footprint topology
+
+`Vertex` and `Edge` are the authoritative editable 2D topology. A Vertex has a
+stable ID and XY coordinates; an Edge references its endpoint Vertex IDs and
+derives length and direction dynamically. `Footprint2D` owns ordered Vertices
+and Edges, verifies real connectivity and closure, and exposes bounds, center,
+signed/absolute area, winding, convexity, and editing operations for moving,
+splitting, and removing topology.
+
+An Edge generates a structural Wall, but `Edge != Wall`. Likewise,
+`Vertex != Connector`. Brushes are generated output and are rebuilt after an
+edit; they are not the authoritative design geometry. Editable operations are
+UI-independent in preparation for a future command-based undo stack.
+
+M4 extrusion accepts closed, non-self-intersecting convex footprints. It
+normalizes winding to counter-clockwise for geometry generation, offsets the
+convex boundary for structural thickness, and produces a hollow
+`StructuralShell` containing Floor brushes, one Wall brush per Edge, and
+Ceiling brushes. Diagonal Edges are supported. Concave decomposition, solid
+extrusion, curves, and open `WallPath` generation are not implemented.
+
+Legacy rectangular Rooms retain their existing constructor and opening
+pipeline. Rooms may alternatively be created with `Room.from_footprint()`.
+Openings on arbitrary or diagonal Edges remain future work.
+
+TODO before SVG import: expand intersection validation and topology diagnostics
+as needed for real-world SVG input. Future SVG parsing should create Vertex and
+Edge topology directly. A future GUI should call core operations such as
+`move_vertex`, `move_edge`, `split_edge`, and `remove_vertex`; moving connected
+architecture may later trigger Connector, Corridor, and Opening recalculation.
+
 ## Connections and structural openings
 
 A `Connector` is a logical, world-space interface owned by an architectural

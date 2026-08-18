@@ -5,7 +5,7 @@ from dmd.core.config import (
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
-from dmd.core.extrusion import ExtrusionDefinition
+from dmd.core.extrusion import ExtrusionDefinition, build_convex_hollow_shell
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Bounds2D, Brush, create_box_brush
 from dmd.core.shell import StructuralShell
@@ -39,6 +39,39 @@ class Room:
     connectors: list[Connector] = field(default_factory=list)
     deck_id: str | None = None
     z_offset: float = 0
+    _footprint: Footprint2D | None = field(default=None, repr=False)
+
+    @classmethod
+    def from_footprint(
+        cls,
+        name: str,
+        footprint: Footprint2D,
+        z: float | None,
+        height: float,
+        wall_thickness: float = DEFAULT_WALL_THICKNESS,
+        floor_thickness: float = DEFAULT_FLOOR_THICKNESS,
+        ceiling_thickness: float = DEFAULT_CEILING_THICKNESS,
+        material: str = "_emptyname",
+        deck_id: str | None = None,
+        z_offset: float = 0,
+    ) -> "Room":
+        bounds = footprint.bounds
+        return cls(
+            name=name,
+            x=bounds.min_x,
+            y=bounds.min_y,
+            z=z,
+            width=bounds.width,
+            depth=bounds.depth,
+            height=height,
+            wall_thickness=wall_thickness,
+            floor_thickness=floor_thickness,
+            ceiling_thickness=ceiling_thickness,
+            material=material,
+            deck_id=deck_id,
+            z_offset=z_offset,
+            _footprint=footprint,
+        )
 
     def effective_z(self, level=None) -> float:
         return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
@@ -72,6 +105,8 @@ class Room:
 
     @property
     def interior_bounds(self) -> Bounds2D:
+        if self._footprint is not None:
+            return self._footprint.bounds
         return Bounds2D(
             min_x=self.x,
             max_x=self.x + self.width,
@@ -82,6 +117,14 @@ class Room:
     @property
     def bounds(self) -> Bounds2D:
         """XY bounds of the complete structural shell, including walls."""
+        if self._footprint is not None:
+            bounds = self._footprint.bounds
+            return Bounds2D(
+                bounds.min_x - self.wall_thickness,
+                bounds.max_x + self.wall_thickness,
+                bounds.min_y - self.wall_thickness,
+                bounds.max_y + self.wall_thickness,
+            )
         return Bounds2D(
             min_x=self.x - self.wall_thickness,
             max_x=self.x + self.width + self.wall_thickness,
@@ -91,6 +134,8 @@ class Room:
 
     @property
     def footprint(self) -> Footprint2D:
+        if self._footprint is not None:
+            return self._footprint
         return Footprint2D(points=[
             Point2D(self.x, self.y),
             Point2D(self.x + self.width, self.y),
@@ -110,6 +155,20 @@ class Room:
 
     def generate_shell(self, level=None) -> StructuralShell:
         """Build the six-brush hollow shell for a rectangular room."""
+        if self._footprint is not None:
+            if self.openings:
+                raise ValueError("Openings on arbitrary Edges are not implemented in M4")
+            return build_convex_hollow_shell(
+                self._footprint,
+                ExtrusionDefinition(
+                    base_z=self.effective_z(level),
+                    height=self.height,
+                    wall_thickness=self.wall_thickness,
+                    floor_thickness=self.floor_thickness,
+                    ceiling_thickness=self.ceiling_thickness,
+                ),
+                self.material,
+            )
 
         x0 = self.x
         x1 = self.x + self.width

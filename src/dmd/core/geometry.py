@@ -18,6 +18,14 @@ class Bounds2D:
     def center_y(self) -> float:
         return (self.min_y + self.max_y) / 2
 
+    @property
+    def width(self) -> float:
+        return self.max_x - self.min_x
+
+    @property
+    def depth(self) -> float:
+        return self.max_y - self.min_y
+
 
 @dataclass(frozen=True)
 class Plane:
@@ -68,3 +76,32 @@ def create_box_brush(
             Plane(1, 0, 0, -max_x),
         ],
     )
+
+
+def create_convex_prism_brush(
+    points: list[tuple[float, float]],
+    min_z: float,
+    max_z: float,
+    material: str = "_emptyname",
+) -> Brush:
+    """Create a convex vertical prism from a CCW or clockwise polygon."""
+    from math import hypot
+
+    if len(points) < 3 or min_z >= max_z:
+        raise ValueError("Convex prism requires a polygon and positive height")
+    signed_area = sum(
+        a[0] * b[1] - b[0] * a[1]
+        for a, b in zip(points, points[1:] + points[:1])
+    ) / 2
+    if signed_area < 0:
+        points = list(reversed(points))
+
+    planes = [Plane(0, 0, -1, min_z), Plane(0, 0, 1, -max_z)]
+    for start, end in zip(points, points[1:] + points[:1]):
+        dx, dy = end[0] - start[0], end[1] - start[1]
+        length = hypot(dx, dy)
+        if length <= 1e-9:
+            raise ValueError("Convex prism contains a zero-length edge")
+        a, b = dy / length, -dx / length
+        planes.append(Plane(a, b, 0, -(a * start[0] + b * start[1])))
+    return Brush(planes=planes, material=material)

@@ -1,10 +1,14 @@
 from dataclasses import dataclass
+from math import hypot
 
 from dmd.core.config import (
     DEFAULT_CEILING_THICKNESS,
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
+from dmd.core.footprint import Footprint2D, UnsupportedGeometryError
+from dmd.core.geometry import create_convex_prism_brush
+from dmd.core.shell import StructuralShell
 
 
 @dataclass(frozen=True)
@@ -16,3 +20,74 @@ class ExtrusionDefinition:
     wall_thickness: float = DEFAULT_WALL_THICKNESS
     floor_thickness: float = DEFAULT_FLOOR_THICKNESS
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
+
+
+def _offset_convex_polygon(
+    points: list[tuple[float, float]],
+    distance: float,
+) -> list[tuple[float, float]]:
+    shifted_lines = []
+    for start, end in zip(points, points[1:] + points[:1]):
+        dx, dy = end[0] - start[0], end[1] - start[1]
+        length = hypot(dx, dy)
+        normal = (dy / length, -dx / length)
+        shifted_lines.append((
+            (start[0] + normal[0] * distance, start[1] + normal[1] * distance),
+            (dx, dy),
+        ))
+
+    result = []
+    for index, (point_b, direction_b) in enumerate(shifted_lines):
+        point_a, direction_a = shifted_lines[index - 1]
+        denominator = direction_a[0] * direction_b[1] - direction_a[1] * direction_b[0]
+        if abs(denominator) <= 1e-9:
+            result.append(point_b)
+            continue
+        delta = (point_b[0] - point_a[0], point_b[1] - point_a[1])
+        scale = (delta[0] * direction_b[1] - delta[1] * direction_b[0]) / denominator
+        result.append((
+            point_a[0] + scale * direction_a[0],
+            point_a[1] + scale * direction_a[1],
+        ))
+    return result
+
+
+def build_convex_hollow_shell(
+    footprint: Footprint2D,
+    extrusion: ExtrusionDefinition,
+    material: str = "_emptyname",
+) -> StructuralShell:
+    """Extrude a closed convex footprint into a hollow structural shell."""
+    footprint.validate()
+    if not footprint.closed:
+        raise UnsupportedGeometryError("Room extrusion requires a closed Footprint2D")
+    if not footprint.is_convex:
+        raise UnsupportedGeometryError(
+            "Concave footprints require convex decomposition, which is not implemented in M4."
+        )
+
+    inner = [(vertex.x, vertex.y) for vertex in footprint.normalized_vertices()]
+    outer = _offset_convex_polygon(inner, extrusion.wall_thickness)
+    z0 = extrusion.base_z
+    z1 = z0 + extrusion.height
+    floor = create_convex_prism_brush(
+        outer, z0 - extrusion.floor_thickness, z0, material,
+    )
+    ceiling = create_convex_prism_brush(
+        outer, z1, z1 + extrusion.ceiling_thickness, material,
+    )
+    walls = [
+        create_convex_prism_brush(
+            [inner[index], inner[(index + 1) % len(inner)],
+             outer[(index + 1) % len(outer)], outer[index]],
+            z0,
+            z1,
+            material,
+        )
+        for index in range(len(inner))
+    ]
+    return StructuralShell(
+        floor_brushes=[floor],
+        wall_brushes=walls,
+        ceiling_brushes=[ceiling],
+    )

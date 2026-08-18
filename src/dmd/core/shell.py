@@ -24,3 +24,6 @@ class StructuralShell:
             *self.ceiling_brushes,
             *self.wall_brushes,
         ]
+
+    def all_brushes(self) -> list[Brush]:
+        return self.generate_brushes()
