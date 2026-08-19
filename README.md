@@ -445,6 +445,10 @@ Desktop UI
 Some base models near the beginning of this sequence already exist, but their
 full editing and import workflows do not.
 
+DMD includes a parametric boundary foundation and supports chamfer/polygonal
+bevel operations on compatible `Footprint2D` corners. This does not yet include
+SVG curve conversion, adaptive curve evaluation, or patch geometry.
+
 Leak detection is planned as assistance, not as a guarantee that generated
 maps are leak-free. Future validation may identify open or incomplete geometry,
 invalid footprints, shells that cannot be formed, potential leaks, invalid
