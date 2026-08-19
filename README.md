@@ -449,6 +449,9 @@ DMD includes a parametric boundary foundation and supports chamfer/polygonal
 bevel operations on compatible `Footprint2D` corners. This does not yet include
 SVG curve conversion, adaptive curve evaluation, or patch geometry.
 
+DMD can detect and safely repair selected small topology gaps while preserving
+larger or explicitly intentional openings for review.
+
 Leak detection is planned as assistance, not as a guarantee that generated
 maps are leak-free. Future validation may identify open or incomplete geometry,
 invalid footprints, shells that cannot be formed, potential leaks, invalid
