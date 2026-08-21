@@ -3,6 +3,7 @@ from math import ceil
 
 from dmd.core.connection import Connection
 from dmd.core.deck import Deck
+from dmd.core.deck_region import DEFAULT_DECK, DEFAULT_DECK_ID, DeckBounds, DeckRegion
 from dmd.core.geometry import Brush
 from dmd.objects.corridor import Corridor
 from dmd.objects.room import Room
@@ -14,28 +15,38 @@ class Level:
     """An individual map that can contain decks and architectural objects."""
 
     name: str
-    decks: list[Deck] = field(default_factory=list)
+    decks: list[Deck | DeckRegion] = field(default_factory=list)
     rooms: list[Room] = field(default_factory=list)
     corridors: list[Corridor] = field(default_factory=list)
     connections: list[Connection] = field(default_factory=list)
     solids: list[Solid] = field(default_factory=list)
+    # Approved pre-extrusion records. They carry Deck/Z semantics but generate
+    # no brushes until explicitly materialized by the extrusion pipeline.
+    incoming_layouts: list[object] = field(default_factory=list)
+    connector_records: list[object] = field(default_factory=list)
+    connector_reservations: list[object] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         deck_ids = [deck.id for deck in self.decks]
-        deck_indexes = [deck.index for deck in self.decks]
+        deck_indexes = [deck.index for deck in self.decks if hasattr(deck, "index")]
         if len(deck_ids) != len(set(deck_ids)):
             raise ValueError("Duplicate Deck ID")
         if len(deck_indexes) != len(set(deck_indexes)):
             raise ValueError("Duplicate Deck index")
 
-    def add_deck(self, deck: Deck) -> None:
+    def add_deck(self, deck: Deck | DeckRegion) -> None:
         if any(existing.id == deck.id for existing in self.decks):
             raise ValueError(f"Duplicate Deck ID: {deck.id}")
-        if any(existing.index == deck.index for existing in self.decks):
+        if (hasattr(deck, "index") and
+                any(hasattr(existing, "index") and existing.index == deck.index
+                    for existing in self.decks)):
             raise ValueError(f"Duplicate Deck index: {deck.index}")
         self.decks.append(deck)
 
-    def get_deck(self, deck_id: str) -> Deck:
+    def get_deck(self, deck_id: str) -> Deck | DeckRegion:
+        if deck_id == DEFAULT_DECK_ID and not any(
+                deck.id == DEFAULT_DECK_ID for deck in self.decks):
+            return DEFAULT_DECK
         for deck in self.decks:
             if deck.id == deck_id:
                 return deck
@@ -102,6 +113,66 @@ class Level:
 
     def add_solid(self, solid: Solid) -> None:
         self.solids.append(solid)
+
+    def iter_architectural_objects(self):
+        yield from self.rooms
+        yield from self.corridors
+        yield from self.solids
+
+    def deck_of(self, obj) -> Deck | DeckRegion:
+        """Return primary organizational Deck; unassigned legacy objects are default."""
+        if not any(candidate is obj for candidate in self.iter_architectural_objects()):
+            raise ValueError("Object is not a member of this Level")
+        return self.get_deck(obj.deck_id or DEFAULT_DECK_ID)
+
+    def members_of(self, deck_id: str) -> list[object]:
+        self.get_deck(deck_id)
+        return [obj for obj in self.iter_architectural_objects()
+                if (obj.deck_id or DEFAULT_DECK_ID) == deck_id]
+
+    def objects_by_type(self, deck_id: str, object_type: type) -> list[object]:
+        return [obj for obj in self.members_of(deck_id) if isinstance(obj, object_type)]
+
+    def assign_to_deck(self, obj, deck_id: str) -> None:
+        self.get_deck(deck_id)
+        if not any(candidate is obj for candidate in self.iter_architectural_objects()):
+            raise ValueError("Object is not a member of this Level")
+        obj.deck_id = deck_id
+
+    def remove_deck(self, deck_id: str) -> Deck | DeckRegion:
+        if deck_id == DEFAULT_DECK_ID:
+            raise ValueError("Default Deck cannot be removed")
+        deck = self.get_deck(deck_id)
+        if self.members_of(deck_id):
+            raise ValueError("Cannot remove a Deck while it has members")
+        self.decks.remove(deck)
+        return deck
+
+    def validate_deck_membership(self) -> None:
+        identities = [id(obj) for obj in self.iter_architectural_objects()]
+        if len(identities) != len(set(identities)):
+            raise ValueError("Duplicate architectural object membership")
+        for obj in self.iter_architectural_objects():
+            self.get_deck(obj.deck_id or DEFAULT_DECK_ID)
+
+    def deck_bounds(self, deck_id: str) -> DeckBounds | None:
+        members = self.members_of(deck_id)
+        if not members:
+            return None
+        xy_bounds = []
+        for obj in members:
+            if isinstance(obj, Room):
+                xy_bounds.append(obj.bounds)
+            else:
+                xy_bounds.append(obj.footprint.bounds)
+        return DeckBounds(
+            min(item.min_x for item in xy_bounds),
+            min(item.min_y for item in xy_bounds),
+            min(obj.outer_bottom_z(self) for obj in members),
+            max(item.max_x for item in xy_bounds),
+            max(item.max_y for item in xy_bounds),
+            max(obj.outer_top_z(self) for obj in members),
+        )
 
     def generate_brushes(self) -> list[Brush]:
         objects = [*self.rooms, *self.corridors, *self.solids]

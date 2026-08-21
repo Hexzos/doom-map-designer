@@ -1,0 +1,1987 @@
+{
+  "wall": {
+    "count": 9193,
+    "statistics": {
+      "count": 9193,
+      "minimum": 0.9990234374997726,
+      "maximum": 64.0,
+      "mean": 16.108360784994705,
+      "median": 12.0,
+      "p10": 8.0,
+      "p25": 8.0,
+      "p50": 12.0,
+      "p75": 16.00016975519975,
+      "p90": 32.0,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": 8,
+        "frequency": 3894,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 16,
+        "frequency": 2342,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 32,
+        "frequency": 1201,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 24,
+        "frequency": 331,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 4,
+        "frequency": 290,
+        "map_count": 25,
+        "map_coverage": 0.8928571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 1,
+        "frequency": 235,
+        "map_count": 24,
+        "map_coverage": 0.8571428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 218,
+        "map_count": 23,
+        "map_coverage": 0.8214285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 2,
+        "frequency": 128,
+        "map_count": 24,
+        "map_coverage": 0.8571428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 48,
+        "frequency": 110,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 40,
+        "frequency": 89,
+        "map_count": 25,
+        "map_coverage": 0.8928571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 12,
+        "frequency": 85,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 20,
+        "frequency": 45,
+        "map_count": 18,
+        "map_coverage": 0.6428571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 36,
+        "frequency": 43,
+        "map_count": 18,
+        "map_coverage": 0.6428571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28,
+        "frequency": 19,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 56,
+        "frequency": 19,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 18,
+        "frequency": 17,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 6,
+        "frequency": 16,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 14,
+        "frequency": 14,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 10,
+        "frequency": 13,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 44,
+        "frequency": 13,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 36,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 36,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 42,
+        "map": "maps/game/admin.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 38,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 56,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 36,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 52,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 44,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 44,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 37,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "floor": {
+    "count": 4539,
+    "statistics": {
+      "count": 4539,
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "mean": 14.47477903405259,
+      "median": 8.0,
+      "p10": 8.0,
+      "p25": 8.0,
+      "p50": 8.0,
+      "p75": 16.0,
+      "p90": 32.0,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": 8,
+        "frequency": 2521,
+        "map_count": 28,
+        "map_coverage": 1.0,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 16,
+        "frequency": 1001,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 32,
+        "frequency": 463,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 4,
+        "frequency": 127,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 24,
+        "frequency": 100,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 82,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 2,
+        "frequency": 45,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 56,
+        "frequency": 31,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 48,
+        "frequency": 29,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 40,
+        "frequency": 29,
+        "map_count": 17,
+        "map_coverage": 0.6071428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 12,
+        "frequency": 16,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28.054,
+        "frequency": 13,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 1,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 20,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28,
+        "frequency": 9,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 6,
+        "frequency": 7,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28.056,
+        "frequency": 7,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 28.057,
+        "frequency": 6,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 28.053,
+        "frequency": 5,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 18,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 44,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 38,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 56,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 36,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "ceiling": {
+    "count": 4539,
+    "statistics": {
+      "count": 4539,
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "mean": 14.47477903405259,
+      "median": 8.0,
+      "p10": 8.0,
+      "p25": 8.0,
+      "p50": 8.0,
+      "p75": 16.0,
+      "p90": 32.0,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": 8,
+        "frequency": 2521,
+        "map_count": 28,
+        "map_coverage": 1.0,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 16,
+        "frequency": 1001,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 32,
+        "frequency": 463,
+        "map_count": 27,
+        "map_coverage": 0.9642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 4,
+        "frequency": 127,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 24,
+        "frequency": 100,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 82,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 2,
+        "frequency": 45,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 56,
+        "frequency": 31,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 48,
+        "frequency": 29,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 40,
+        "frequency": 29,
+        "map_count": 17,
+        "map_coverage": 0.6071428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 12,
+        "frequency": 16,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28.054,
+        "frequency": 13,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 1,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 20,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28,
+        "frequency": 9,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 6,
+        "frequency": 7,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 28.056,
+        "frequency": 7,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 28.057,
+        "frequency": 6,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 28.053,
+        "frequency": 5,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 18,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/admin.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 44,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 38,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 48,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 56,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 40,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 36,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 64,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 32,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "trim_excluded": true,
+  "authority": "MEASURED"
+}

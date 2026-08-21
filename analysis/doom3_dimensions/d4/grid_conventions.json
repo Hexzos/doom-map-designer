@@ -1,0 +1,917 @@
+{
+  "campaign_semantic_filter": {
+    "STRUCTURAL": {
+      "x": {
+        "1": {
+          "aligned": 51903,
+          "total": 52520,
+          "percentage": 98.82520944402133
+        },
+        "2": {
+          "aligned": 51383,
+          "total": 52520,
+          "percentage": 97.83511043412034
+        },
+        "4": {
+          "aligned": 50636,
+          "total": 52520,
+          "percentage": 96.41279512566642
+        },
+        "8": {
+          "aligned": 48833,
+          "total": 52520,
+          "percentage": 92.97981721249047
+        },
+        "16": {
+          "aligned": 40935,
+          "total": 52520,
+          "percentage": 77.94173648134044
+        },
+        "32": {
+          "aligned": 34214,
+          "total": 52520,
+          "percentage": 65.14470677837014
+        },
+        "64": {
+          "aligned": 22428,
+          "total": 52520,
+          "percentage": 42.7037319116527
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 52002,
+          "total": 52520,
+          "percentage": 99.01370906321402
+        },
+        "2": {
+          "aligned": 51452,
+          "total": 52520,
+          "percentage": 97.96648895658797
+        },
+        "4": {
+          "aligned": 50688,
+          "total": 52520,
+          "percentage": 96.51180502665652
+        },
+        "8": {
+          "aligned": 48949,
+          "total": 52520,
+          "percentage": 93.2006854531607
+        },
+        "16": {
+          "aligned": 40951,
+          "total": 52520,
+          "percentage": 77.97220106626047
+        },
+        "32": {
+          "aligned": 33942,
+          "total": 52520,
+          "percentage": 64.62680883472963
+        },
+        "64": {
+          "aligned": 22717,
+          "total": 52520,
+          "percentage": 43.253998476770754
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 52234,
+          "total": 52520,
+          "percentage": 99.45544554455445
+        },
+        "2": {
+          "aligned": 52036,
+          "total": 52520,
+          "percentage": 99.07844630616907
+        },
+        "4": {
+          "aligned": 51640,
+          "total": 52520,
+          "percentage": 98.32444782939832
+        },
+        "8": {
+          "aligned": 50389,
+          "total": 52520,
+          "percentage": 95.94249809596344
+        },
+        "16": {
+          "aligned": 41505,
+          "total": 52520,
+          "percentage": 79.02703731911652
+        },
+        "32": {
+          "aligned": 35822,
+          "total": 52520,
+          "percentage": 68.2063975628332
+        },
+        "64": {
+          "aligned": 25143,
+          "total": 52520,
+          "percentage": 47.87319116527037
+        }
+      }
+    },
+    "DETAIL": {
+      "x": {
+        "1": {
+          "aligned": 112515,
+          "total": 116260,
+          "percentage": 96.77877171856184
+        },
+        "2": {
+          "aligned": 109539,
+          "total": 116260,
+          "percentage": 94.218991914674
+        },
+        "4": {
+          "aligned": 105450,
+          "total": 116260,
+          "percentage": 90.70187510751764
+        },
+        "8": {
+          "aligned": 97723,
+          "total": 116260,
+          "percentage": 84.05556511267848
+        },
+        "16": {
+          "aligned": 77834,
+          "total": 116260,
+          "percentage": 66.94821950799931
+        },
+        "32": {
+          "aligned": 58714,
+          "total": 116260,
+          "percentage": 50.50232238087047
+        },
+        "64": {
+          "aligned": 33923,
+          "total": 116260,
+          "percentage": 29.178565284706693
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 112625,
+          "total": 116260,
+          "percentage": 96.87338723550663
+        },
+        "2": {
+          "aligned": 109571,
+          "total": 116260,
+          "percentage": 94.2465164286943
+        },
+        "4": {
+          "aligned": 105778,
+          "total": 116260,
+          "percentage": 90.98400137622569
+        },
+        "8": {
+          "aligned": 98042,
+          "total": 116260,
+          "percentage": 84.32995011181833
+        },
+        "16": {
+          "aligned": 77406,
+          "total": 116260,
+          "percentage": 66.58007913297781
+        },
+        "32": {
+          "aligned": 57442,
+          "total": 116260,
+          "percentage": 49.40822294856356
+        },
+        "64": {
+          "aligned": 32424,
+          "total": 116260,
+          "percentage": 27.889213831068293
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 113635,
+          "total": 116260,
+          "percentage": 97.74212970927232
+        },
+        "2": {
+          "aligned": 110683,
+          "total": 116260,
+          "percentage": 95.20299329089971
+        },
+        "4": {
+          "aligned": 106763,
+          "total": 116260,
+          "percentage": 91.83124032341304
+        },
+        "8": {
+          "aligned": 99569,
+          "total": 116260,
+          "percentage": 85.64338551522451
+        },
+        "16": {
+          "aligned": 81719,
+          "total": 116260,
+          "percentage": 70.28986753827627
+        },
+        "32": {
+          "aligned": 66741,
+          "total": 116260,
+          "percentage": 57.406674694649915
+        },
+        "64": {
+          "aligned": 38830,
+          "total": 116260,
+          "percentage": 33.399277481506964
+        }
+      }
+    },
+    "TRIM": {
+      "x": {
+        "1": {
+          "aligned": 102682,
+          "total": 103988,
+          "percentage": 98.74408585606031
+        },
+        "2": {
+          "aligned": 100370,
+          "total": 103988,
+          "percentage": 96.52075239450706
+        },
+        "4": {
+          "aligned": 96145,
+          "total": 103988,
+          "percentage": 92.45778359041428
+        },
+        "8": {
+          "aligned": 88698,
+          "total": 103988,
+          "percentage": 85.29638035157903
+        },
+        "16": {
+          "aligned": 66979,
+          "total": 103988,
+          "percentage": 64.41031657498942
+        },
+        "32": {
+          "aligned": 54821,
+          "total": 103988,
+          "percentage": 52.71858291341308
+        },
+        "64": {
+          "aligned": 33903,
+          "total": 103988,
+          "percentage": 32.60280032311421
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 102578,
+          "total": 103988,
+          "percentage": 98.64407431626726
+        },
+        "2": {
+          "aligned": 100203,
+          "total": 103988,
+          "percentage": 96.36015694118552
+        },
+        "4": {
+          "aligned": 95974,
+          "total": 103988,
+          "percentage": 92.29334153940839
+        },
+        "8": {
+          "aligned": 88646,
+          "total": 103988,
+          "percentage": 85.2463745816825
+        },
+        "16": {
+          "aligned": 66356,
+          "total": 103988,
+          "percentage": 63.81120898565219
+        },
+        "32": {
+          "aligned": 53445,
+          "total": 103988,
+          "percentage": 51.395353309997304
+        },
+        "64": {
+          "aligned": 31923,
+          "total": 103988,
+          "percentage": 30.69873446936185
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 102446,
+          "total": 103988,
+          "percentage": 98.51713659268377
+        },
+        "2": {
+          "aligned": 100663,
+          "total": 103988,
+          "percentage": 96.80251567488556
+        },
+        "4": {
+          "aligned": 96551,
+          "total": 103988,
+          "percentage": 92.84821325537563
+        },
+        "8": {
+          "aligned": 90293,
+          "total": 103988,
+          "percentage": 86.83021117821286
+        },
+        "16": {
+          "aligned": 60210,
+          "total": 103988,
+          "percentage": 57.900911643651185
+        },
+        "32": {
+          "aligned": 51846,
+          "total": 103988,
+          "percentage": 49.857675885679114
+        },
+        "64": {
+          "aligned": 32733,
+          "total": 103988,
+          "percentage": 31.477670500442358
+        }
+      }
+    }
+  },
+  "raw_reference": {
+    "structural_brush_coordinates": {
+      "x": {
+        "1": {
+          "aligned": 202032,
+          "total": 311868,
+          "percentage": 64.7812536072954
+        },
+        "2": {
+          "aligned": 199238,
+          "total": 311868,
+          "percentage": 63.885361755614554
+        },
+        "4": {
+          "aligned": 195157,
+          "total": 311868,
+          "percentage": 62.57679531083664
+        },
+        "8": {
+          "aligned": 186050,
+          "total": 311868,
+          "percentage": 59.656649608167555
+        },
+        "16": {
+          "aligned": 151355,
+          "total": 311868,
+          "percentage": 48.53175061243859
+        },
+        "32": {
+          "aligned": 126105,
+          "total": 311868,
+          "percentage": 40.43537650544461
+        },
+        "64": {
+          "aligned": 81585,
+          "total": 311868,
+          "percentage": 26.160106198776404
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 203834,
+          "total": 311868,
+          "percentage": 65.35906216732721
+        },
+        "2": {
+          "aligned": 201185,
+          "total": 311868,
+          "percentage": 64.50966434517167
+        },
+        "4": {
+          "aligned": 197317,
+          "total": 311868,
+          "percentage": 63.26939602652404
+        },
+        "8": {
+          "aligned": 188217,
+          "total": 311868,
+          "percentage": 60.35149486321136
+        },
+        "16": {
+          "aligned": 151920,
+          "total": 311868,
+          "percentage": 48.71291700334757
+        },
+        "32": {
+          "aligned": 125315,
+          "total": 311868,
+          "percentage": 40.18206420665153
+        },
+        "64": {
+          "aligned": 79375,
+          "total": 311868,
+          "percentage": 25.451473059114754
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 285030,
+          "total": 311868,
+          "percentage": 91.39443610758397
+        },
+        "2": {
+          "aligned": 280121,
+          "total": 311868,
+          "percentage": 89.82037272179255
+        },
+        "4": {
+          "aligned": 272526,
+          "total": 311868,
+          "percentage": 87.38504752010466
+        },
+        "8": {
+          "aligned": 259099,
+          "total": 311868,
+          "percentage": 83.07970038606076
+        },
+        "16": {
+          "aligned": 198542,
+          "total": 311868,
+          "percentage": 63.66219041389306
+        },
+        "32": {
+          "aligned": 166772,
+          "total": 311868,
+          "percentage": 53.47518822065746
+        },
+        "64": {
+          "aligned": 105752,
+          "total": 311868,
+          "percentage": 33.90921800248823
+        }
+      }
+    },
+    "patch_bound_coordinates": {
+      "x": {
+        "1": {
+          "aligned": 60029,
+          "total": 82988,
+          "percentage": 72.33455439340628
+        },
+        "2": {
+          "aligned": 50133,
+          "total": 82988,
+          "percentage": 60.40993878633056
+        },
+        "4": {
+          "aligned": 40005,
+          "total": 82988,
+          "percentage": 48.20576468887068
+        },
+        "8": {
+          "aligned": 30259,
+          "total": 82988,
+          "percentage": 36.46189810575023
+        },
+        "16": {
+          "aligned": 20240,
+          "total": 82988,
+          "percentage": 24.389068299031184
+        },
+        "32": {
+          "aligned": 12700,
+          "total": 82988,
+          "percentage": 15.303417361546247
+        },
+        "64": {
+          "aligned": 7614,
+          "total": 82988,
+          "percentage": 9.174820455969538
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 59532,
+          "total": 82988,
+          "percentage": 71.73567262736782
+        },
+        "2": {
+          "aligned": 49552,
+          "total": 82988,
+          "percentage": 59.70983756687714
+        },
+        "4": {
+          "aligned": 39957,
+          "total": 82988,
+          "percentage": 48.147925001204996
+        },
+        "8": {
+          "aligned": 29985,
+          "total": 82988,
+          "percentage": 36.131729888658604
+        },
+        "16": {
+          "aligned": 20396,
+          "total": 82988,
+          "percentage": 24.577047283944665
+        },
+        "32": {
+          "aligned": 12894,
+          "total": 82988,
+          "percentage": 15.537186099195065
+        },
+        "64": {
+          "aligned": 7591,
+          "total": 82988,
+          "percentage": 9.14710560562973
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 58648,
+          "total": 82988,
+          "percentage": 70.67045837952475
+        },
+        "2": {
+          "aligned": 45860,
+          "total": 82988,
+          "percentage": 55.26100159059141
+        },
+        "4": {
+          "aligned": 36606,
+          "total": 82988,
+          "percentage": 44.10999180604425
+        },
+        "8": {
+          "aligned": 28362,
+          "total": 82988,
+          "percentage": 34.17602544946257
+        },
+        "16": {
+          "aligned": 19819,
+          "total": 82988,
+          "percentage": 23.881766038463393
+        },
+        "32": {
+          "aligned": 14147,
+          "total": 82988,
+          "percentage": 17.04704294596809
+        },
+        "64": {
+          "aligned": 9173,
+          "total": 82988,
+          "percentage": 11.053405311611318
+        }
+      }
+    },
+    "by_map_classification": {
+      "CAMPAIGN": {
+        "x": {
+          "1": {
+            "aligned": 186631,
+            "total": 283262,
+            "percentage": 65.8863525640573
+          },
+          "2": {
+            "aligned": 184167,
+            "total": 283262,
+            "percentage": 65.01648650366093
+          },
+          "4": {
+            "aligned": 180378,
+            "total": 283262,
+            "percentage": 63.6788556177673
+          },
+          "8": {
+            "aligned": 172202,
+            "total": 283262,
+            "percentage": 60.792481871906574
+          },
+          "16": {
+            "aligned": 140898,
+            "total": 283262,
+            "percentage": 49.74122896823435
+          },
+          "32": {
+            "aligned": 118976,
+            "total": 283262,
+            "percentage": 42.0021040591396
+          },
+          "64": {
+            "aligned": 77216,
+            "total": 283262,
+            "percentage": 27.259568879694417
+          }
+        },
+        "y": {
+          "1": {
+            "aligned": 188222,
+            "total": 283262,
+            "percentage": 66.44802338471098
+          },
+          "2": {
+            "aligned": 185676,
+            "total": 283262,
+            "percentage": 65.5492088596423
+          },
+          "4": {
+            "aligned": 181996,
+            "total": 283262,
+            "percentage": 64.2500582499594
+          },
+          "8": {
+            "aligned": 173868,
+            "total": 283262,
+            "percentage": 61.38062994683367
+          },
+          "16": {
+            "aligned": 141515,
+            "total": 283262,
+            "percentage": 49.95904851339043
+          },
+          "32": {
+            "aligned": 117489,
+            "total": 283262,
+            "percentage": 41.47714836441175
+          },
+          "64": {
+            "aligned": 74749,
+            "total": 283262,
+            "percentage": 26.388643729127097
+          }
+        },
+        "z": {
+          "1": {
+            "aligned": 259794,
+            "total": 283262,
+            "percentage": 91.71509062281562
+          },
+          "2": {
+            "aligned": 256029,
+            "total": 283262,
+            "percentage": 90.3859324582895
+          },
+          "4": {
+            "aligned": 249369,
+            "total": 283262,
+            "percentage": 88.03475227880902
+          },
+          "8": {
+            "aligned": 237733,
+            "total": 283262,
+            "percentage": 83.92689453580078
+          },
+          "16": {
+            "aligned": 183198,
+            "total": 283262,
+            "percentage": 64.67440037844823
+          },
+          "32": {
+            "aligned": 155384,
+            "total": 283262,
+            "percentage": 54.85522237363289
+          },
+          "64": {
+            "aligned": 98257,
+            "total": 283262,
+            "percentage": 34.68767430859064
+          }
+        }
+      },
+      "MULTIPLAYER": {
+        "x": {
+          "1": {
+            "aligned": 15259,
+            "total": 28366,
+            "percentage": 53.79327363745329
+          },
+          "2": {
+            "aligned": 14929,
+            "total": 28366,
+            "percentage": 52.629909046041035
+          },
+          "4": {
+            "aligned": 14546,
+            "total": 28366,
+            "percentage": 51.27970105055348
+          },
+          "8": {
+            "aligned": 13815,
+            "total": 28366,
+            "percentage": 48.702672213213
+          },
+          "16": {
+            "aligned": 10427,
+            "total": 28366,
+            "percentage": 36.758795741380524
+          },
+          "32": {
+            "aligned": 7101,
+            "total": 28366,
+            "percentage": 25.033490798843687
+          },
+          "64": {
+            "aligned": 4337,
+            "total": 28366,
+            "percentage": 15.289431008954383
+          }
+        },
+        "y": {
+          "1": {
+            "aligned": 15580,
+            "total": 28366,
+            "percentage": 54.92491010364521
+          },
+          "2": {
+            "aligned": 15277,
+            "total": 28366,
+            "percentage": 53.856729887893955
+          },
+          "4": {
+            "aligned": 15089,
+            "total": 28366,
+            "percentage": 53.19396460551364
+          },
+          "8": {
+            "aligned": 14317,
+            "total": 28366,
+            "percentage": 50.47239653105831
+          },
+          "16": {
+            "aligned": 10385,
+            "total": 28366,
+            "percentage": 36.61073115701897
+          },
+          "32": {
+            "aligned": 7806,
+            "total": 28366,
+            "percentage": 27.518860607769867
+          },
+          "64": {
+            "aligned": 4605,
+            "total": 28366,
+            "percentage": 16.234224071071
+          }
+        },
+        "z": {
+          "1": {
+            "aligned": 24996,
+            "total": 28366,
+            "percentage": 88.1195797786082
+          },
+          "2": {
+            "aligned": 23852,
+            "total": 28366,
+            "percentage": 84.08658252837904
+          },
+          "4": {
+            "aligned": 22917,
+            "total": 28366,
+            "percentage": 80.79038285271099
+          },
+          "8": {
+            "aligned": 21126,
+            "total": 28366,
+            "percentage": 74.47648593386448
+          },
+          "16": {
+            "aligned": 15306,
+            "total": 28366,
+            "percentage": 53.95896495804837
+          },
+          "32": {
+            "aligned": 11354,
+            "total": 28366,
+            "percentage": 40.02679263907495
+          },
+          "64": {
+            "aligned": 7461,
+            "total": 28366,
+            "percentage": 26.302615807657055
+          }
+        }
+      },
+      "TEST_OR_DEVELOPMENT": {
+        "x": {
+          "1": {
+            "aligned": 142,
+            "total": 240,
+            "percentage": 59.166666666666664
+          },
+          "2": {
+            "aligned": 142,
+            "total": 240,
+            "percentage": 59.166666666666664
+          },
+          "4": {
+            "aligned": 233,
+            "total": 240,
+            "percentage": 97.08333333333333
+          },
+          "8": {
+            "aligned": 33,
+            "total": 240,
+            "percentage": 13.75
+          },
+          "16": {
+            "aligned": 30,
+            "total": 240,
+            "percentage": 12.5
+          },
+          "32": {
+            "aligned": 28,
+            "total": 240,
+            "percentage": 11.666666666666666
+          },
+          "64": {
+            "aligned": 32,
+            "total": 240,
+            "percentage": 13.333333333333334
+          }
+        },
+        "y": {
+          "1": {
+            "aligned": 32,
+            "total": 240,
+            "percentage": 13.333333333333334
+          },
+          "2": {
+            "aligned": 232,
+            "total": 240,
+            "percentage": 96.66666666666667
+          },
+          "4": {
+            "aligned": 232,
+            "total": 240,
+            "percentage": 96.66666666666667
+          },
+          "8": {
+            "aligned": 32,
+            "total": 240,
+            "percentage": 13.333333333333334
+          },
+          "16": {
+            "aligned": 20,
+            "total": 240,
+            "percentage": 8.333333333333334
+          },
+          "32": {
+            "aligned": 20,
+            "total": 240,
+            "percentage": 8.333333333333334
+          },
+          "64": {
+            "aligned": 21,
+            "total": 240,
+            "percentage": 8.75
+          }
+        },
+        "z": {
+          "1": {
+            "aligned": 240,
+            "total": 240,
+            "percentage": 100.0
+          },
+          "2": {
+            "aligned": 240,
+            "total": 240,
+            "percentage": 100.0
+          },
+          "4": {
+            "aligned": 240,
+            "total": 240,
+            "percentage": 100.0
+          },
+          "8": {
+            "aligned": 240,
+            "total": 240,
+            "percentage": 100.0
+          },
+          "16": {
+            "aligned": 38,
+            "total": 240,
+            "percentage": 15.833333333333334
+          },
+          "32": {
+            "aligned": 34,
+            "total": 240,
+            "percentage": 14.166666666666666
+          },
+          "64": {
+            "aligned": 34,
+            "total": 240,
+            "percentage": 14.166666666666666
+          }
+        }
+      }
+    }
+  },
+  "patch_control_points": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "reason": "D1 patch output preserves bounds/grid dimensions, not every control-point coordinate."
+  },
+  "recommended_grid": null
+}

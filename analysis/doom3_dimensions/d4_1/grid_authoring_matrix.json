@@ -1,0 +1,802 @@
+{
+  "measured_alignment": {
+    "STRUCTURAL": {
+      "x": {
+        "1": {
+          "aligned": 51903,
+          "total": 52520,
+          "percentage": 98.82520944402133
+        },
+        "2": {
+          "aligned": 51383,
+          "total": 52520,
+          "percentage": 97.83511043412034
+        },
+        "4": {
+          "aligned": 50636,
+          "total": 52520,
+          "percentage": 96.41279512566642
+        },
+        "8": {
+          "aligned": 48833,
+          "total": 52520,
+          "percentage": 92.97981721249047
+        },
+        "16": {
+          "aligned": 40935,
+          "total": 52520,
+          "percentage": 77.94173648134044
+        },
+        "32": {
+          "aligned": 34214,
+          "total": 52520,
+          "percentage": 65.14470677837014
+        },
+        "64": {
+          "aligned": 22428,
+          "total": 52520,
+          "percentage": 42.7037319116527
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 52002,
+          "total": 52520,
+          "percentage": 99.01370906321402
+        },
+        "2": {
+          "aligned": 51452,
+          "total": 52520,
+          "percentage": 97.96648895658797
+        },
+        "4": {
+          "aligned": 50688,
+          "total": 52520,
+          "percentage": 96.51180502665652
+        },
+        "8": {
+          "aligned": 48949,
+          "total": 52520,
+          "percentage": 93.2006854531607
+        },
+        "16": {
+          "aligned": 40951,
+          "total": 52520,
+          "percentage": 77.97220106626047
+        },
+        "32": {
+          "aligned": 33942,
+          "total": 52520,
+          "percentage": 64.62680883472963
+        },
+        "64": {
+          "aligned": 22717,
+          "total": 52520,
+          "percentage": 43.253998476770754
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 52234,
+          "total": 52520,
+          "percentage": 99.45544554455445
+        },
+        "2": {
+          "aligned": 52036,
+          "total": 52520,
+          "percentage": 99.07844630616907
+        },
+        "4": {
+          "aligned": 51640,
+          "total": 52520,
+          "percentage": 98.32444782939832
+        },
+        "8": {
+          "aligned": 50389,
+          "total": 52520,
+          "percentage": 95.94249809596344
+        },
+        "16": {
+          "aligned": 41505,
+          "total": 52520,
+          "percentage": 79.02703731911652
+        },
+        "32": {
+          "aligned": 35822,
+          "total": 52520,
+          "percentage": 68.2063975628332
+        },
+        "64": {
+          "aligned": 25143,
+          "total": 52520,
+          "percentage": 47.87319116527037
+        }
+      }
+    },
+    "DETAIL": {
+      "x": {
+        "1": {
+          "aligned": 112515,
+          "total": 116260,
+          "percentage": 96.77877171856184
+        },
+        "2": {
+          "aligned": 109539,
+          "total": 116260,
+          "percentage": 94.218991914674
+        },
+        "4": {
+          "aligned": 105450,
+          "total": 116260,
+          "percentage": 90.70187510751764
+        },
+        "8": {
+          "aligned": 97723,
+          "total": 116260,
+          "percentage": 84.05556511267848
+        },
+        "16": {
+          "aligned": 77834,
+          "total": 116260,
+          "percentage": 66.94821950799931
+        },
+        "32": {
+          "aligned": 58714,
+          "total": 116260,
+          "percentage": 50.50232238087047
+        },
+        "64": {
+          "aligned": 33923,
+          "total": 116260,
+          "percentage": 29.178565284706693
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 112625,
+          "total": 116260,
+          "percentage": 96.87338723550663
+        },
+        "2": {
+          "aligned": 109571,
+          "total": 116260,
+          "percentage": 94.2465164286943
+        },
+        "4": {
+          "aligned": 105778,
+          "total": 116260,
+          "percentage": 90.98400137622569
+        },
+        "8": {
+          "aligned": 98042,
+          "total": 116260,
+          "percentage": 84.32995011181833
+        },
+        "16": {
+          "aligned": 77406,
+          "total": 116260,
+          "percentage": 66.58007913297781
+        },
+        "32": {
+          "aligned": 57442,
+          "total": 116260,
+          "percentage": 49.40822294856356
+        },
+        "64": {
+          "aligned": 32424,
+          "total": 116260,
+          "percentage": 27.889213831068293
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 113635,
+          "total": 116260,
+          "percentage": 97.74212970927232
+        },
+        "2": {
+          "aligned": 110683,
+          "total": 116260,
+          "percentage": 95.20299329089971
+        },
+        "4": {
+          "aligned": 106763,
+          "total": 116260,
+          "percentage": 91.83124032341304
+        },
+        "8": {
+          "aligned": 99569,
+          "total": 116260,
+          "percentage": 85.64338551522451
+        },
+        "16": {
+          "aligned": 81719,
+          "total": 116260,
+          "percentage": 70.28986753827627
+        },
+        "32": {
+          "aligned": 66741,
+          "total": 116260,
+          "percentage": 57.406674694649915
+        },
+        "64": {
+          "aligned": 38830,
+          "total": 116260,
+          "percentage": 33.399277481506964
+        }
+      }
+    },
+    "TRIM": {
+      "x": {
+        "1": {
+          "aligned": 102682,
+          "total": 103988,
+          "percentage": 98.74408585606031
+        },
+        "2": {
+          "aligned": 100370,
+          "total": 103988,
+          "percentage": 96.52075239450706
+        },
+        "4": {
+          "aligned": 96145,
+          "total": 103988,
+          "percentage": 92.45778359041428
+        },
+        "8": {
+          "aligned": 88698,
+          "total": 103988,
+          "percentage": 85.29638035157903
+        },
+        "16": {
+          "aligned": 66979,
+          "total": 103988,
+          "percentage": 64.41031657498942
+        },
+        "32": {
+          "aligned": 54821,
+          "total": 103988,
+          "percentage": 52.71858291341308
+        },
+        "64": {
+          "aligned": 33903,
+          "total": 103988,
+          "percentage": 32.60280032311421
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 102578,
+          "total": 103988,
+          "percentage": 98.64407431626726
+        },
+        "2": {
+          "aligned": 100203,
+          "total": 103988,
+          "percentage": 96.36015694118552
+        },
+        "4": {
+          "aligned": 95974,
+          "total": 103988,
+          "percentage": 92.29334153940839
+        },
+        "8": {
+          "aligned": 88646,
+          "total": 103988,
+          "percentage": 85.2463745816825
+        },
+        "16": {
+          "aligned": 66356,
+          "total": 103988,
+          "percentage": 63.81120898565219
+        },
+        "32": {
+          "aligned": 53445,
+          "total": 103988,
+          "percentage": 51.395353309997304
+        },
+        "64": {
+          "aligned": 31923,
+          "total": 103988,
+          "percentage": 30.69873446936185
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 102446,
+          "total": 103988,
+          "percentage": 98.51713659268377
+        },
+        "2": {
+          "aligned": 100663,
+          "total": 103988,
+          "percentage": 96.80251567488556
+        },
+        "4": {
+          "aligned": 96551,
+          "total": 103988,
+          "percentage": 92.84821325537563
+        },
+        "8": {
+          "aligned": 90293,
+          "total": 103988,
+          "percentage": 86.83021117821286
+        },
+        "16": {
+          "aligned": 60210,
+          "total": 103988,
+          "percentage": 57.900911643651185
+        },
+        "32": {
+          "aligned": 51846,
+          "total": 103988,
+          "percentage": 49.857675885679114
+        },
+        "64": {
+          "aligned": 32733,
+          "total": 103988,
+          "percentage": 31.477670500442358
+        }
+      }
+    },
+    "SEALING": {
+      "x": {
+        "1": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "2": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "4": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "8": {
+          "aligned": 273,
+          "total": 274,
+          "percentage": 99.63503649635037
+        },
+        "16": {
+          "aligned": 230,
+          "total": 274,
+          "percentage": 83.94160583941606
+        },
+        "32": {
+          "aligned": 203,
+          "total": 274,
+          "percentage": 74.08759124087592
+        },
+        "64": {
+          "aligned": 180,
+          "total": 274,
+          "percentage": 65.69343065693431
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "2": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "4": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "8": {
+          "aligned": 266,
+          "total": 274,
+          "percentage": 97.08029197080292
+        },
+        "16": {
+          "aligned": 258,
+          "total": 274,
+          "percentage": 94.16058394160584
+        },
+        "32": {
+          "aligned": 229,
+          "total": 274,
+          "percentage": 83.57664233576642
+        },
+        "64": {
+          "aligned": 207,
+          "total": 274,
+          "percentage": 75.54744525547446
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "2": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "4": {
+          "aligned": 274,
+          "total": 274,
+          "percentage": 100.0
+        },
+        "8": {
+          "aligned": 273,
+          "total": 274,
+          "percentage": 99.63503649635037
+        },
+        "16": {
+          "aligned": 263,
+          "total": 274,
+          "percentage": 95.98540145985402
+        },
+        "32": {
+          "aligned": 233,
+          "total": 274,
+          "percentage": 85.03649635036497
+        },
+        "64": {
+          "aligned": 227,
+          "total": 274,
+          "percentage": 82.84671532846716
+        }
+      }
+    },
+    "STEP": {
+      "x": {
+        "1": {
+          "aligned": 6740,
+          "total": 6800,
+          "percentage": 99.11764705882354
+        },
+        "2": {
+          "aligned": 6709,
+          "total": 6800,
+          "percentage": 98.66176470588235
+        },
+        "4": {
+          "aligned": 6688,
+          "total": 6800,
+          "percentage": 98.3529411764706
+        },
+        "8": {
+          "aligned": 6596,
+          "total": 6800,
+          "percentage": 97.0
+        },
+        "16": {
+          "aligned": 5968,
+          "total": 6800,
+          "percentage": 87.76470588235294
+        },
+        "32": {
+          "aligned": 5491,
+          "total": 6800,
+          "percentage": 80.75
+        },
+        "64": {
+          "aligned": 3676,
+          "total": 6800,
+          "percentage": 54.05882352941176
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 6766,
+          "total": 6800,
+          "percentage": 99.5
+        },
+        "2": {
+          "aligned": 6711,
+          "total": 6800,
+          "percentage": 98.69117647058823
+        },
+        "4": {
+          "aligned": 6684,
+          "total": 6800,
+          "percentage": 98.29411764705883
+        },
+        "8": {
+          "aligned": 6594,
+          "total": 6800,
+          "percentage": 96.97058823529412
+        },
+        "16": {
+          "aligned": 5973,
+          "total": 6800,
+          "percentage": 87.83823529411765
+        },
+        "32": {
+          "aligned": 5495,
+          "total": 6800,
+          "percentage": 80.80882352941177
+        },
+        "64": {
+          "aligned": 3619,
+          "total": 6800,
+          "percentage": 53.220588235294116
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 6761,
+          "total": 6800,
+          "percentage": 99.42647058823529
+        },
+        "2": {
+          "aligned": 6755,
+          "total": 6800,
+          "percentage": 99.33823529411765
+        },
+        "4": {
+          "aligned": 6727,
+          "total": 6800,
+          "percentage": 98.92647058823529
+        },
+        "8": {
+          "aligned": 6561,
+          "total": 6800,
+          "percentage": 96.48529411764706
+        },
+        "16": {
+          "aligned": 4290,
+          "total": 6800,
+          "percentage": 63.088235294117645
+        },
+        "32": {
+          "aligned": 3297,
+          "total": 6800,
+          "percentage": 48.48529411764706
+        },
+        "64": {
+          "aligned": 2189,
+          "total": 6800,
+          "percentage": 32.19117647058823
+        }
+      }
+    },
+    "DOOR": {
+      "x": {
+        "1": {
+          "aligned": 1054,
+          "total": 1060,
+          "percentage": 99.43396226415095
+        },
+        "2": {
+          "aligned": 1013,
+          "total": 1060,
+          "percentage": 95.56603773584905
+        },
+        "4": {
+          "aligned": 937,
+          "total": 1060,
+          "percentage": 88.39622641509433
+        },
+        "8": {
+          "aligned": 725,
+          "total": 1060,
+          "percentage": 68.39622641509435
+        },
+        "16": {
+          "aligned": 551,
+          "total": 1060,
+          "percentage": 51.981132075471706
+        },
+        "32": {
+          "aligned": 490,
+          "total": 1060,
+          "percentage": 46.22641509433962
+        },
+        "64": {
+          "aligned": 224,
+          "total": 1060,
+          "percentage": 21.132075471698116
+        }
+      },
+      "y": {
+        "1": {
+          "aligned": 1048,
+          "total": 1060,
+          "percentage": 98.86792452830188
+        },
+        "2": {
+          "aligned": 1018,
+          "total": 1060,
+          "percentage": 96.0377358490566
+        },
+        "4": {
+          "aligned": 863,
+          "total": 1060,
+          "percentage": 81.41509433962264
+        },
+        "8": {
+          "aligned": 667,
+          "total": 1060,
+          "percentage": 62.924528301886795
+        },
+        "16": {
+          "aligned": 572,
+          "total": 1060,
+          "percentage": 53.9622641509434
+        },
+        "32": {
+          "aligned": 528,
+          "total": 1060,
+          "percentage": 49.81132075471698
+        },
+        "64": {
+          "aligned": 115,
+          "total": 1060,
+          "percentage": 10.849056603773585
+        }
+      },
+      "z": {
+        "1": {
+          "aligned": 1054,
+          "total": 1060,
+          "percentage": 99.43396226415095
+        },
+        "2": {
+          "aligned": 1035,
+          "total": 1060,
+          "percentage": 97.64150943396226
+        },
+        "4": {
+          "aligned": 948,
+          "total": 1060,
+          "percentage": 89.43396226415095
+        },
+        "8": {
+          "aligned": 800,
+          "total": 1060,
+          "percentage": 75.47169811320755
+        },
+        "16": {
+          "aligned": 660,
+          "total": 1060,
+          "percentage": 62.264150943396224
+        },
+        "32": {
+          "aligned": 440,
+          "total": 1060,
+          "percentage": 41.509433962264154
+        },
+        "64": {
+          "aligned": 259,
+          "total": 1060,
+          "percentage": 24.433962264150942
+        }
+      }
+    },
+    "PATCH_CONTROL_POINTS": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "editor_grid_range_documented": [
+    256,
+    128,
+    64,
+    32,
+    16,
+    8,
+    4,
+    2,
+    1,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "task_matrix": [
+    {
+      "task": "MACRO_LAYOUT",
+      "measured_doom3_grid_behavior": "32\u2013256 available; D4 rooms include large footprints",
+      "community_practice": "Coarse grids and 1024-unit editor blocks support blockout context",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "LOW",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "STRUCTURAL_BLOCK",
+      "measured_doom3_grid_behavior": "STRUCTURAL: 93% at 8, 78% at 16",
+      "community_practice": "Snapped brushes; examples use 8/16 for structural work",
+      "agreement": "STRONGLY_SUPPORTED",
+      "risk": "LOW",
+      "d5_implication": "SAFE_TO_INFORM_D5"
+    },
+    {
+      "task": "WORLD_SEALING",
+      "measured_doom3_grid_behavior": "SEALING alignment measured separately",
+      "community_practice": "Opaque snapped brush shells; small gaps increase leak risk",
+      "agreement": "SUPPORTED",
+      "risk": "HIGH",
+      "d5_implication": "SAFE_TO_INFORM_D5"
+    },
+    {
+      "task": "ROOM_CORRIDOR",
+      "measured_doom3_grid_behavior": "Room/corridor modes favor multiples of 8/16",
+      "community_practice": "Tutorials demonstrate grids 4 and 16 depending on construction",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "MEDIUM",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "DOOR_OPENING",
+      "measured_doom3_grid_behavior": "DOOR brush alignment measured separately",
+      "community_practice": "One TDM tutorial uses grid 8 for frames",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "MEDIUM",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "STAIRS_STEPS",
+      "measured_doom3_grid_behavior": "STEP alignment measured; semantics remain weak",
+      "community_practice": "Grid/brush practice applies, but explicit rise/run consensus absent",
+      "agreement": "NOT_DEMONSTRATED",
+      "risk": "HIGH",
+      "d5_implication": "REQUIRES_REVIEW"
+    },
+    {
+      "task": "SIMPLE_DETAIL",
+      "measured_doom3_grid_behavior": "DETAIL alignment remains high at small grids",
+      "community_practice": "Documentation favors func_static for fine detail; no universal grid",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "MEDIUM",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "TRIM",
+      "measured_doom3_grid_behavior": "TRIM alignment measured separately",
+      "community_practice": "Task-specific fine-grid practice is plausible but sparsely explicit",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "MEDIUM",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "FINE_DETAIL",
+      "measured_doom3_grid_behavior": "1\u20134 DU alignment available in measured detail/trim",
+      "community_practice": "Grid 4 room example and sub-unit editor availability provide context",
+      "agreement": "PARTIALLY_SUPPORTED",
+      "risk": "MEDIUM",
+      "d5_implication": "USE_WITH_CAUTION"
+    },
+    {
+      "task": "PATCH_MANIPULATION",
+      "measured_doom3_grid_behavior": "Patch control-point coordinates unavailable; 3x3 control grids dominate",
+      "community_practice": "Grid snap applies to patch points; control grid differs from editor grid/subdivision",
+      "agreement": "SUPPORTED",
+      "risk": "HIGH",
+      "d5_implication": "SAFE_TO_INFORM_D5"
+    },
+    {
+      "task": "VERTEX_CORRECTION",
+      "measured_doom3_grid_behavior": "No operation-history evidence in maps",
+      "community_practice": "Docs require snapped primitives; sub-unit grids exist for precision",
+      "agreement": "CONTEXT_ONLY",
+      "risk": "HIGH",
+      "d5_implication": "USE_WITH_CAUTION"
+    }
+  ],
+  "coarse_to_fine_hypothesis": "PARTIAL",
+  "grid_up_principle": "CONTEXT_ONLY; not broadly established by selected sources",
+  "world_sealing_grid_safety": "SUPPORTED",
+  "source_ids": [
+    "S1",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S8"
+  ],
+  "dmd_grid_presets_generated": 0,
+  "dmd_grid_behavior_implemented": false
+}

@@ -1,0 +1,29 @@
+{
+  "INSUFFICIENT_FOR_D5": [
+    "DOORS",
+    "GAMEPLAY_CLEARANCE"
+  ],
+  "REQUIRES_REVIEW": [
+    "STEPS_STAIRS"
+  ],
+  "SAFE_TO_INFORM_D5": [
+    "GRID",
+    "ROOMS",
+    "CORRIDORS",
+    "STRUCTURAL_THICKNESS",
+    "BRUSH_CONSTRUCTION",
+    "CONVEXITY",
+    "CSG_HOLLOW",
+    "LEAKS_SEALING",
+    "PATCHES",
+    "PATCH_SEALING",
+    "CURVED_ARCHITECTURE",
+    "VERTICAL_ARCHITECTURE"
+  ],
+  "USE_WITH_CAUTION": [
+    "STACKED_ARCHITECTURE",
+    "UNITS_TEXTURES"
+  ],
+  "ready_for_d5": true,
+  "policy": "No HIGH-severity contradiction undermines a major D4 conclusion."
+}

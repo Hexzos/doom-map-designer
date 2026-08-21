@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <path id="line" d="M 40 60 L 180 60" />
+  <path id="circular_arc" d="M 240 100 A 60 60 0 0 1 300 40" />
+  <path id="elliptical_arc" d="M 380 100 A 90 40 25 1 1 520 100" />
+  <path id="quadratic" d="M 40 240 Q 120 140 200 240 T 360 240" />
+  <path id="cubic" d="M 420 240 C 470 140 550 340 600 240 S 730 140 780 240" />
+  <path id="mixed_closed" d="M 80 400 L 220 400 A 40 40 0 0 1 260 440 C 220 480 120 480 80 440 Z" />
+</svg>

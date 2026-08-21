@@ -1,0 +1,512 @@
+{
+  "candidate_count": 58,
+  "reliability": {
+    "human_sample_size": 120,
+    "confirmation_rate": null,
+    "rejection_rate": null,
+    "reclassification_rate": null,
+    "uncertainty_rate": null,
+    "aggregate_human_sanity_check": "OK",
+    "per_candidate_results_available": false,
+    "reliability": "LOW RELIABILITY",
+    "evidence_strength": "LOW",
+    "population_size": 58,
+    "note": "Aggregate D3.1 approval; no per-candidate rates were inferred."
+  },
+  "step_count": {
+    "count": 58,
+    "statistics": {
+      "count": 58,
+      "minimum": 3.0,
+      "maximum": 11.0,
+      "mean": 5.362068965517241,
+      "median": 5.0,
+      "p10": 4.0,
+      "p25": 4.0,
+      "p50": 5.0,
+      "p75": 6.0,
+      "p90": 7.300000000000004,
+      "map_coverage_count": 25
+    },
+    "frequencies": [
+      {
+        "value": 4,
+        "frequency": 18,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 5,
+        "frequency": 18,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 6,
+        "frequency": 7,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 7,
+        "frequency": 6,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 3,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 8,
+        "frequency": 2,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 10,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 11,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 9,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 10,
+        "map": "maps/game/delta1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 11,
+        "map": "maps/game/delta2a.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 10,
+        "map": "maps/game/delta5.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "rise": {
+    "count": 253,
+    "statistics": {
+      "count": 253,
+      "minimum": 4.0,
+      "maximum": 1248.0,
+      "mean": 110.03952569169961,
+      "median": 32.0,
+      "p10": 8.0,
+      "p25": 16.0,
+      "p50": 32.0,
+      "p75": 168.0,
+      "p90": 243.20000000000005,
+      "map_coverage_count": 25
+    },
+    "frequencies": [
+      {
+        "value": 8,
+        "frequency": 44,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 32,
+        "frequency": 31,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 16,
+        "frequency": 22,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 24,
+        "frequency": 21,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 168,
+        "frequency": 12,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 9,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 136,
+        "frequency": 8,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 8,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 160,
+        "frequency": 8,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 96,
+        "frequency": 7,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 200,
+        "frequency": 7,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 6,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 4,
+        "frequency": 6,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 152,
+        "frequency": 5,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 56,
+        "frequency": 4,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 48,
+        "frequency": 4,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 128,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 224,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 176,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 12,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 488,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1248,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 1248,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 888,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 992,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 992,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 464,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "total_rise": {
+    "count": 58,
+    "statistics": {
+      "count": 58,
+      "minimum": 32.0,
+      "maximum": 2944.0,
+      "mean": 480.00000052616554,
+      "median": 360.0,
+      "p10": 188.4,
+      "p25": 224.0,
+      "p50": 360.0,
+      "p75": 524.0,
+      "p90": 874.4000000000003,
+      "map_coverage_count": 25
+    },
+    "frequencies": [
+      {
+        "value": 216,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 328,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 260,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 264,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 360,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 456,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 848,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 192,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 376,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 224,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 200,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 32,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 464,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 248,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 704,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 1408,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 1384,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 408,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 1448,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 712,
+        "frequency": 1,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 1408,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1384,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1448,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 1096,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2944,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "run": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "reason": "D2 stair grouping does not preserve step run/depth or direction."
+  },
+  "total_horizontal_span": {
+    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  "slope": {
+    "status": "INSUFFICIENT_EVIDENCE"
+  }
+}

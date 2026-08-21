@@ -1,0 +1,20 @@
+[
+  {
+    "category": "DOOR_GAMEPLAY_CLEARANCE",
+    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "category": "STEP_STAIR",
+    "status": "REQUIRES_REVIEW",
+    "issue": "I1"
+  },
+  {
+    "category": "STACK_8_DU_GAP",
+    "status": "USE_WITH_CAUTION",
+    "issue": "I2"
+  },
+  {
+    "category": "GRID_WARNING_THRESHOLDS",
+    "status": "UNRESOLVED_PROFILE_POLICY"
+  }
+]

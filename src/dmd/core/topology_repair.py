@@ -6,7 +6,7 @@ from math import atan2, degrees, hypot, isfinite
 from typing import Any
 
 from dmd.core.analysis import GeometryComplexityAnalyzer
-from dmd.core.boundary import BoundaryPath, BoundaryPoint, LinearSegment
+from dmd.core.boundary import BoundaryPath, BoundaryPoint, BoundarySegment, LinearSegment
 from dmd.core.footprint import EPSILON, Footprint2D
 
 
@@ -67,7 +67,7 @@ class TopologyToleranceSettings:
 @dataclass
 class TopologyDraft:
     object_id: str
-    segments: list[LinearSegment]
+    segments: list[BoundarySegment]
     closed_expected: bool = True
     metadata: dict[str, str] = field(default_factory=dict)
     boundary_path: BoundaryPath | None = None
@@ -137,8 +137,8 @@ class TopologyGap:
     endpoint_a: BoundaryPoint
     endpoint_b: BoundaryPoint
     distance: float
-    previous_segment_a: LinearSegment
-    previous_segment_b: LinearSegment
+    previous_segment_a: BoundarySegment
+    previous_segment_b: BoundarySegment
     average_edge_length: float
     relative_size: float
     size_band: GapSizeBand
@@ -238,6 +238,11 @@ class GapDetector:
             }
             gap.candidate_count += len(alternative_starts | alternative_ends)
             gap.diagnostics.append(GapDiagnostic("GAP_DETECTED", "Disconnected boundary endpoints detected.", gap.id))
+            if not isinstance(incoming, LinearSegment) or not isinstance(outgoing, LinearSegment):
+                gap.diagnostics.append(GapDiagnostic(
+                    "SVG_CURVE_GAP_DETECTED",
+                    "Gap touches parametric curve geometry; tangent repair is deferred.", gap.id,
+                ))
             gaps.append(gap)
         return gaps
 
@@ -257,6 +262,8 @@ class ContinuityAnalyzer:
         self.settings = settings or TopologyToleranceSettings()
 
     def proposal(self, draft: TopologyDraft, gap: TopologyGap) -> RepairProposal | None:
+        if not isinstance(gap.previous_segment_a, LinearSegment) or not isinstance(gap.previous_segment_b, LinearSegment):
+            return None
         incoming = _direction(gap.previous_segment_a)
         outgoing = _direction(gap.previous_segment_b)
         reasons: list[str] = []

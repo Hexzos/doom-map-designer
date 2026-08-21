@@ -1,0 +1,323 @@
+{
+  "milestone": "M8.5.1",
+  "checkpoint_generated_after_automated_tests": true,
+  "analysis_mutated_project": false,
+  "commit_is_explicit": true,
+  "layouts_and_plans": [
+    {
+      "layout": {
+        "id": "case_a_first_layout",
+        "regions": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 256,
+                "y": 0
+              },
+              {
+                "x": 256,
+                "y": 192
+              },
+              {
+                "x": 0,
+                "y": 192
+              }
+            ],
+            "bounds": {
+              "min_x": 0,
+              "max_x": 256,
+              "min_y": 0,
+              "max_y": 192
+            }
+          }
+        ],
+        "deck_hint": null,
+        "base_z": null,
+        "clear_height": 128,
+        "structural_thickness": 16,
+        "provenance": null,
+        "source": "M8.5.1 CASE A"
+      },
+      "plan": {
+        "incoming_layout_id": "case_a_first_layout",
+        "assignment_mode": "AUTO",
+        "requested_deck": null,
+        "proposed_target_deck": "deck_1",
+        "target_deck_exists": false,
+        "proposed_new_deck": {
+          "id": "deck_1",
+          "name": "Deck 1",
+          "reference_z": null,
+          "display_order": null
+        },
+        "xy_relationships": [],
+        "relevant_conflicting_regions": [],
+        "vertical_placement_required": false,
+        "vertical_placement_mode": "KEEP_EXISTING",
+        "proposed_base_z": 0.0,
+        "resolved_clear_height": 128.0,
+        "resolved_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 192,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "decision_provenance": "AUTO_HIGH_CONFIDENCE",
+        "resolution_reason": "EMPTY_PROJECT_DEFAULT",
+        "diagnostics": [
+          {
+            "code": "DECK_AUTO_ASSIGNED",
+            "message": "Empty project defaults to Deck 1",
+            "severity": "INFO"
+          }
+        ],
+        "resolution_status": "RESOLVED",
+        "requires_user_review": false
+      },
+      "committed": {
+        "layout_id": "case_a_first_layout",
+        "deck_id": "deck_1",
+        "base_z": 0.0,
+        "clear_height": 128.0,
+        "structural_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 192,
+          "min_z": -16.0,
+          "max_z": 144.0
+        }
+      }
+    },
+    {
+      "layout": {
+        "id": "case_b_local_extension",
+        "regions": [
+          {
+            "points": [
+              {
+                "x": 384,
+                "y": 0
+              },
+              {
+                "x": 608,
+                "y": 0
+              },
+              {
+                "x": 608,
+                "y": 160
+              },
+              {
+                "x": 384,
+                "y": 160
+              }
+            ],
+            "bounds": {
+              "min_x": 384,
+              "max_x": 608,
+              "min_y": 0,
+              "max_y": 160
+            }
+          }
+        ],
+        "deck_hint": null,
+        "base_z": null,
+        "clear_height": 160,
+        "structural_thickness": 16,
+        "provenance": null,
+        "source": "M8.5.1 CASE B"
+      },
+      "plan": {
+        "incoming_layout_id": "case_b_local_extension",
+        "assignment_mode": "AUTO",
+        "requested_deck": null,
+        "proposed_target_deck": "deck_1",
+        "target_deck_exists": true,
+        "proposed_new_deck": null,
+        "xy_relationships": [
+          {
+            "existing_layout_id": "case_a_first_layout",
+            "deck_id": "deck_1",
+            "relation": "NONE",
+            "broad_phase_overlap": false
+          }
+        ],
+        "relevant_conflicting_regions": [],
+        "vertical_placement_required": false,
+        "vertical_placement_mode": "KEEP_EXISTING",
+        "proposed_base_z": 0.0,
+        "resolved_clear_height": 160.0,
+        "resolved_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 384,
+          "max_x": 608,
+          "min_y": 0,
+          "max_y": 160,
+          "min_z": -16.0,
+          "max_z": 176.0
+        },
+        "decision_provenance": "AUTO_HIGH_CONFIDENCE",
+        "resolution_reason": "NON_CONFLICTING_SAME_DECK_EXTENSION",
+        "diagnostics": [
+          {
+            "code": "DECK_EXISTING_EXTENDED",
+            "message": "Extending deck_1 with a local group",
+            "severity": "INFO"
+          }
+        ],
+        "resolution_status": "RESOLVED",
+        "requires_user_review": false
+      },
+      "committed": {
+        "layout_id": "case_b_local_extension",
+        "deck_id": "deck_1",
+        "base_z": 0.0,
+        "clear_height": 160.0,
+        "structural_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 384,
+          "max_x": 608,
+          "min_y": 0,
+          "max_y": 160,
+          "min_z": -16.0,
+          "max_z": 176.0
+        }
+      }
+    },
+    {
+      "layout": {
+        "id": "case_c_xy_overlap",
+        "regions": [
+          {
+            "points": [
+              {
+                "x": 64,
+                "y": 32
+              },
+              {
+                "x": 224,
+                "y": 32
+              },
+              {
+                "x": 224,
+                "y": 160
+              },
+              {
+                "x": 64,
+                "y": 160
+              }
+            ],
+            "bounds": {
+              "min_x": 64,
+              "max_x": 224,
+              "min_y": 32,
+              "max_y": 160
+            }
+          }
+        ],
+        "deck_hint": null,
+        "base_z": null,
+        "clear_height": 144,
+        "structural_thickness": 16,
+        "provenance": null,
+        "source": "M8.5.1 CASE C"
+      },
+      "plan": {
+        "incoming_layout_id": "case_c_xy_overlap",
+        "assignment_mode": "AUTO",
+        "requested_deck": null,
+        "proposed_target_deck": "deck_2",
+        "target_deck_exists": false,
+        "proposed_new_deck": {
+          "id": "deck_2",
+          "name": "Deck 2",
+          "reference_z": null,
+          "display_order": null
+        },
+        "xy_relationships": [
+          {
+            "existing_layout_id": "case_a_first_layout",
+            "deck_id": "deck_1",
+            "relation": "CONTAINED",
+            "broad_phase_overlap": true
+          },
+          {
+            "existing_layout_id": "case_b_local_extension",
+            "deck_id": "deck_1",
+            "relation": "NONE",
+            "broad_phase_overlap": false
+          }
+        ],
+        "relevant_conflicting_regions": [
+          "case_a_first_layout"
+        ],
+        "vertical_placement_required": true,
+        "vertical_placement_mode": "AUTO_ABOVE",
+        "proposed_base_z": 160.0,
+        "resolved_clear_height": 144.0,
+        "resolved_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 64,
+          "max_x": 224,
+          "min_y": 32,
+          "max_y": 160,
+          "min_z": 144.0,
+          "max_z": 320.0
+        },
+        "decision_provenance": "AUTO_FALLBACK",
+        "resolution_reason": "XY_CONFLICT_NEW_DECK",
+        "diagnostics": [
+          {
+            "code": "DECK_XY_CONFLICT",
+            "message": "Incoming bounds overlap committed architecture",
+            "severity": "INFO"
+          },
+          {
+            "code": "DECK_NEW_REQUIRED",
+            "message": "Proposed deck_2 for vertical placement",
+            "severity": "INFO"
+          }
+        ],
+        "resolution_status": "RESOLVED",
+        "requires_user_review": true
+      },
+      "committed": {
+        "layout_id": "case_c_xy_overlap",
+        "deck_id": "deck_2",
+        "base_z": 160.0,
+        "clear_height": 144.0,
+        "structural_thickness": 16.0,
+        "structural_bounds": {
+          "min_x": 64,
+          "max_x": 224,
+          "min_y": 32,
+          "max_y": 160,
+          "min_z": 144.0,
+          "max_z": 320.0
+        }
+      }
+    }
+  ],
+  "committed_decks": [
+    {
+      "id": "deck_1",
+      "name": "Deck 1",
+      "reference_z": null,
+      "display_order": null
+    },
+    {
+      "id": "deck_2",
+      "name": "Deck 2",
+      "reference_z": null,
+      "display_order": null
+    }
+  ]
+}

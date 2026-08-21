@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "rows": [
+    {
+      "finding": "D2 Stair groups are insufficient without XY adjacency and regular run",
+      "original_doom3_evidence": "58 candidates; none passed the complete V1 geometric signal set",
+      "doom3_community_evidence": "No reliable numeric rise/run consensus found",
+      "idtech4_tdm_evidence": "Context only",
+      "relationship": "SUPPORTS",
+      "confidence_effect": "D2 Stair confidence reduced",
+      "dmd_implication": "Do not create presets from the D2 groups",
+      "evidence_label": "MEASURED_DOOM3"
+    },
+    {
+      "finding": "Player step limit exists as pm_stepsize",
+      "original_doom3_evidence": "Canonical asset/CVar name present",
+      "doom3_community_evidence": "id.sdk defines meaning but no verified value was recovered",
+      "idtech4_tdm_evidence": "Not used for scale",
+      "relationship": "PARTIALLY_SUPPORTS",
+      "confidence_effect": "Numeric gameplay requirement remains unresolved",
+      "dmd_implication": "Do not encode an exact gameplay limit",
+      "evidence_label": "UNCONFIRMED"
+    },
+    {
+      "finding": "Mover travel can be script-defined outside entity spawnargs",
+      "original_doom3_evidence": "Targeted entities often lack recoverable travel in map spawnargs",
+      "doom3_community_evidence": "ModDB tutorial uses script moveTo destinations",
+      "idtech4_tdm_evidence": "TDM examples also use scripted movement",
+      "relationship": "STRONGLY_SUPPORTS",
+      "confidence_effect": "Explains unresolved original-map travel",
+      "dmd_implication": "Future import must preserve unresolved/scripted travel",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    },
+    {
+      "finding": "Lift shaft and platform must remain separate",
+      "original_doom3_evidence": "No reliable shaft/platform pair population recovered",
+      "doom3_community_evidence": "No dimensional standard located",
+      "idtech4_tdm_evidence": "Multistate elevator describes mover and route targets separately",
+      "relationship": "CONTEXT_ONLY",
+      "confidence_effect": "Architecture supported; dimensions not supported",
+      "dmd_implication": "Keep separate future fields, with Custom mode",
+      "evidence_label": "DMD_RECOMMENDATION"
+    },
+    {
+      "finding": "Multi-stop lifts are a valid possible model",
+      "original_doom3_evidence": "No V1 original-game case validated geometrically",
+      "doom3_community_evidence": "Insufficient Doom 3-specific evidence",
+      "idtech4_tdm_evidence": "Explicit multistate elevator targets target0..targetN",
+      "relationship": "CONTEXT_ONLY",
+      "confidence_effect": "Conceptual support only",
+      "dmd_implication": "Do not constrain future Lift to exactly two stops",
+      "evidence_label": "DMD_RECOMMENDATION"
+    },
+    {
+      "finding": "AAS/navigation validation is separate from geometry",
+      "original_doom3_evidence": "D1 dataset contains separate AAS assets",
+      "doom3_community_evidence": "id.sdk documents separate map/AAS files",
+      "idtech4_tdm_evidence": "Context only",
+      "relationship": "SUPPORTS",
+      "confidence_effect": "Strengthens validation requirement",
+      "dmd_implication": "Future connectors require dmap/AAS testing",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    }
+  ]
+}

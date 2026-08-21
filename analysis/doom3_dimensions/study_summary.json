@@ -1,0 +1,315 @@
+{
+  "dataset_root": "D:\\Doom3_DimensionalStudy",
+  "files_discovered": {
+    ".def": 124,
+    ".tga": 2396,
+    ".script": 86,
+    ".skin": 27,
+    ".lang": 1,
+    ".lwo": 716,
+    ".cm": 83,
+    ".ase": 168,
+    ".md5anim": 1959,
+    ".md5mesh": 191,
+    ".md5camera": 103,
+    ".mb": 7,
+    ".aas48": 29,
+    ".aas96": 12,
+    ".map": 36,
+    ".proc": 36,
+    ".aas_sabaoth": 1,
+    ".aas_guardian": 1,
+    ".aas_mancubus": 2,
+    ".aas_cyberdemon": 1
+  },
+  "aas_files": 46,
+  "map_filter": "ALL",
+  "map_classification_counts": {
+    "CAMPAIGN": 28,
+    "MULTIPLAYER": 5,
+    "TEST_OR_DEVELOPMENT": 3
+  },
+  "maps_analyzed": 36,
+  "maps_failed": 0,
+  "maps_requiring_review": 1,
+  "brushes_measured": 155934,
+  "world_brushes_measured": 144421,
+  "entity_owned_brushes_measured": 11513,
+  "patches_measured": 41494,
+  "entity_classes": 593,
+  "player_starts": 37,
+  "canonical_asset_records": 1446,
+  "measured_records": 197428,
+  "recommended_records": 0,
+  "failures": [],
+  "reviews": [
+    {
+      "relative_path": "maps/game/pdas.map",
+      "diagnostics": [
+        "invalid brush entity=0 primitive=33"
+      ]
+    }
+  ],
+  "def_diagnostics": [],
+  "player_start_records": [
+    {
+      "map": "maps/game/admin.map",
+      "entity_id": 1231,
+      "origin_x": -64.0,
+      "origin_y": -792.0,
+      "origin_z": 8.0
+    },
+    {
+      "map": "maps/game/alphalabs1.map",
+      "entity_id": 525,
+      "origin_x": -668.0,
+      "origin_y": 800.0,
+      "origin_z": 96.0
+    },
+    {
+      "map": "maps/game/alphalabs2.map",
+      "entity_id": 1457,
+      "origin_x": -2848.0,
+      "origin_y": 4112.0,
+      "origin_z": 232.0
+    },
+    {
+      "map": "maps/game/alphalabs3.map",
+      "entity_id": 309,
+      "origin_x": 3200.0,
+      "origin_y": 1408.0,
+      "origin_z": -288.0
+    },
+    {
+      "map": "maps/game/alphalabs4.map",
+      "entity_id": 1632,
+      "origin_x": 1616.0,
+      "origin_y": -772.0,
+      "origin_z": -352.0
+    },
+    {
+      "map": "maps/game/caverns1.map",
+      "entity_id": 1289,
+      "origin_x": 576.0,
+      "origin_y": -4128.0,
+      "origin_z": 3712.0
+    },
+    {
+      "map": "maps/game/caverns2.map",
+      "entity_id": 138,
+      "origin_x": -2048.0,
+      "origin_y": -1280.0,
+      "origin_z": -288.0
+    },
+    {
+      "map": "maps/game/comm1.map",
+      "entity_id": 693,
+      "origin_x": -1984.0,
+      "origin_y": 2064.0,
+      "origin_z": -148.0
+    },
+    {
+      "map": "maps/game/commoutside.map",
+      "entity_id": 417,
+      "origin_x": -8624.0,
+      "origin_y": -96.0,
+      "origin_z": 96.0
+    },
+    {
+      "map": "maps/game/cpu.map",
+      "entity_id": 1306,
+      "origin_x": -2000.0,
+      "origin_y": 1432.0,
+      "origin_z": 0.0
+    },
+    {
+      "map": "maps/game/cpuboss.map",
+      "entity_id": 992,
+      "origin_x": -32.0,
+      "origin_y": -3968.0,
+      "origin_z": 388.0
+    },
+    {
+      "map": "maps/game/delta1.map",
+      "entity_id": 790,
+      "origin_x": -1344.0,
+      "origin_y": -2724.0,
+      "origin_z": 8.0
+    },
+    {
+      "map": "maps/game/delta2a.map",
+      "entity_id": 392,
+      "origin_x": -32.0,
+      "origin_y": -1084.0,
+      "origin_z": -188.0
+    },
+    {
+      "map": "maps/game/delta2b.map",
+      "entity_id": 576,
+      "origin_x": 0.0,
+      "origin_y": -1952.0,
+      "origin_z": 4.0
+    },
+    {
+      "map": "maps/game/delta3.map",
+      "entity_id": 604,
+      "origin_x": 2976.0,
+      "origin_y": -1148.0,
+      "origin_z": -440.0
+    },
+    {
+      "map": "maps/game/delta4.map",
+      "entity_id": 93,
+      "origin_x": 2416.0,
+      "origin_y": 152.0,
+      "origin_z": -696.0
+    },
+    {
+      "map": "maps/game/delta5.map",
+      "entity_id": 727,
+      "origin_x": 1880.0,
+      "origin_y": 1808.0,
+      "origin_z": -652.0
+    },
+    {
+      "map": "maps/game/enpro.map",
+      "entity_id": 197,
+      "origin_x": 3880.0,
+      "origin_y": 184.0,
+      "origin_z": -112.0
+    },
+    {
+      "map": "maps/game/enpro.map",
+      "entity_id": 1360,
+      "origin_x": -642.0,
+      "origin_y": -114.0,
+      "origin_z": -3806.0
+    },
+    {
+      "map": "maps/game/hell1.map",
+      "entity_id": 183,
+      "origin_x": -9808.0,
+      "origin_y": -488.0,
+      "origin_z": -2784.0
+    },
+    {
+      "map": "maps/game/hellhole.map",
+      "entity_id": 150,
+      "origin_x": -24.0,
+      "origin_y": 0.0,
+      "origin_z": 2952.0
+    },
+    {
+      "map": "maps/game/mars_city1.map",
+      "entity_id": 1585,
+      "origin_x": -3632.0,
+      "origin_y": -3416.0,
+      "origin_z": 192.0
+    },
+    {
+      "map": "maps/game/mars_city2.map",
+      "entity_id": 954,
+      "origin_x": -224.0,
+      "origin_y": -2236.0,
+      "origin_z": 24.0
+    },
+    {
+      "map": "maps/game/mc_underground.map",
+      "entity_id": 1218,
+      "origin_x": 3848.0,
+      "origin_y": -1216.0,
+      "origin_z": 240.0
+    },
+    {
+      "map": "maps/game/monorail.map",
+      "entity_id": 163,
+      "origin_x": 3160.0,
+      "origin_y": -2336.0,
+      "origin_z": 24.0
+    },
+    {
+      "map": "maps/game/mp/d3dm1.map",
+      "entity_id": 387,
+      "origin_x": -560.0,
+      "origin_y": -128.0,
+      "origin_z": -128.0
+    },
+    {
+      "map": "maps/game/mp/d3dm2.map",
+      "entity_id": 195,
+      "origin_x": 576.0,
+      "origin_y": 576.0,
+      "origin_z": 8.0
+    },
+    {
+      "map": "maps/game/mp/d3dm3.map",
+      "entity_id": 136,
+      "origin_x": 16.0,
+      "origin_y": 460.0,
+      "origin_z": 304.0
+    },
+    {
+      "map": "maps/game/mp/d3dm4.map",
+      "entity_id": 516,
+      "origin_x": -328.0,
+      "origin_y": 128.0,
+      "origin_z": 0.0
+    },
+    {
+      "map": "maps/game/mp/d3dm5.map",
+      "entity_id": 690,
+      "origin_x": -722.0,
+      "origin_y": -162.0,
+      "origin_z": 64.0
+    },
+    {
+      "map": "maps/game/pdas.map",
+      "entity_id": 32,
+      "origin_x": -488.0,
+      "origin_y": 192.0,
+      "origin_z": -34.0
+    },
+    {
+      "map": "maps/game/recycling1.map",
+      "entity_id": 1356,
+      "origin_x": -1296.0,
+      "origin_y": 3440.0,
+      "origin_z": 224.0
+    },
+    {
+      "map": "maps/game/recycling2.map",
+      "entity_id": 1217,
+      "origin_x": 2240.0,
+      "origin_y": -568.0,
+      "origin_z": -32.0
+    },
+    {
+      "map": "maps/game/site3.map",
+      "entity_id": 1010,
+      "origin_x": 540.0,
+      "origin_y": -1856.0,
+      "origin_z": -760.0
+    },
+    {
+      "map": "maps/testmaps/test_box.map",
+      "entity_id": 1,
+      "origin_x": 128.0,
+      "origin_y": 64.0,
+      "origin_z": 0.0
+    },
+    {
+      "map": "maps/testmaps/test_boxstack.map",
+      "entity_id": 4,
+      "origin_x": -208.0,
+      "origin_y": 0.0,
+      "origin_z": 0.0
+    },
+    {
+      "map": "maps/testmaps/test_lotsaimps.map",
+      "entity_id": 9,
+      "origin_x": 624.0,
+      "origin_y": 376.0,
+      "origin_z": -40.0
+    }
+  ]
+}

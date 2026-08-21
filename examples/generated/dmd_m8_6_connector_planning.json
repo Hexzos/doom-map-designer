@@ -1,0 +1,1151 @@
+{
+  "milestone": "M8.6",
+  "geometry_changed": false,
+  "map_generated": false,
+  "runtime_systems_generated": false,
+  "auto_candidates": [
+    {
+      "candidate_id": "candidate:lower_a:0->upper_a:0",
+      "source_deck": "lower_semantic",
+      "source_region": "lower_a:0",
+      "target_deck": "upper_semantic",
+      "target_region": "upper_a:0",
+      "source_structural_bounds": {
+        "min_x": 0,
+        "max_x": 256,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": -16.0,
+        "max_z": 144.0
+      },
+      "target_structural_bounds": {
+        "min_x": 0,
+        "max_x": 256,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": 144.0,
+        "max_z": 304.0
+      },
+      "source_z": 0.0,
+      "target_z": 160.0,
+      "delta_z": 160.0,
+      "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+      "broad_phase_overlap": true,
+      "narrow_phase_overlap": true,
+      "connection_area": 65536,
+      "available_footprint": {
+        "min_x": 0,
+        "max_x": 256,
+        "min_y": 0,
+        "max_y": 256
+      },
+      "potential_connector_types": [
+        "STAIRCASE",
+        "LIFT_SHAFT",
+        "MOVING_PLATFORM_SPACE"
+      ],
+      "diagnostics": [
+        {
+          "code": "CONNECTOR_CANDIDATE_FOUND",
+          "message": "Local vertical candidate found",
+          "severity": "INFO"
+        }
+      ],
+      "provenance": "USER"
+    },
+    {
+      "candidate_id": "candidate:lower_a:0->upper_b:0",
+      "source_deck": "lower_semantic",
+      "source_region": "lower_a:0",
+      "target_deck": "upper_semantic",
+      "target_region": "upper_b:0",
+      "source_structural_bounds": {
+        "min_x": 0,
+        "max_x": 256,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": -16.0,
+        "max_z": 144.0
+      },
+      "target_structural_bounds": {
+        "min_x": 512,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": 144.0,
+        "max_z": 304.0
+      },
+      "source_z": 0.0,
+      "target_z": 160.0,
+      "delta_z": 160.0,
+      "xy_relationship": "NONE",
+      "broad_phase_overlap": false,
+      "narrow_phase_overlap": false,
+      "connection_area": 0,
+      "available_footprint": {
+        "min_x": 0,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256
+      },
+      "potential_connector_types": [
+        "STAIRCASE"
+      ],
+      "diagnostics": [
+        {
+          "code": "CONNECTOR_CANDIDATE_FOUND",
+          "message": "Local vertical candidate found",
+          "severity": "INFO"
+        }
+      ],
+      "provenance": "USER"
+    },
+    {
+      "candidate_id": "candidate:lower_b:0->upper_a:0",
+      "source_deck": "lower_semantic",
+      "source_region": "lower_b:0",
+      "target_deck": "upper_semantic",
+      "target_region": "upper_a:0",
+      "source_structural_bounds": {
+        "min_x": 512,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": -16.0,
+        "max_z": 144.0
+      },
+      "target_structural_bounds": {
+        "min_x": 0,
+        "max_x": 256,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": 144.0,
+        "max_z": 304.0
+      },
+      "source_z": 0.0,
+      "target_z": 160.0,
+      "delta_z": 160.0,
+      "xy_relationship": "NONE",
+      "broad_phase_overlap": false,
+      "narrow_phase_overlap": false,
+      "connection_area": 0,
+      "available_footprint": {
+        "min_x": 0,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256
+      },
+      "potential_connector_types": [
+        "STAIRCASE"
+      ],
+      "diagnostics": [
+        {
+          "code": "CONNECTOR_CANDIDATE_FOUND",
+          "message": "Local vertical candidate found",
+          "severity": "INFO"
+        }
+      ],
+      "provenance": "USER"
+    },
+    {
+      "candidate_id": "candidate:lower_b:0->upper_b:0",
+      "source_deck": "lower_semantic",
+      "source_region": "lower_b:0",
+      "target_deck": "upper_semantic",
+      "target_region": "upper_b:0",
+      "source_structural_bounds": {
+        "min_x": 512,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": -16.0,
+        "max_z": 144.0
+      },
+      "target_structural_bounds": {
+        "min_x": 512,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256,
+        "min_z": 144.0,
+        "max_z": 304.0
+      },
+      "source_z": 0.0,
+      "target_z": 160.0,
+      "delta_z": 160.0,
+      "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+      "broad_phase_overlap": true,
+      "narrow_phase_overlap": true,
+      "connection_area": 65536,
+      "available_footprint": {
+        "min_x": 512,
+        "max_x": 768,
+        "min_y": 0,
+        "max_y": 256
+      },
+      "potential_connector_types": [
+        "STAIRCASE",
+        "LIFT_SHAFT",
+        "MOVING_PLATFORM_SPACE"
+      ],
+      "diagnostics": [
+        {
+          "code": "CONNECTOR_CANDIDATE_FOUND",
+          "message": "Local vertical candidate found",
+          "severity": "INFO"
+        }
+      ],
+      "provenance": "USER"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "straight_valid",
+      "intent": {
+        "id": "straight_valid",
+        "mode": "EXPLICIT",
+        "connector_type": "STAIRCASE",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          0,
+          32
+        ],
+        "orientation": "+X",
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 240,
+          "min_y": 0,
+          "max_y": 64
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:straight_valid",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "STAIRCASE",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          0,
+          32
+        ],
+        "exit_xy": [
+          240,
+          32
+        ],
+        "orientation": "+X",
+        "viable_orientations": [
+          "+X"
+        ],
+        "required_footprint": [
+          240,
+          64
+        ],
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 240,
+          "min_y": 0,
+          "max_y": 64
+        },
+        "reservation": {
+          "reservation_id": "reservation:straight_valid",
+          "connector_type": "STAIRCASE",
+          "footprint": {
+            "min_x": 0,
+            "max_x": 240,
+            "min_y": 0.0,
+            "max_y": 64.0
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [],
+        "resolved_parameters": {
+          "rise": 16,
+          "run": 24,
+          "width": 64,
+          "step_count": 10,
+          "tread_thickness": 8
+        },
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_AUTO_ORIENTATION",
+            "message": "Resolved orientation +X",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": false,
+        "resolved_connector_type": "StraightStaircase"
+      }
+    },
+    {
+      "scenario": "straight_blocked",
+      "intent": {
+        "id": "straight_blocked",
+        "mode": "EXPLICIT",
+        "connector_type": "STAIRCASE",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          32,
+          32
+        ],
+        "orientation": null,
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 64,
+          "min_y": 0,
+          "max_y": 64
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:straight_blocked",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "STAIRCASE",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          32,
+          32
+        ],
+        "exit_xy": [
+          32,
+          32
+        ],
+        "orientation": null,
+        "viable_orientations": [],
+        "required_footprint": [
+          240,
+          64
+        ],
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 64,
+          "min_y": 0,
+          "max_y": 64
+        },
+        "reservation": {
+          "reservation_id": "reservation:straight_blocked",
+          "connector_type": "STAIRCASE",
+          "footprint": {
+            "min_x": 0,
+            "max_x": 64,
+            "min_y": 0,
+            "max_y": 64
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [],
+        "resolved_parameters": {
+          "rise": 16,
+          "run": 24,
+          "width": 64,
+          "step_count": 10,
+          "tread_thickness": 8
+        },
+        "status": "BLOCKED",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_BLOCKED",
+            "message": "No safe placement is available",
+            "severity": "ERROR"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": false,
+        "resolved_connector_type": null
+      }
+    },
+    {
+      "scenario": "straight_ambiguous",
+      "intent": {
+        "id": "straight_ambiguous",
+        "mode": "EXPLICIT",
+        "connector_type": "STAIRCASE",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          256,
+          256
+        ],
+        "orientation": null,
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 512,
+          "min_y": 0,
+          "max_y": 512
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:straight_ambiguous",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "STAIRCASE",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          256,
+          256
+        ],
+        "exit_xy": [
+          256,
+          256
+        ],
+        "orientation": null,
+        "viable_orientations": [
+          "+X",
+          "-X",
+          "+Y",
+          "-Y"
+        ],
+        "required_footprint": [
+          240,
+          64
+        ],
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 512,
+          "min_y": 0,
+          "max_y": 512
+        },
+        "reservation": {
+          "reservation_id": "reservation:straight_ambiguous",
+          "connector_type": "STAIRCASE",
+          "footprint": {
+            "min_x": 0,
+            "max_x": 512,
+            "min_y": 0,
+            "max_y": 512
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [],
+        "resolved_parameters": {
+          "rise": 16,
+          "run": 24,
+          "width": 64,
+          "step_count": 10,
+          "tread_thickness": 8
+        },
+        "status": "AMBIGUOUS",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_AMBIGUOUS",
+            "message": "Multiple orientations are feasible",
+            "severity": "WARNING"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": true,
+        "resolved_connector_type": null
+      }
+    },
+    {
+      "scenario": "lift_shaft",
+      "intent": {
+        "id": "lift_shaft",
+        "mode": "EXPLICIT",
+        "connector_type": "LIFT_SHAFT",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          64,
+          64
+        ],
+        "orientation": null,
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 128,
+          "min_y": 0,
+          "max_y": 128
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:lift_shaft",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "LIFT_SHAFT",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          64,
+          64
+        ],
+        "exit_xy": [
+          64,
+          64
+        ],
+        "orientation": "+X",
+        "viable_orientations": [
+          "+X"
+        ],
+        "required_footprint": [
+          96,
+          96
+        ],
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 128,
+          "min_y": 0,
+          "max_y": 128
+        },
+        "reservation": {
+          "reservation_id": "reservation:lift_shaft",
+          "connector_type": "LIFT_SHAFT",
+          "footprint": {
+            "min_x": 16.0,
+            "max_x": 112.0,
+            "min_y": 16.0,
+            "max_y": 112.0
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [],
+        "resolved_parameters": {
+          "width": 96,
+          "depth": 96,
+          "platform_thickness": 8
+        },
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_AUTO_ORIENTATION",
+            "message": "Resolved orientation +X",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": false,
+        "resolved_connector_type": "LiftConnector"
+      }
+    },
+    {
+      "scenario": "platform_space",
+      "intent": {
+        "id": "platform_space",
+        "mode": "EXPLICIT",
+        "connector_type": "MOVING_PLATFORM_SPACE",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          192,
+          192
+        ],
+        "orientation": null,
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 128,
+          "max_x": 256,
+          "min_y": 128,
+          "max_y": 256
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:platform_space",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "MOVING_PLATFORM_SPACE",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          192,
+          192
+        ],
+        "exit_xy": [
+          192,
+          192
+        ],
+        "orientation": "+X",
+        "viable_orientations": [
+          "+X"
+        ],
+        "required_footprint": [
+          64,
+          64
+        ],
+        "available_footprint": {
+          "min_x": 128,
+          "max_x": 256,
+          "min_y": 128,
+          "max_y": 256
+        },
+        "reservation": {
+          "reservation_id": "reservation:platform_space",
+          "connector_type": "MOVING_PLATFORM_SPACE",
+          "footprint": {
+            "min_x": 160.0,
+            "max_x": 224.0,
+            "min_y": 160.0,
+            "max_y": 224.0
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [],
+        "resolved_parameters": {
+          "width": 64,
+          "depth": 64,
+          "platform_thickness": 8
+        },
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_AUTO_ORIENTATION",
+            "message": "Resolved orientation +X",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": false,
+        "resolved_connector_type": "MovingPlatformConnector"
+      }
+    },
+    {
+      "scenario": "reservation_conflict",
+      "intent": {
+        "id": "reservation_conflict",
+        "mode": "EXPLICIT",
+        "connector_type": "MOVING_PLATFORM_SPACE",
+        "source_deck": null,
+        "source_region": "lower_a:0",
+        "target_deck": null,
+        "target_region": "upper_a:0",
+        "preferred_xy": [
+          64,
+          64
+        ],
+        "orientation": null,
+        "dimensions": {
+          "width": 64,
+          "rise": 16,
+          "run": 24,
+          "tread_thickness": 8,
+          "shaft_width": 96,
+          "shaft_depth": 96,
+          "wall_thickness": 8,
+          "platform_width": 64,
+          "platform_depth": 64,
+          "platform_thickness": 8
+        },
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 128,
+          "min_y": 0,
+          "max_y": 128
+        },
+        "provenance": "USER",
+        "constraints": []
+      },
+      "candidate": {
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "source_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": -16.0,
+          "max_z": 144.0
+        },
+        "target_structural_bounds": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256,
+          "min_z": 144.0,
+          "max_z": 304.0
+        },
+        "source_z": 0.0,
+        "target_z": 160.0,
+        "delta_z": 160.0,
+        "xy_relationship": "IDENTICAL_OR_NEAR_IDENTICAL",
+        "broad_phase_overlap": true,
+        "narrow_phase_overlap": true,
+        "connection_area": 65536,
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 256,
+          "min_y": 0,
+          "max_y": 256
+        },
+        "potential_connector_types": [
+          "STAIRCASE",
+          "LIFT_SHAFT",
+          "MOVING_PLATFORM_SPACE"
+        ],
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_CANDIDATE_FOUND",
+            "message": "Local vertical candidate found",
+            "severity": "INFO"
+          }
+        ],
+        "provenance": "USER"
+      },
+      "plan": {
+        "plan_id": "plan:reservation_conflict",
+        "candidate_id": "candidate:lower_a:0->upper_a:0",
+        "connector_type": "MOVING_PLATFORM_SPACE",
+        "source_deck": "lower_semantic",
+        "source_region": "lower_a:0",
+        "target_deck": "upper_semantic",
+        "target_region": "upper_a:0",
+        "start_z": 0.0,
+        "end_z": 160.0,
+        "delta_z": 160.0,
+        "entry_xy": [
+          64,
+          64
+        ],
+        "exit_xy": [
+          64,
+          64
+        ],
+        "orientation": null,
+        "viable_orientations": [
+          "+X"
+        ],
+        "required_footprint": [
+          64,
+          64
+        ],
+        "available_footprint": {
+          "min_x": 0,
+          "max_x": 128,
+          "min_y": 0,
+          "max_y": 128
+        },
+        "reservation": {
+          "reservation_id": "reservation:reservation_conflict",
+          "connector_type": "MOVING_PLATFORM_SPACE",
+          "footprint": {
+            "min_x": 32.0,
+            "max_x": 96.0,
+            "min_y": 32.0,
+            "max_y": 96.0
+          },
+          "min_z": -8.0,
+          "max_z": 160.0,
+          "source_region": "lower_a:0",
+          "target_region": "upper_a:0",
+          "status": "PROPOSED"
+        },
+        "structural_conflicts": [],
+        "reservation_conflicts": [
+          "reservation:lift_shaft"
+        ],
+        "resolved_parameters": {
+          "width": 64,
+          "depth": 64,
+          "platform_thickness": 8
+        },
+        "status": "BLOCKED",
+        "diagnostics": [
+          {
+            "code": "CONNECTOR_RESERVATION_CONFLICT",
+            "message": "Reservation overlaps existing connector reservation",
+            "severity": "ERROR"
+          },
+          {
+            "code": "CONNECTOR_BLOCKED",
+            "message": "No safe placement is available",
+            "severity": "ERROR"
+          }
+        ],
+        "provenance": "USER",
+        "requires_user_review": false,
+        "resolved_connector_type": null
+      }
+    }
+  ],
+  "committed_reservations": [
+    {
+      "reservation_id": "reservation:lift_shaft",
+      "connector_type": "LIFT_SHAFT",
+      "footprint": {
+        "min_x": 16.0,
+        "max_x": 112.0,
+        "min_y": 16.0,
+        "max_y": 112.0
+      },
+      "min_z": -8.0,
+      "max_z": 160.0,
+      "source_region": "lower_a:0",
+      "target_region": "upper_a:0",
+      "status": "COMMITTED"
+    }
+  ]
+}

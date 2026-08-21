@@ -8,6 +8,7 @@ import re
 
 from dmd.core.footprint import Edge, Vertex, circle_approximation_points, snap_value
 from dmd.importers.svg_importer import SVGElement, SVGPathCommand
+from dmd.importers.svg_coordinates import SVGToDMDCoordinateTransform
 from dmd.importers.svg_limits import SVGImportLimits
 from dmd.importers.svg_suitability import (
     ElementStatus, SVGCompatibilityReport, SVGElementSuitability,
@@ -224,6 +225,13 @@ class SVGTopologyConverter:
 
     def convert(self, report: SVGCompatibilityReport) -> SVGGeometryConversionResult:
         result = SVGGeometryConversionResult()
+        coordinate_transform = (SVGToDMDCoordinateTransform.from_document(report.document)
+                                if report.document else SVGToDMDCoordinateTransform())
+        if coordinate_transform.diagnostic:
+            result.warnings.append(SVGConversionDiagnostic(
+                coordinate_transform.diagnostic.code,
+                coordinate_transform.diagnostic.message,
+            ))
         for source_index, suitability in enumerate(report.elements):
             result.statistics.source_elements_processed += 1
             if suitability.status == ElementStatus.UNSUPPORTED:
@@ -241,11 +249,12 @@ class SVGTopologyConverter:
                 ElementStatus.REVIEW_REQUIRED,
             }:
                 continue
-            self._convert_element(suitability, source_index, result)
+            self._convert_element(suitability, source_index, result, coordinate_transform)
         return result
 
     def _convert_element(self, suitability: SVGElementSuitability, source_index: int,
-                         result: SVGGeometryConversionResult):
+                         result: SVGGeometryConversionResult,
+                         coordinate_transform: SVGToDMDCoordinateTransform):
         element = suitability.element
         raw_topologies, deferred_code = _raw_topologies(element, self.options)
         if deferred_code:
@@ -266,6 +275,7 @@ class SVGTopologyConverter:
                 continue
             topology = self._create_topology(
                 element, list(local_points), closed, source_index, subpath_index, result,
+                coordinate_transform,
             )
             if topology:
                 created_for_element.append(topology)
@@ -277,10 +287,12 @@ class SVGTopologyConverter:
 
     def _create_topology(self, element: SVGElement, local_points: list[Point], closed: bool,
                          source_index: int, subpath_index: int,
-                         result: SVGGeometryConversionResult) -> SVGTopologyObject | None:
+                         result: SVGGeometryConversionResult,
+                         coordinate_transform: SVGToDMDCoordinateTransform) -> SVGTopologyObject | None:
         options = self.options
-        points = [element.world_transform.apply(*point) for point in local_points]
-        points = [(x * options.units_per_svg_unit, y * options.units_per_svg_unit) for x, y in points]
+        points = [coordinate_transform.transform_point(
+            element.world_transform, *point, options.units_per_svg_unit,
+        ) for point in local_points]
         if options.snap_to_grid:
             points = [(snap_value(x, options.grid_size), snap_value(y, options.grid_size)) for x, y in points]
         points, duplicates = _cleanup_duplicates(points, closed, options.coordinate_tolerance)

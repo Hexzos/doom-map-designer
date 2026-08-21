@@ -1,0 +1,226 @@
+{
+  "patches_analyzed": 38627,
+  "control_grids": [
+    {
+      "width": 3,
+      "height": 3,
+      "count": 34561
+    },
+    {
+      "width": 9,
+      "height": 3,
+      "count": 3162
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "count": 471
+    },
+    {
+      "width": 3,
+      "height": 5,
+      "count": 141
+    },
+    {
+      "width": 5,
+      "height": 7,
+      "count": 78
+    },
+    {
+      "width": 9,
+      "height": 5,
+      "count": 34
+    },
+    {
+      "width": 3,
+      "height": 11,
+      "count": 31
+    },
+    {
+      "width": 7,
+      "height": 3,
+      "count": 28
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "count": 25
+    },
+    {
+      "width": 5,
+      "height": 5,
+      "count": 24
+    },
+    {
+      "width": 3,
+      "height": 9,
+      "count": 19
+    },
+    {
+      "width": 3,
+      "height": 7,
+      "count": 15
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "count": 13
+    },
+    {
+      "width": 9,
+      "height": 11,
+      "count": 8
+    },
+    {
+      "width": 3,
+      "height": 23,
+      "count": 4
+    },
+    {
+      "width": 15,
+      "height": 3,
+      "count": 4
+    },
+    {
+      "width": 9,
+      "height": 17,
+      "count": 3
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "count": 2
+    },
+    {
+      "width": 9,
+      "height": 15,
+      "count": 1
+    },
+    {
+      "width": 9,
+      "height": 13,
+      "count": 1
+    },
+    {
+      "width": 3,
+      "height": 59,
+      "count": 1
+    },
+    {
+      "width": 3,
+      "height": 27,
+      "count": 1
+    }
+  ],
+  "per_map_density": [
+    {
+      "map": "maps/game/delta2b.map",
+      "patches": 2667
+    },
+    {
+      "map": "maps/game/delta3.map",
+      "patches": 2339
+    },
+    {
+      "map": "maps/game/delta1.map",
+      "patches": 2162
+    },
+    {
+      "map": "maps/game/mc_underground.map",
+      "patches": 2108
+    },
+    {
+      "map": "maps/game/delta2a.map",
+      "patches": 1947
+    },
+    {
+      "map": "maps/game/alphalabs1.map",
+      "patches": 1906
+    },
+    {
+      "map": "maps/game/enpro.map",
+      "patches": 1905
+    },
+    {
+      "map": "maps/game/recycling1.map",
+      "patches": 1875
+    },
+    {
+      "map": "maps/game/comm1.map",
+      "patches": 1834
+    },
+    {
+      "map": "maps/game/mars_city2.map",
+      "patches": 1787
+    },
+    {
+      "map": "maps/game/commoutside.map",
+      "patches": 1783
+    },
+    {
+      "map": "maps/game/monorail.map",
+      "patches": 1600
+    },
+    {
+      "map": "maps/game/alphalabs2.map",
+      "patches": 1582
+    },
+    {
+      "map": "maps/game/recycling2.map",
+      "patches": 1543
+    },
+    {
+      "map": "maps/game/delta5.map",
+      "patches": 1496
+    },
+    {
+      "map": "maps/game/admin.map",
+      "patches": 1278
+    },
+    {
+      "map": "maps/game/alphalabs4.map",
+      "patches": 1275
+    },
+    {
+      "map": "maps/game/mars_city1.map",
+      "patches": 1119
+    },
+    {
+      "map": "maps/game/caverns1.map",
+      "patches": 1117
+    },
+    {
+      "map": "maps/game/cpu.map",
+      "patches": 1091
+    },
+    {
+      "map": "maps/game/site3.map",
+      "patches": 1006
+    },
+    {
+      "map": "maps/game/cpuboss.map",
+      "patches": 956
+    },
+    {
+      "map": "maps/game/alphalabs3.map",
+      "patches": 853
+    },
+    {
+      "map": "maps/game/caverns2.map",
+      "patches": 471
+    },
+    {
+      "map": "maps/game/hellhole.map",
+      "patches": 402
+    },
+    {
+      "map": "maps/game/delta4.map",
+      "patches": 327
+    },
+    {
+      "map": "maps/game/hell1.map",
+      "patches": 198
+    }
+  ],
+  "note": "Patch bounds are not mixed with navigable volume dimensions."
+}

@@ -127,6 +127,7 @@ class SVGCompatibilityReport:
     diagnostics: list[SVGDiagnostic]
     unsupported_features: list[str]
     suggestions: list[str]
+    document: SVGDocument | None = field(default=None, repr=False)
 
     @property
     def can_continue(self) -> bool:
@@ -355,7 +356,7 @@ class SVGStructuralSuitabilityAnalyzer:
                                        "; ".join(parse_result.errors) or "Invalid SVG document")]
             return SVGCompatibilityReport("INVALID", Complexity.EXCESSIVE, ImportStatus.REJECTED,
                 SVGStatistics(), [], [], diagnostics,
-                list(parse_result.unsupported_features), [])
+                list(parse_result.unsupported_features), [], None)
 
         limits = self.limits
         diagnostics: list[SVGDiagnostic] = []
@@ -427,7 +428,7 @@ class SVGStructuralSuitabilityAnalyzer:
         status = self._status(element_results, diagnostics, unsupported)
         return SVGCompatibilityReport(
             "VALID", complexity, status, stats, element_results, relationships,
-            diagnostics, unsupported, suggestions,
+            diagnostics, unsupported, suggestions, document,
         )
 
     def _analyze_element(self, element: SVGElement, document: SVGDocument,

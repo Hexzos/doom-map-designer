@@ -1,0 +1,132 @@
+{
+  "profile_status": "EXPERIMENTAL_AUTHORING_PROFILE",
+  "authority": "DMD_RECOMMENDATION",
+  "presets": [
+    {
+      "id": "COMPACT",
+      "clear_width": 64,
+      "clear_height": 96,
+      "authority": "DMD_RECOMMENDATION",
+      "confidence": "MEDIUM",
+      "profile_status": "EXPERIMENTAL",
+      "intended_use": "technical / narrow / compact human-scale opening",
+      "dimension_class": "AUTHORING_RECOMMENDATION",
+      "gameplay_minimum": false,
+      "provenance": {
+        "D4": "measured Door geometry/opening families 64/96/128",
+        "D4_1": "clear-opening standards insufficient; authoring context only",
+        "D5_1": "explicit conservative override"
+      }
+    },
+    {
+      "id": "STANDARD",
+      "clear_width": 96,
+      "clear_height": 128,
+      "authority": "DMD_RECOMMENDATION",
+      "confidence": "MEDIUM",
+      "profile_status": "AUTHORING_BASELINE",
+      "intended_use": "general-purpose DMD Doom 3 authoring baseline",
+      "dimension_class": "AUTHORING_RECOMMENDATION",
+      "gameplay_minimum": false,
+      "provenance": {
+        "D4": "measured Door geometry/opening families 64/96/128",
+        "D4_1": "clear-opening standards insufficient; authoring context only",
+        "D5_1": "explicit conservative override"
+      }
+    },
+    {
+      "id": "WIDE",
+      "clear_width": 128,
+      "clear_height": 128,
+      "authority": "DMD_RECOMMENDATION",
+      "confidence": "MEDIUM",
+      "profile_status": "EXPERIMENTAL",
+      "intended_use": "comfortable circulation / wider industrial opening",
+      "dimension_class": "AUTHORING_RECOMMENDATION",
+      "gameplay_minimum": false,
+      "provenance": {
+        "D4": "measured Door geometry/opening families 64/96/128",
+        "D4_1": "clear-opening standards insufficient; authoring context only",
+        "D5_1": "explicit conservative override"
+      }
+    },
+    {
+      "id": "LARGE",
+      "clear_width": {
+        "minimum": 128,
+        "recommended_start": 128
+      },
+      "clear_height": {
+        "minimum": 160,
+        "recommended_start": 160
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "confidence": "LOW",
+      "profile_status": "EXPERIMENTAL_RANGE",
+      "intended_use": "large industrial architectural opening",
+      "dimension_class": "AUTHORING_RECOMMENDATION",
+      "gameplay_minimum": false,
+      "provenance": {
+        "D4": "measured Door geometry/opening families 64/96/128",
+        "D4_1": "clear-opening standards insufficient; authoring context only",
+        "D5_1": "explicit conservative override"
+      }
+    }
+  ],
+  "clear_opening_semantics": {
+    "distinct_from": [
+      "DoorLeaf",
+      "DoorFrame",
+      "DoorTrack",
+      "DoorModel",
+      "DoorMover"
+    ],
+    "fields": [
+      "clear_width",
+      "clear_height",
+      "wall_depth",
+      "frame_reservation",
+      "threshold",
+      "header"
+    ]
+  },
+  "architectural_reservation": {
+    "status": "FUTURE_DMD_REQUIREMENT",
+    "universal_dimension": null
+  },
+  "grid_relationship": {
+    "opening": "STRUCTURAL_GRID_PREFERRED",
+    "frame": "STRUCTURAL_OR_DETAIL",
+    "model_alignment": "FINE_WHEN_NEEDED",
+    "engine_limit": false
+  },
+  "svg_relationship": {
+    "status": "FUTURE_DMD_REQUIREMENT",
+    "semantic_line_means": "opening position on host boundary",
+    "line_thickness_is_height": false,
+    "host_required": true
+  },
+  "z_resolution": {
+    "status": "FUTURE_DMD_REQUIREMENT",
+    "bottom": "host_floor_z + threshold_offset",
+    "top": "door_bottom_z + clear_height"
+  },
+  "hollow_relationship": {
+    "status": "FUTURE_DMD_REQUIREMENT",
+    "method": "topology-aware shell generation",
+    "blind_csg_subtraction": false
+  },
+  "visportal_relationship": {
+    "status": "FUTURE_DMD_REQUIREMENT",
+    "optional_assistance": true,
+    "automatic_creation": false
+  },
+  "gameplay_clearance_status": "INSUFFICIENT_EVIDENCE",
+  "gameplay_minimum_claimed": false,
+  "future_study": "DOOM_3_COLLISION_AAS_CLEARANCE_STUDY",
+  "provenance": {
+    "D4": "64/96/128 measured Door-related families; only 33 openings resolved",
+    "D4_1": "broad clear-opening standards insufficient",
+    "D5_1": "explicit authoring-profile override"
+  }
+}

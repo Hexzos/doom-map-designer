@@ -11,6 +11,7 @@ from dmd.core.decomposition import decompose_to_convex
 from dmd.core.footprint import Footprint2D, UnsupportedGeometryError, Vertex
 from dmd.core.geometry import create_convex_prism_brush
 from dmd.core.shell import StructuralShell
+from dmd.core.vertical import VerticalParameters
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,22 @@ class ExtrusionDefinition:
     wall_thickness: float = DEFAULT_WALL_THICKNESS
     floor_thickness: float = DEFAULT_FLOOR_THICKNESS
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
+
+    def __post_init__(self) -> None:
+        # Preserve the M7 ``height`` API while enforcing M8 clear-height
+        # semantics at the extrusion boundary.
+        self.vertical_parameters
+
+    @property
+    def clear_height(self) -> float:
+        return self.height
+
+    @property
+    def vertical_parameters(self) -> VerticalParameters:
+        return VerticalParameters(
+            self.base_z, self.height, self.floor_thickness,
+            self.ceiling_thickness, self.wall_thickness,
+        )
 
 
 def _offset_convex_polygon(
@@ -73,8 +90,9 @@ def build_hollow_shell(
 
     inner = [(vertex.x, vertex.y) for vertex in footprint.normalized_vertices()]
     outer = _offset_convex_polygon(inner, extrusion.wall_thickness)
-    z0 = extrusion.base_z
-    z1 = z0 + extrusion.height
+    vertical = extrusion.vertical_parameters
+    z0 = vertical.floor_clear_z
+    z1 = vertical.ceiling_clear_z
     outer_footprint = Footprint2D(vertices=[
         Vertex(f"outer_{index}", point[0], point[1])
         for index, point in enumerate(outer)
@@ -83,7 +101,7 @@ def build_hollow_shell(
     floor_brushes = [
         create_convex_prism_brush(
             [(vertex.x, vertex.y) for vertex in part.normalized_vertices()],
-            z0 - extrusion.floor_thickness,
+            vertical.structural_bottom_z,
             z0,
             material,
         )
@@ -93,7 +111,7 @@ def build_hollow_shell(
         create_convex_prism_brush(
             [(vertex.x, vertex.y) for vertex in part.normalized_vertices()],
             z1,
-            z1 + extrusion.ceiling_thickness,
+            vertical.structural_top_z,
             material,
         )
         for part in floor_parts

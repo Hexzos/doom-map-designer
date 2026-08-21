@@ -1,0 +1,116 @@
+{
+  "parameters_are_authoring_examples": true,
+  "stairs": [
+    {
+      "id": "same_deck_128",
+      "source": {
+        "x": 1024,
+        "y": 0,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 1216,
+        "y": 0,
+        "z": 128,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "width": 128.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "step_count": 8,
+      "required_horizontal_run": 192.0,
+      "displacement": [
+        192,
+        0,
+        128
+      ],
+      "physical_forward": [
+        1.0,
+        0.0
+      ],
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_brush_count": 8
+    },
+    {
+      "id": "cross_deck_192",
+      "source": {
+        "x": 1024,
+        "y": 512,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 1024,
+        "y": 800,
+        "z": 192,
+        "deck_id": "upper",
+        "host_object_id": null,
+        "label": null
+      },
+      "width": 96.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "step_count": 12,
+      "required_horizontal_run": 288.0,
+      "displacement": [
+        0,
+        288,
+        192
+      ],
+      "physical_forward": [
+        0.0,
+        1.0
+      ],
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_brush_count": 12
+    },
+    {
+      "id": "downward_128",
+      "source": {
+        "x": 1728,
+        "y": 192,
+        "z": 128,
+        "deck_id": "upper",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 1536,
+        "y": 192,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "width": 64.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "step_count": 8,
+      "required_horizontal_run": 192.0,
+      "displacement": [
+        -192,
+        0,
+        -128
+      ],
+      "physical_forward": [
+        1.0,
+        0.0
+      ],
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_brush_count": 8
+    }
+  ]
+}

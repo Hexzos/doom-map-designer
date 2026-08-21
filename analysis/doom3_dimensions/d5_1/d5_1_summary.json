@@ -1,0 +1,25 @@
+{
+  "d5_profile_reviewed": true,
+  "d4_1_integrated": true,
+  "profile_version": "1.1.0",
+  "schema_version": "1.0.0",
+  "recommendations_reviewed": 20,
+  "change_counts": {
+    "CONFIRMED": 7,
+    "REFINED": 9,
+    "DOWNGRADED": 3,
+    "RECLASSIFIED": 1,
+    "NEW_D5_1_RECOMMENDATION": 4
+  },
+  "new_d5_1_recommendations": 4,
+  "door_authoring_profile_generated": true,
+  "hollow_profile_consolidated": true,
+  "grid_profile_consolidated": true,
+  "ready_for_later_production_profile_integration": true,
+  "remaining_blockers": [
+    "Door gameplay clearance",
+    "Step/Stair canonical dimensions",
+    "production implementation is a separate milestone"
+  ],
+  "production_systems_modified": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "INSUFFICIENT_FOR_DIMENSIONAL_PRESETS",
+  "safe_to_inform_m8_4": [
+    {"concept": "Staircase fields", "fields": ["rise", "run", "width", "step_count", "total_rise", "total_run", "landings"], "evidence_label": "DMD_RECOMMENDATION"},
+    {"concept": "Lift separation", "fields": ["shaft_dimensions", "platform_dimensions", "clearances", "stop_z", "travel_z"], "evidence_label": "DMD_RECOMMENDATION"},
+    {"concept": "Moving-platform separation", "fields": ["platform_dimensions", "travel_volume", "access_surfaces"], "evidence_label": "DMD_RECOMMENDATION"},
+    {"concept": "Multiple stops", "rule": "future Lift representation must accept zero-to-many resolved stop_z values", "evidence_label": "DMD_RECOMMENDATION"},
+    {"concept": "Custom dimensions", "rule": "retain arbitrary unsnapped values and unresolved scripted travel", "evidence_label": "DMD_RECOMMENDATION"}
+  ],
+  "presets": {"staircase": [], "lift": [], "moving_platform": []},
+  "grid_policy": {
+    "grid_16_compatibility": "UNRESOLVED",
+    "grid_8_requirement": "UNRESOLVED",
+    "conclusion": "V1 validated no staircase population from which to compute compatibility; do not claim confirmation of 16-to-8 policy.",
+    "evidence_label": "UNCONFIRMED"
+  },
+  "requires_caution": ["script-defined mover destinations", "model-bound geometry", "shaft inference", "AAS traversal", "landing classification"],
+  "unresolved": ["numeric stair families", "lift dimensions", "moving-platform dimensions", "player/AI/AAS step limits", "minimum clearances"]
+}

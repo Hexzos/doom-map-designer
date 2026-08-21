@@ -1,0 +1,30 @@
+{
+  "status": "PROPOSALS_ONLY",
+  "findings": [
+    {
+      "classifier_issue": "door opening context frequently unavailable",
+      "observed_pattern": "most sampled LOW doors have no measurable opening bounds",
+      "affected_records": "pending human count",
+      "example_records": [],
+      "possible_fix": "analyze bind/team/model and mover relationships",
+      "confidence_in_fix": "UNVALIDATED"
+    },
+    {
+      "classifier_issue": "step versus trim/detail ambiguity",
+      "observed_pattern": "compact horizontal proportions alone are non-semantic",
+      "affected_records": "pending human count",
+      "example_records": [],
+      "possible_fix": "add adjacency and repeated-rise evidence",
+      "confidence_in_fix": "UNVALIDATED"
+    },
+    {
+      "classifier_issue": "bounding-box overlap may overstate stacked architecture",
+      "observed_pattern": "D2 volumes are approximate bounds",
+      "affected_records": "pending human count",
+      "example_records": [],
+      "possible_fix": "validate local structural occupancy before classifier changes",
+      "confidence_in_fix": "UNVALIDATED"
+    }
+  ],
+  "d2_heuristics_modified": false
+}

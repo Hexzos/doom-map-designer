@@ -1,0 +1,221 @@
+{
+  "milestone": "M8.4.4",
+  "static_architectural_foundation": true,
+  "parameters_are_custom_authoring_examples_not_presets": true,
+  "functional_movement": false,
+  "lifts": [
+    {
+      "connector_id": "lift_a_two_stop",
+      "stops": [
+        {
+          "id": "a0",
+          "authoring_order": 0,
+          "physical_z": 0,
+          "deck": "main",
+          "label": "Lower"
+        },
+        {
+          "id": "a1",
+          "authoring_order": 1,
+          "physical_z": 192,
+          "deck": "upper",
+          "label": "Upper"
+        }
+      ],
+      "authoring_order": [
+        "a0",
+        "a1"
+      ],
+      "physical_z_order": [
+        "a0",
+        "a1"
+      ],
+      "shaft_dimension_convention": "INNER_CLEAR_PLUS_WALL_THICKNESS",
+      "shaft": {
+        "center_x": 0.0,
+        "center_y": 0.0,
+        "inner_width": 128.0,
+        "inner_depth": 128.0,
+        "outer_width": 144.0,
+        "outer_depth": 144.0,
+        "bottom_z": -32.0,
+        "top_z": 224.0,
+        "wall_thickness": 8.0
+      },
+      "platform": {
+        "width": 96.0,
+        "depth": 96.0,
+        "thickness": 8.0
+      },
+      "clearance": {
+        "left": 8.0,
+        "right": 8.0,
+        "front": 8.0,
+        "back": 8.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "travel_resolution": "EXPLICIT_STOPS",
+      "travel_span": 192,
+      "travel_vector": [
+        0.0,
+        0.0,
+        192
+      ],
+      "preview_stop": "a0",
+      "platform_top_z": 0,
+      "platform_bottom_z": -8.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_shaft_brush_count": 4,
+      "generated_platform_brush_count": 1,
+      "total_brush_count": 5
+    },
+    {
+      "connector_id": "lift_b_three_stop",
+      "stops": [
+        {
+          "id": "b2",
+          "authoring_order": 0,
+          "physical_z": 384,
+          "deck": "lab",
+          "label": "Lab"
+        },
+        {
+          "id": "b0",
+          "authoring_order": 1,
+          "physical_z": 0,
+          "deck": "main",
+          "label": "Main"
+        },
+        {
+          "id": "b1",
+          "authoring_order": 2,
+          "physical_z": 192,
+          "deck": "upper",
+          "label": "Upper"
+        }
+      ],
+      "authoring_order": [
+        "b2",
+        "b0",
+        "b1"
+      ],
+      "physical_z_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "shaft_dimension_convention": "INNER_CLEAR_PLUS_WALL_THICKNESS",
+      "shaft": {
+        "center_x": 512.0,
+        "center_y": 0.0,
+        "inner_width": 160.0,
+        "inner_depth": 144.0,
+        "outer_width": 176.0,
+        "outer_depth": 160.0,
+        "bottom_z": -32.0,
+        "top_z": 416.0,
+        "wall_thickness": 8.0
+      },
+      "platform": {
+        "width": 112.0,
+        "depth": 96.0,
+        "thickness": 12.0
+      },
+      "clearance": {
+        "left": 12.0,
+        "right": 12.0,
+        "front": 12.0,
+        "back": 12.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "travel_resolution": "EXPLICIT_STOPS",
+      "travel_span": 384,
+      "travel_vector": [
+        0.0,
+        0.0,
+        384
+      ],
+      "preview_stop": "b1",
+      "platform_top_z": 192,
+      "platform_bottom_z": 180.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": false,
+      "warnings": [],
+      "generated_shaft_brush_count": 4,
+      "generated_platform_brush_count": 1,
+      "total_brush_count": 5
+    },
+    {
+      "connector_id": "lift_c_asymmetric",
+      "stops": [
+        {
+          "id": "c0",
+          "authoring_order": 0,
+          "physical_z": 0,
+          "deck": "main",
+          "label": "Local low"
+        },
+        {
+          "id": "c1",
+          "authoring_order": 1,
+          "physical_z": 160,
+          "deck": "main",
+          "label": "Local high"
+        }
+      ],
+      "authoring_order": [
+        "c0",
+        "c1"
+      ],
+      "physical_z_order": [
+        "c0",
+        "c1"
+      ],
+      "shaft_dimension_convention": "INNER_CLEAR_PLUS_WALL_THICKNESS",
+      "shaft": {
+        "center_x": 1024.0,
+        "center_y": 0.0,
+        "inner_width": 144.0,
+        "inner_depth": 128.0,
+        "outer_width": 160.0,
+        "outer_depth": 144.0,
+        "bottom_z": -32.0,
+        "top_z": 192.0,
+        "wall_thickness": 8.0
+      },
+      "platform": {
+        "width": 104.0,
+        "depth": 88.0,
+        "thickness": 8.0
+      },
+      "clearance": {
+        "left": 8.0,
+        "right": 16.0,
+        "front": 12.0,
+        "back": 20.0,
+        "above": 8.0,
+        "below": 8.0
+      },
+      "travel_resolution": "EXPLICIT_STOPS",
+      "travel_span": 160,
+      "travel_vector": [
+        0.0,
+        0.0,
+        160
+      ],
+      "preview_stop": "c1",
+      "platform_top_z": 160,
+      "platform_bottom_z": 152.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": false,
+      "warnings": [],
+      "generated_shaft_brush_count": 4,
+      "generated_platform_brush_count": 1,
+      "total_brush_count": 5
+    }
+  ]
+}

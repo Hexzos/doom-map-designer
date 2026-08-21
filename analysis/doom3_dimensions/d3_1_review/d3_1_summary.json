@@ -1,0 +1,50 @@
+{
+  "records_prepared": 120,
+  "campaign_maps_represented": 26,
+  "records_by_class": {
+    "ROOM": 15,
+    "CORRIDOR": 15,
+    "DOOR": 20,
+    "STEP": 15,
+    "STAIR": 10,
+    "PLATFORM": 10,
+    "AMBIGUOUS": 10,
+    "UNKNOWN": 5,
+    "VERTICAL": 5,
+    "STACKED_ARCHITECTURE": 15
+  },
+  "human_validation": {
+    "overall": {
+      "sample_size": 0,
+      "reviewed": 0,
+      "confirmed": 0,
+      "rejected": 0,
+      "reclassified": 0,
+      "uncertain": 0,
+      "unreviewed": 0,
+      "confirmation_rate": null,
+      "rejection_rate": null,
+      "reclassification_rate": null,
+      "uncertainty_rate": null
+    },
+    "per_class": {}
+  },
+  "critical_systematic_failures": [],
+  "non_critical_limitations": [
+    "analytical bounding-box views omit textures and exact BSP occupancy",
+    "unresolved doors may still be valid Door classifications",
+    "small samples detect major failures rather than prove population accuracy"
+  ],
+  "door_findings": [],
+  "step_trim_findings": [],
+  "room_corridor_findings": [],
+  "stacked_architecture_findings": [],
+  "d2_modified": false,
+  "d3_modified": false,
+  "dmd_presets_generated": 0,
+  "dmd_deck_semantics_generated": 0,
+  "doom3_map_files_modified": false,
+  "ready_for_d4": false,
+  "gate_reason": "NO_HUMAN_REVIEWS",
+  "review_artifact": "C:\\Users\\gabri\\Documents\\DMD\\DoomMapDesigner\\analysis\\doom3_dimensions\\d3_1_review\\index.html"
+}

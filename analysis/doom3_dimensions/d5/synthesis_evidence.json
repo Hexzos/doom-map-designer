@@ -1,0 +1,361 @@
+[
+  {
+    "recommendation_id": "GRID_SNAP_DISCIPLINE",
+    "category": "GRID",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "finding": "F1"
+    }
+  },
+  {
+    "recommendation_id": "STRUCTURAL_GRID",
+    "category": "GRID",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "structural_alignment_8": 0.93,
+      "structural_alignment_16": 0.78
+    }
+  },
+  {
+    "recommendation_id": "DETAIL_GRID_GUIDANCE",
+    "category": "GRID",
+    "confidence": "MEDIUM",
+    "status": "CONTEXTUAL_GUIDANCE",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "grid_annex": "PARTIAL"
+    }
+  },
+  {
+    "recommendation_id": "CONVEX_PHYSICAL_BRUSHES",
+    "category": "BRUSH_CONSTRUCTION",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "finding": "F8"
+    }
+  },
+  {
+    "recommendation_id": "CONTROLLED_HOLLOW_SHELL",
+    "category": "HOLLOW",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "findings": [
+        "F9",
+        "F10"
+      ]
+    }
+  },
+  {
+    "recommendation_id": "OPAQUE_BRUSH_SEALING",
+    "category": "SEALING",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "findings": [
+        "F10",
+        "F12"
+      ]
+    }
+  },
+  {
+    "recommendation_id": "MICRO_GAP_DIAGNOSTICS",
+    "category": "SEALING",
+    "confidence": "HIGH",
+    "status": "FUTURE_REQUIREMENT",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "finding": "F10"
+    }
+  },
+  {
+    "recommendation_id": "WALL_THICKNESS",
+    "category": "STRUCTURAL_THICKNESS",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "measured_modes": [
+        8,
+        16,
+        32
+      ]
+    }
+  },
+  {
+    "recommendation_id": "FLOOR_THICKNESS",
+    "category": "STRUCTURAL_THICKNESS",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "measured_modes": [
+        8,
+        16,
+        32
+      ]
+    }
+  },
+  {
+    "recommendation_id": "CEILING_THICKNESS",
+    "category": "STRUCTURAL_THICKNESS",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "measured_modes": [
+        8,
+        16,
+        32
+      ]
+    }
+  },
+  {
+    "recommendation_id": "PATCH_CONTROL_GRID",
+    "category": "PATCH",
+    "confidence": "HIGH",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "campaign_frequency": [
+        {
+          "width": 3,
+          "height": 3,
+          "frequency": 34561,
+          "map_count": 27
+        },
+        {
+          "width": 9,
+          "height": 3,
+          "frequency": 3162,
+          "map_count": 25
+        },
+        {
+          "width": 5,
+          "height": 3,
+          "frequency": 471,
+          "map_count": 21
+        },
+        {
+          "width": 3,
+          "height": 5,
+          "frequency": 141,
+          "map_count": 14
+        },
+        {
+          "width": 5,
+          "height": 7,
+          "frequency": 78,
+          "map_count": 3
+        }
+      ]
+    }
+  },
+  {
+    "recommendation_id": "HYBRID_CURVED_ARCHITECTURE",
+    "category": "PATCH",
+    "confidence": "HIGH",
+    "status": "FUTURE_REQUIREMENT",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "findings": [
+        "F12",
+        "F13"
+      ]
+    }
+  },
+  {
+    "recommendation_id": "ROOM_CLEAR_HEIGHT_FAMILIES",
+    "category": "ROOM",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "D4_modes": [
+        160,
+        128,
+        192,
+        256,
+        144
+      ],
+      "map_coverage": 27
+    }
+  },
+  {
+    "recommendation_id": "CORRIDOR_CLEAR_WIDTH_FAMILIES",
+    "category": "CORRIDOR",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "D4_modes": [
+        128,
+        64,
+        96,
+        32,
+        80,
+        144,
+        160,
+        56
+      ]
+    }
+  },
+  {
+    "recommendation_id": "CORRIDOR_CLEAR_HEIGHT_FAMILIES",
+    "category": "CORRIDOR",
+    "confidence": "MEDIUM",
+    "status": "STABLE_RESEARCH_RECOMMENDATION",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "D4_modes": [
+        192,
+        256,
+        160,
+        128,
+        176,
+        168,
+        144,
+        512
+      ]
+    }
+  },
+  {
+    "recommendation_id": "DOOR_CLEAR_OPENING",
+    "category": "DOOR",
+    "confidence": "INSUFFICIENT",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "finding": "F4"
+    }
+  },
+  {
+    "recommendation_id": "STEP_STAIR_PROFILE",
+    "category": "VERTICAL_CONNECTOR",
+    "confidence": "REQUIRES_REVIEW",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "issue": "I1"
+    }
+  },
+  {
+    "recommendation_id": "GAMEPLAY_CLEARANCE",
+    "category": "GAMEPLAY",
+    "confidence": "INSUFFICIENT",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "finding": "F17"
+    }
+  },
+  {
+    "recommendation_id": "STACKED_ARCHITECTURE_REQUIREMENTS",
+    "category": "VERTICAL_ARCHITECTURE",
+    "confidence": "MEDIUM",
+    "status": "FUTURE_REQUIREMENT",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "candidate_count": 293,
+      "issue": "I2"
+    }
+  },
+  {
+    "recommendation_id": "SVG_HOLLOW_PIPELINE",
+    "category": "SVG_EXTRUSION",
+    "confidence": "HIGH",
+    "status": "FUTURE_REQUIREMENT",
+    "authority": "DMD_RECOMMENDATION",
+    "evidence": {
+      "original_game": "ORIGINAL_GAME_MEASURED",
+      "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+      "d4": "analysis/doom3_dimensions/d4",
+      "d4_1": "analysis/doom3_dimensions/d4_1",
+      "overrides": "SVG_TO_HOLLOW"
+    }
+  }
+]

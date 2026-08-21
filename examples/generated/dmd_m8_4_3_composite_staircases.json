@@ -1,0 +1,221 @@
+{
+  "parameters_are_authoring_examples": true,
+  "stairs": [
+    {
+      "id": "l_left",
+      "shape": "L_SHAPED",
+      "source": {
+        "x": 512,
+        "y": 0,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 656,
+        "y": -208,
+        "z": 192,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "initial_heading": [
+        1.0,
+        0.0
+      ],
+      "turn": "LEFT",
+      "width": 64.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "total_steps": 12,
+      "flight_steps": [
+        6,
+        6
+      ],
+      "landing_elevation": 96.0,
+      "landing_depth": 64.0,
+      "flight_gap": 16,
+      "flight_brush_counts": [
+        6,
+        6
+      ],
+      "landing_brush_count": 1,
+      "total_generated_brushes": 13,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "resolved_endpoint": [
+        656.0,
+        -208.0
+      ],
+      "endpoint_error": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "l_right",
+      "shape": "L_SHAPED",
+      "source": {
+        "x": 1024,
+        "y": 0,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 1168,
+        "y": 208,
+        "z": 192,
+        "deck_id": "upper",
+        "host_object_id": null,
+        "label": null
+      },
+      "initial_heading": [
+        1.0,
+        0.0
+      ],
+      "turn": "RIGHT",
+      "width": 64.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "total_steps": 12,
+      "flight_steps": [
+        6,
+        6
+      ],
+      "landing_elevation": 96.0,
+      "landing_depth": 64.0,
+      "flight_gap": 16,
+      "flight_brush_counts": [
+        6,
+        6
+      ],
+      "landing_brush_count": 1,
+      "total_generated_brushes": 13,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "resolved_endpoint": [
+        1168.0,
+        208.0
+      ],
+      "endpoint_error": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "u_left",
+      "shape": "U_SHAPED",
+      "source": {
+        "x": 1536,
+        "y": 0,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 1536,
+        "y": -88,
+        "z": 192,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "initial_heading": [
+        1.0,
+        0.0
+      ],
+      "turn": "LEFT",
+      "width": 64.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "total_steps": 12,
+      "flight_steps": [
+        6,
+        6
+      ],
+      "landing_elevation": 96.0,
+      "landing_depth": 64.0,
+      "flight_gap": 24,
+      "flight_brush_counts": [
+        6,
+        6
+      ],
+      "landing_brush_count": 1,
+      "total_generated_brushes": 13,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "resolved_endpoint": [
+        1536.0,
+        -88.0
+      ],
+      "endpoint_error": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": "l_down",
+      "shape": "L_SHAPED",
+      "source": {
+        "x": 2192,
+        "y": 208,
+        "z": 192,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "target": {
+        "x": 2048,
+        "y": 0,
+        "z": 0,
+        "deck_id": "main",
+        "host_object_id": null,
+        "label": null
+      },
+      "initial_heading": [
+        1.0,
+        0.0
+      ],
+      "turn": "RIGHT",
+      "width": 64.0,
+      "rise": 16.0,
+      "run": 24.0,
+      "total_steps": 12,
+      "flight_steps": [
+        6,
+        6
+      ],
+      "landing_elevation": 96.0,
+      "landing_depth": 64.0,
+      "flight_gap": 16,
+      "flight_brush_counts": [
+        6,
+        6
+      ],
+      "landing_brush_count": 1,
+      "total_generated_brushes": 13,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "resolved_endpoint": [
+        2192.0,
+        208.0
+      ],
+      "endpoint_error": [
+        0.0,
+        0.0,
+        0
+      ]
+    }
+  ]
+}

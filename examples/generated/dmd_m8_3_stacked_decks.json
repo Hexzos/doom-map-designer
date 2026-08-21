@@ -1,0 +1,190 @@
+{
+  "analysis": "BOUND_BASED",
+  "tolerance": 1e-06,
+  "decks": [
+    {
+      "id": "a_main",
+      "name": "A Main",
+      "members": [
+        "a_main_room"
+      ],
+      "bounds": {
+        "min_x": -16,
+        "min_y": -16,
+        "min_z": -16,
+        "max_x": 272,
+        "max_y": 272,
+        "max_z": 176.0
+      },
+      "parent_deck_id": null
+    },
+    {
+      "id": "a_upper",
+      "name": "A Upper",
+      "members": [
+        "a_upper_room"
+      ],
+      "bounds": {
+        "min_x": -16,
+        "min_y": -16,
+        "min_z": 240,
+        "max_x": 272,
+        "max_y": 272,
+        "max_z": 432.0
+      },
+      "parent_deck_id": null
+    },
+    {
+      "id": "b_main",
+      "name": "B Main",
+      "members": [
+        "b_main_room"
+      ],
+      "bounds": {
+        "min_x": 1008,
+        "min_y": -16,
+        "min_z": -16,
+        "max_x": 1424,
+        "max_y": 336,
+        "max_z": 176.0
+      },
+      "parent_deck_id": null
+    },
+    {
+      "id": "b_upper",
+      "name": "B Upper",
+      "members": [
+        "b_upper_room"
+      ],
+      "bounds": {
+        "min_x": 1168,
+        "min_y": 80,
+        "min_z": 208,
+        "max_x": 1456,
+        "max_y": 336,
+        "max_z": 384.0
+      },
+      "parent_deck_id": null
+    },
+    {
+      "id": "exterior",
+      "name": "Exterior Region",
+      "members": [
+        "exterior_room"
+      ],
+      "bounds": {
+        "min_x": 2032,
+        "min_y": -16,
+        "min_z": -16,
+        "max_x": 3088,
+        "max_y": 784,
+        "max_z": 176.0
+      },
+      "parent_deck_id": null
+    },
+    {
+      "id": "local_main",
+      "name": "Local Main",
+      "members": [
+        "local_main_room"
+      ],
+      "bounds": {
+        "min_x": 2288,
+        "min_y": 176,
+        "min_z": 240,
+        "max_x": 2576,
+        "max_y": 464,
+        "max_z": 432.0
+      },
+      "parent_deck_id": "exterior"
+    },
+    {
+      "id": "local_upper",
+      "name": "Local Upper",
+      "members": [
+        "local_upper_room"
+      ],
+      "bounds": {
+        "min_x": 2288,
+        "min_y": 176,
+        "min_z": 496,
+        "max_x": 2544,
+        "max_y": 432,
+        "max_z": 656.0
+      },
+      "parent_deck_id": "exterior"
+    }
+  ],
+  "deck_stacks": [
+    {
+      "id": "building_a",
+      "name": "Building A",
+      "deck_ids": [
+        "a_main",
+        "a_upper"
+      ]
+    },
+    {
+      "id": "building_b",
+      "name": "Building B",
+      "deck_ids": [
+        "b_main",
+        "b_upper"
+      ]
+    },
+    {
+      "id": "local_building",
+      "name": "Local Building",
+      "deck_ids": [
+        "local_main",
+        "local_upper"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "deck_a_id": "a_main",
+      "deck_b_id": "a_upper",
+      "xy_relation": "IDENTICAL_OR_NEAR_IDENTICAL",
+      "xy_overlap_ratio": 1.0,
+      "xy_intersection_area": 82944,
+      "z_relation": "BELOW",
+      "vertical_gap": 64.0,
+      "stack_candidate": true,
+      "bounds_based": true
+    },
+    {
+      "deck_a_id": "b_main",
+      "deck_b_id": "b_upper",
+      "xy_relation": "PARTIAL",
+      "xy_overlap_ratio": 0.8888888888888888,
+      "xy_intersection_area": 65536,
+      "z_relation": "BELOW",
+      "vertical_gap": 32.0,
+      "stack_candidate": true,
+      "bounds_based": true
+    },
+    {
+      "deck_a_id": "local_main",
+      "deck_b_id": "local_upper",
+      "xy_relation": "CONTAINED",
+      "xy_overlap_ratio": 1.0,
+      "xy_intersection_area": 65536,
+      "z_relation": "BELOW",
+      "vertical_gap": 64.0,
+      "stack_candidate": true,
+      "bounds_based": true
+    },
+    {
+      "deck_a_id": "exterior",
+      "deck_b_id": "local_main",
+      "xy_relation": "CONTAINED",
+      "xy_overlap_ratio": 1.0,
+      "xy_intersection_area": 82944,
+      "z_relation": "BELOW",
+      "vertical_gap": 64.0,
+      "stack_candidate": true,
+      "bounds_based": true
+    }
+  ]
+}

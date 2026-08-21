@@ -1,0 +1,599 @@
+{
+  "milestone": "M8.4.6",
+  "analysis": "BOUND_BASED",
+  "validation_mutates_geometry": false,
+  "analytical_volumes_exported_as_geometry": false,
+  "valid_connectors": {
+    "results": [
+      {
+        "connector_id": "valid_composite",
+        "connector_type": "STAIRCASE",
+        "domain_valid": true,
+        "host_valid": true,
+        "spatial_valid": true,
+        "structural_bounds": {
+          "min_x": 512.0,
+          "max_x": 688.0,
+          "min_y": -32.0,
+          "max_y": 208.0,
+          "min_z": -0.0,
+          "max_z": 192.0
+        },
+        "reserved_bounds": {
+          "min_x": 512.0,
+          "max_x": 688.0,
+          "min_y": -32.0,
+          "max_y": 208.0,
+          "min_z": -0.0,
+          "max_z": 192.0
+        },
+        "diagnostics": [
+          {
+            "severity": "INFO",
+            "code": "VALIDATION_BOUNDS_ONLY",
+            "connector_id": "valid_composite",
+            "message": "Spatial analysis uses conservative axis-aligned bounds",
+            "object_id": null,
+            "path": null,
+            "bounds": null,
+            "fallback_applied": false,
+            "suggestion": null,
+            "analysis": "BOUND_BASED"
+          }
+        ]
+      },
+      {
+        "connector_id": "valid_lift",
+        "connector_type": "LIFT",
+        "domain_valid": true,
+        "host_valid": true,
+        "spatial_valid": true,
+        "structural_bounds": {
+          "min_x": 952.0,
+          "max_x": 1096.0,
+          "min_y": -72.0,
+          "max_y": 72.0,
+          "min_z": -32.0,
+          "max_z": 224.0
+        },
+        "reserved_bounds": {
+          "min_x": 960.0,
+          "max_x": 1088.0,
+          "min_y": -64.0,
+          "max_y": 64.0,
+          "min_z": -32.0,
+          "max_z": 224.0
+        },
+        "diagnostics": [
+          {
+            "severity": "INFO",
+            "code": "VALIDATION_BOUNDS_ONLY",
+            "connector_id": "valid_lift",
+            "message": "Spatial analysis uses conservative axis-aligned bounds",
+            "object_id": null,
+            "path": null,
+            "bounds": null,
+            "fallback_applied": false,
+            "suggestion": null,
+            "analysis": "BOUND_BASED"
+          }
+        ]
+      },
+      {
+        "connector_id": "valid_platform",
+        "connector_type": "MOVING_PLATFORM",
+        "domain_valid": true,
+        "host_valid": true,
+        "spatial_valid": true,
+        "structural_bounds": {
+          "min_x": 1488.0,
+          "max_x": 1584.0,
+          "min_y": -32.0,
+          "max_y": 32.0,
+          "min_z": -8.0,
+          "max_z": 0.0
+        },
+        "reserved_bounds": {
+          "min_x": 1488.0,
+          "max_x": 1584.0,
+          "min_y": -32.0,
+          "max_y": 32.0,
+          "min_z": -8.0,
+          "max_z": 192
+        },
+        "diagnostics": [
+          {
+            "severity": "INFO",
+            "code": "VALIDATION_BOUNDS_ONLY",
+            "connector_id": "valid_platform",
+            "message": "Spatial analysis uses conservative axis-aligned bounds",
+            "object_id": null,
+            "path": null,
+            "bounds": null,
+            "fallback_applied": false,
+            "suggestion": null,
+            "analysis": "BOUND_BASED"
+          }
+        ]
+      },
+      {
+        "connector_id": "valid_straight",
+        "connector_type": "STAIRCASE",
+        "domain_valid": true,
+        "host_valid": true,
+        "spatial_valid": true,
+        "structural_bounds": {
+          "min_x": 0.0,
+          "max_x": 288.0,
+          "min_y": -32.0,
+          "max_y": 32.0,
+          "min_z": -0.0,
+          "max_z": 192.0
+        },
+        "reserved_bounds": {
+          "min_x": 0.0,
+          "max_x": 288.0,
+          "min_y": -32.0,
+          "max_y": 32.0,
+          "min_z": -0.0,
+          "max_z": 192.0
+        },
+        "diagnostics": [
+          {
+            "severity": "INFO",
+            "code": "VALIDATION_BOUNDS_ONLY",
+            "connector_id": "valid_straight",
+            "message": "Spatial analysis uses conservative axis-aligned bounds",
+            "object_id": null,
+            "path": null,
+            "bounds": null,
+            "fallback_applied": false,
+            "suggestion": null,
+            "analysis": "BOUND_BASED"
+          }
+        ]
+      }
+    ],
+    "cross_connector_diagnostics": [],
+    "summary": {
+      "connectors_checked": 4,
+      "errors": 0,
+      "warnings": 0,
+      "info": 4,
+      "by_connector_type": {
+        "LIFT": 1,
+        "MOVING_PLATFORM": 1,
+        "STAIRCASE": 2
+      }
+    }
+  },
+  "invalid_warning_cases": {
+    "stair_intersects_unrelated_room": {
+      "results": [
+        {
+          "connector_id": "invalid_stair",
+          "connector_type": "STAIRCASE",
+          "domain_valid": true,
+          "host_valid": true,
+          "spatial_valid": false,
+          "structural_bounds": {
+            "min_x": 0.0,
+            "max_x": 288.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -0.0,
+            "max_z": 192.0
+          },
+          "reserved_bounds": {
+            "min_x": 0.0,
+            "max_x": 288.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -0.0,
+            "max_z": 192.0
+          },
+          "diagnostics": [
+            {
+              "severity": "ERROR",
+              "code": "STAIR_OCCUPANCY_CONFLICT",
+              "connector_id": "invalid_stair",
+              "message": "Connector bounds overlap unrelated structural bounds",
+              "object_id": "unrelated_room",
+              "path": null,
+              "bounds": {
+                "min_x": 64,
+                "max_x": 128,
+                "min_y": -16,
+                "max_y": 16,
+                "min_z": -0.0,
+                "max_z": 128
+              },
+              "fallback_applied": false,
+              "suggestion": "move connector or review surrounding structure",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "invalid_stair",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        }
+      ],
+      "cross_connector_diagnostics": [],
+      "summary": {
+        "connectors_checked": 1,
+        "errors": 1,
+        "warnings": 0,
+        "info": 1,
+        "by_connector_type": {
+          "STAIRCASE": 1
+        }
+      }
+    },
+    "lift_shaft_overlaps_structure": {
+      "results": [
+        {
+          "connector_id": "invalid_lift",
+          "connector_type": "LIFT",
+          "domain_valid": true,
+          "host_valid": true,
+          "spatial_valid": false,
+          "structural_bounds": {
+            "min_x": -72.0,
+            "max_x": 72.0,
+            "min_y": -72.0,
+            "max_y": 72.0,
+            "min_z": -32.0,
+            "max_z": 224.0
+          },
+          "reserved_bounds": {
+            "min_x": -64.0,
+            "max_x": 64.0,
+            "min_y": -64.0,
+            "max_y": 64.0,
+            "min_z": -32.0,
+            "max_z": 224.0
+          },
+          "diagnostics": [
+            {
+              "severity": "ERROR",
+              "code": "LIFT_SHAFT_CONFLICT",
+              "connector_id": "invalid_lift",
+              "message": "Connector bounds overlap unrelated structural bounds",
+              "object_id": "structural_region",
+              "path": null,
+              "bounds": {
+                "min_x": -64.0,
+                "max_x": -60,
+                "min_y": -64.0,
+                "max_y": 64.0,
+                "min_z": -32.0,
+                "max_z": 224.0
+              },
+              "fallback_applied": false,
+              "suggestion": "move connector or review surrounding structure",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "invalid_lift",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        }
+      ],
+      "cross_connector_diagnostics": [],
+      "summary": {
+        "connectors_checked": 1,
+        "errors": 1,
+        "warnings": 0,
+        "info": 1,
+        "by_connector_type": {
+          "LIFT": 1
+        }
+      }
+    },
+    "moving_platform_swept_volume_conflict": {
+      "results": [
+        {
+          "connector_id": "invalid_platform",
+          "connector_type": "MOVING_PLATFORM",
+          "domain_valid": true,
+          "host_valid": true,
+          "spatial_valid": true,
+          "structural_bounds": {
+            "min_x": -48.0,
+            "max_x": 48.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -8.0,
+            "max_z": 0.0
+          },
+          "reserved_bounds": {
+            "min_x": -48.0,
+            "max_x": 48.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -8.0,
+            "max_z": 192
+          },
+          "diagnostics": [
+            {
+              "severity": "WARNING",
+              "code": "PLATFORM_SWEPT_VOLUME_CONFLICT",
+              "connector_id": "invalid_platform",
+              "message": "Connector bounds overlap unrelated structural bounds",
+              "object_id": "travel_obstacle",
+              "path": null,
+              "bounds": {
+                "min_x": -16,
+                "max_x": 16,
+                "min_y": -16,
+                "max_y": 16,
+                "min_z": 64,
+                "max_z": 96
+              },
+              "fallback_applied": false,
+              "suggestion": "move connector or review surrounding structure",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "invalid_platform",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        }
+      ],
+      "cross_connector_diagnostics": [],
+      "summary": {
+        "connectors_checked": 1,
+        "errors": 0,
+        "warnings": 1,
+        "info": 1,
+        "by_connector_type": {
+          "MOVING_PLATFORM": 1
+        }
+      }
+    },
+    "anchor_outside_host": {
+      "results": [
+        {
+          "connector_id": "invalid_host_anchor",
+          "connector_type": "MOVING_PLATFORM",
+          "domain_valid": true,
+          "host_valid": false,
+          "spatial_valid": true,
+          "structural_bounds": {
+            "min_x": -48.0,
+            "max_x": 48.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -8.0,
+            "max_z": 0.0
+          },
+          "reserved_bounds": {
+            "min_x": -48.0,
+            "max_x": 48.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -8.0,
+            "max_z": 192
+          },
+          "diagnostics": [
+            {
+              "severity": "ERROR",
+              "code": "CONNECTOR_ANCHOR_OUTSIDE_HOST",
+              "connector_id": "invalid_host_anchor",
+              "message": "Anchor is outside host bounds",
+              "object_id": "host_a",
+              "path": "positions[0].anchor",
+              "bounds": {
+                "min_x": 256,
+                "max_x": 384,
+                "min_y": 256,
+                "max_y": 384,
+                "min_z": 0,
+                "max_z": 128
+              },
+              "fallback_applied": false,
+              "suggestion": "move connector or review host assignment",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "invalid_host_anchor",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        }
+      ],
+      "cross_connector_diagnostics": [],
+      "summary": {
+        "connectors_checked": 1,
+        "errors": 1,
+        "warnings": 0,
+        "info": 1,
+        "by_connector_type": {
+          "MOVING_PLATFORM": 1
+        }
+      }
+    },
+    "cross_connector_reserved_overlap": {
+      "results": [
+        {
+          "connector_id": "cross_lift",
+          "connector_type": "LIFT",
+          "domain_valid": true,
+          "host_valid": true,
+          "spatial_valid": true,
+          "structural_bounds": {
+            "min_x": 56.0,
+            "max_x": 200.0,
+            "min_y": -72.0,
+            "max_y": 72.0,
+            "min_z": -32.0,
+            "max_z": 224.0
+          },
+          "reserved_bounds": {
+            "min_x": 64.0,
+            "max_x": 192.0,
+            "min_y": -64.0,
+            "max_y": 64.0,
+            "min_z": -32.0,
+            "max_z": 224.0
+          },
+          "diagnostics": [
+            {
+              "severity": "WARNING",
+              "code": "CONNECTOR_RESERVED_SPACE_OVERLAP",
+              "connector_id": "cross_lift",
+              "message": "Reserved space overlaps connector cross_stair",
+              "object_id": "cross_stair",
+              "path": null,
+              "bounds": {
+                "min_x": 64.0,
+                "max_x": 192.0,
+                "min_y": -32.0,
+                "max_y": 32.0,
+                "min_z": -0.0,
+                "max_z": 192.0
+              },
+              "fallback_applied": false,
+              "suggestion": "review connector placement",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "cross_lift",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        },
+        {
+          "connector_id": "cross_stair",
+          "connector_type": "STAIRCASE",
+          "domain_valid": true,
+          "host_valid": true,
+          "spatial_valid": true,
+          "structural_bounds": {
+            "min_x": 0.0,
+            "max_x": 288.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -0.0,
+            "max_z": 192.0
+          },
+          "reserved_bounds": {
+            "min_x": 0.0,
+            "max_x": 288.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -0.0,
+            "max_z": 192.0
+          },
+          "diagnostics": [
+            {
+              "severity": "WARNING",
+              "code": "CONNECTOR_RESERVED_SPACE_OVERLAP",
+              "connector_id": "cross_lift",
+              "message": "Reserved space overlaps connector cross_stair",
+              "object_id": "cross_stair",
+              "path": null,
+              "bounds": {
+                "min_x": 64.0,
+                "max_x": 192.0,
+                "min_y": -32.0,
+                "max_y": 32.0,
+                "min_z": -0.0,
+                "max_z": 192.0
+              },
+              "fallback_applied": false,
+              "suggestion": "review connector placement",
+              "analysis": "BOUND_BASED"
+            },
+            {
+              "severity": "INFO",
+              "code": "VALIDATION_BOUNDS_ONLY",
+              "connector_id": "cross_stair",
+              "message": "Spatial analysis uses conservative axis-aligned bounds",
+              "object_id": null,
+              "path": null,
+              "bounds": null,
+              "fallback_applied": false,
+              "suggestion": null,
+              "analysis": "BOUND_BASED"
+            }
+          ]
+        }
+      ],
+      "cross_connector_diagnostics": [
+        {
+          "severity": "WARNING",
+          "code": "CONNECTOR_RESERVED_SPACE_OVERLAP",
+          "connector_id": "cross_lift",
+          "message": "Reserved space overlaps connector cross_stair",
+          "object_id": "cross_stair",
+          "path": null,
+          "bounds": {
+            "min_x": 64.0,
+            "max_x": 192.0,
+            "min_y": -32.0,
+            "max_y": 32.0,
+            "min_z": -0.0,
+            "max_z": 192.0
+          },
+          "fallback_applied": false,
+          "suggestion": "review connector placement",
+          "analysis": "BOUND_BASED"
+        }
+      ],
+      "summary": {
+        "connectors_checked": 2,
+        "errors": 0,
+        "warnings": 2,
+        "info": 2,
+        "by_connector_type": {
+          "LIFT": 1,
+          "STAIRCASE": 1
+        }
+      }
+    }
+  }
+}

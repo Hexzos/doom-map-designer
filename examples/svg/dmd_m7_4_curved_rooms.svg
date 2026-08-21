@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2400" viewBox="0 0 3000 2400">
+  <rect id="room_a_rounded" data-dmd-type="room" x="40" y="40" width="640" height="480" rx="72" ry="56"/>
+  <circle id="room_b_circle" data-dmd-type="room" cx="1200" cy="300" r="260"/>
+  <ellipse id="room_c_ellipse" data-dmd-type="room" cx="2200" cy="320" rx="360" ry="230"/>
+  <path id="room_d_mixed_arc" data-dmd-type="room"
+        d="M 40 1050 L 600 1050 A 96 96 0 0 1 696 1146 L 696 1580 Q 368 1660 40 1580 Z"/>
+  <path id="room_e_bezier" data-dmd-type="room"
+        d="M 980 1120 C 980 980 1620 980 1620 1120 L 1620 1580 C 1620 1720 980 1720 980 1580 Z"/>
+  <path id="room_f_concave" data-dmd-type="room"
+        d="M 1980 1080 L 2700 1080 Q 2780 1140 2700 1200 L 2380 1200 L 2380 1720 L 1980 1720 Z"/>
+</svg>

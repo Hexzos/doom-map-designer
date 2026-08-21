@@ -1,0 +1,720 @@
+{
+  "semantic_brushes": {
+    "UNKNOWN": 5110,
+    "STRUCTURAL_BRUSH": 26260,
+    "TRIM_BRUSH": 51994,
+    "DETAIL_BRUSH": 58130,
+    "SEALING_BRUSH": 137
+  },
+  "surface_counts": {
+    "floors": 4539,
+    "ceilings": 4539,
+    "walls": 9193
+  },
+  "elevation_candidate_counts": {
+    "platforms": 678,
+    "steps": 3400,
+    "stairs": 58
+  },
+  "platform_confidence": {
+    "MEDIUM": 308,
+    "LOW": 370
+  },
+  "step_confidence": {
+    "LOW": 1398,
+    "MEDIUM": 2002
+  },
+  "stair_confidence": {
+    "LOW": 54,
+    "MEDIUM": 4
+  },
+  "door_confidence": {
+    "LOW": 1054,
+    "HIGH": 26,
+    "REVIEW_REQUIRED": 7,
+    "MEDIUM": 230
+  },
+  "room_confidence": {
+    "HIGH": 631,
+    "MEDIUM": 208,
+    "LOW": 29
+  },
+  "corridor_confidence": {
+    "HIGH": 94,
+    "MEDIUM": 28
+  },
+  "ambiguous_count": 947,
+  "room_clear_height": {
+    "statistics": {
+      "count": 839,
+      "minimum": 64.0,
+      "maximum": 1008.0,
+      "mean": 250.04052200425411,
+      "median": 192.0,
+      "mode": 160.0,
+      "p10": 128.0,
+      "p25": 160.0,
+      "p50": 192.0,
+      "p75": 280.0,
+      "p90": 480.0
+    },
+    "frequencies": [
+      {
+        "value": 160.0,
+        "count": 139
+      },
+      {
+        "value": 128.0,
+        "count": 91
+      },
+      {
+        "value": 192.0,
+        "count": 68
+      },
+      {
+        "value": 256.0,
+        "count": 57
+      },
+      {
+        "value": 144.0,
+        "count": 39
+      },
+      {
+        "value": 384.0,
+        "count": 28
+      },
+      {
+        "value": 168.0,
+        "count": 21
+      },
+      {
+        "value": 184.0,
+        "count": 19
+      },
+      {
+        "value": 512.0,
+        "count": 17
+      },
+      {
+        "value": 224.0,
+        "count": 16
+      },
+      {
+        "value": 112.0,
+        "count": 16
+      },
+      {
+        "value": 448.0,
+        "count": 16
+      },
+      {
+        "value": 120.0,
+        "count": 13
+      },
+      {
+        "value": 152.0,
+        "count": 12
+      },
+      {
+        "value": 352.0,
+        "count": 12
+      },
+      {
+        "value": 216.0,
+        "count": 11
+      },
+      {
+        "value": 288.0,
+        "count": 11
+      },
+      {
+        "value": 136.0,
+        "count": 10
+      },
+      {
+        "value": 208.0,
+        "count": 10
+      },
+      {
+        "value": 176.0,
+        "count": 9
+      },
+      {
+        "value": 200.0,
+        "count": 8
+      },
+      {
+        "value": 232.0,
+        "count": 8
+      },
+      {
+        "value": 320.0,
+        "count": 7
+      },
+      {
+        "value": 96.0,
+        "count": 7
+      },
+      {
+        "value": 264.0,
+        "count": 6
+      }
+    ]
+  },
+  "corridor_clear_width": {
+    "statistics": {
+      "count": 122,
+      "minimum": 32.0,
+      "maximum": 448.0,
+      "mean": 117.24589659212319,
+      "median": 128.0,
+      "mode": 128.0,
+      "p10": 64.0,
+      "p25": 70.99976723594921,
+      "p50": 128.0,
+      "p75": 128.0,
+      "p90": 151.20000000000005
+    },
+    "frequencies": [
+      {
+        "value": 128.0,
+        "count": 50
+      },
+      {
+        "value": 64.0,
+        "count": 16
+      },
+      {
+        "value": 96.0,
+        "count": 5
+      },
+      {
+        "value": 32.0,
+        "count": 5
+      },
+      {
+        "value": 144.0,
+        "count": 4
+      },
+      {
+        "value": 128.000351,
+        "count": 3
+      },
+      {
+        "value": 112.0,
+        "count": 3
+      },
+      {
+        "value": 79.999069,
+        "count": 2
+      },
+      {
+        "value": 68.0,
+        "count": 2
+      },
+      {
+        "value": 80.0,
+        "count": 2
+      },
+      {
+        "value": 160.0,
+        "count": 2
+      },
+      {
+        "value": 256.0,
+        "count": 2
+      },
+      {
+        "value": 159.999756,
+        "count": 1
+      },
+      {
+        "value": 56.0,
+        "count": 1
+      },
+      {
+        "value": 128.000107,
+        "count": 1
+      },
+      {
+        "value": 127.999878,
+        "count": 1
+      },
+      {
+        "value": 128.000189,
+        "count": 1
+      },
+      {
+        "value": 128.000164,
+        "count": 1
+      },
+      {
+        "value": 63.999817,
+        "count": 1
+      },
+      {
+        "value": 176.0,
+        "count": 1
+      },
+      {
+        "value": 47.99987,
+        "count": 1
+      },
+      {
+        "value": 127.999924,
+        "count": 1
+      },
+      {
+        "value": 64.000123,
+        "count": 1
+      },
+      {
+        "value": 240.0,
+        "count": 1
+      },
+      {
+        "value": 288.0,
+        "count": 1
+      }
+    ]
+  },
+  "corridor_clear_height": {
+    "statistics": {
+      "count": 122,
+      "minimum": 88.0,
+      "maximum": 896.0,
+      "mean": 240.32786778919555,
+      "median": 192.0,
+      "mode": 192.0,
+      "p10": 128.0,
+      "p25": 160.0,
+      "p50": 192.0,
+      "p75": 256.0,
+      "p90": 413.60000000000014
+    },
+    "frequencies": [
+      {
+        "value": 192.0,
+        "count": 16
+      },
+      {
+        "value": 256.0,
+        "count": 16
+      },
+      {
+        "value": 160.0,
+        "count": 15
+      },
+      {
+        "value": 128.0,
+        "count": 12
+      },
+      {
+        "value": 168.0,
+        "count": 4
+      },
+      {
+        "value": 144.0,
+        "count": 4
+      },
+      {
+        "value": 512.0,
+        "count": 4
+      },
+      {
+        "value": 184.0,
+        "count": 3
+      },
+      {
+        "value": 96.0,
+        "count": 3
+      },
+      {
+        "value": 176.0,
+        "count": 3
+      },
+      {
+        "value": 384.0,
+        "count": 3
+      },
+      {
+        "value": 88.0,
+        "count": 3
+      },
+      {
+        "value": 224.0,
+        "count": 3
+      },
+      {
+        "value": 392.0,
+        "count": 2
+      },
+      {
+        "value": 264.0,
+        "count": 2
+      },
+      {
+        "value": 744.0,
+        "count": 2
+      },
+      {
+        "value": 112.0,
+        "count": 2
+      },
+      {
+        "value": 576.0,
+        "count": 2
+      },
+      {
+        "value": 208.0,
+        "count": 2
+      },
+      {
+        "value": 320.0,
+        "count": 2
+      },
+      {
+        "value": 252.0,
+        "count": 2
+      },
+      {
+        "value": 288.0,
+        "count": 1
+      },
+      {
+        "value": 120.0,
+        "count": 1
+      },
+      {
+        "value": 200.0,
+        "count": 1
+      },
+      {
+        "value": 328.0,
+        "count": 1
+      }
+    ]
+  },
+  "door_geometry_width": {
+    "statistics": {
+      "count": 256,
+      "minimum": 4.0,
+      "maximum": 592.0002498621243,
+      "mean": 108.82827427618989,
+      "median": 96.0,
+      "mode": 64.0,
+      "p10": 64.0,
+      "p25": 64.0,
+      "p50": 96.0,
+      "p75": 128.0000057223345,
+      "p90": 144.0
+    },
+    "frequencies": [
+      {
+        "value": 64.0,
+        "count": 53
+      },
+      {
+        "value": 128.0,
+        "count": 40
+      },
+      {
+        "value": 128.000015,
+        "count": 20
+      },
+      {
+        "value": 96.0,
+        "count": 13
+      },
+      {
+        "value": 80.0,
+        "count": 11
+      },
+      {
+        "value": 64.000015,
+        "count": 10
+      },
+      {
+        "value": 64.000001,
+        "count": 7
+      },
+      {
+        "value": 112.0,
+        "count": 5
+      },
+      {
+        "value": 144.0,
+        "count": 4
+      },
+      {
+        "value": 128.000006,
+        "count": 4
+      },
+      {
+        "value": 224.0,
+        "count": 4
+      },
+      {
+        "value": 128.015265,
+        "count": 4
+      },
+      {
+        "value": 128.000002,
+        "count": 4
+      },
+      {
+        "value": 128.000008,
+        "count": 4
+      },
+      {
+        "value": 64.000003,
+        "count": 3
+      },
+      {
+        "value": 128.000001,
+        "count": 3
+      },
+      {
+        "value": 160.0,
+        "count": 3
+      },
+      {
+        "value": 92.0,
+        "count": 3
+      },
+      {
+        "value": 64.000004,
+        "count": 2
+      },
+      {
+        "value": 56.0,
+        "count": 2
+      },
+      {
+        "value": 127.999999,
+        "count": 2
+      },
+      {
+        "value": 152.0,
+        "count": 2
+      },
+      {
+        "value": 128.000254,
+        "count": 2
+      },
+      {
+        "value": 63.999972,
+        "count": 2
+      },
+      {
+        "value": 63.999974,
+        "count": 2
+      }
+    ]
+  },
+  "door_geometry_height": {
+    "statistics": {
+      "count": 256,
+      "minimum": 2.0,
+      "maximum": 800.0,
+      "mean": 176.12149051355178,
+      "median": 128.0,
+      "mode": 128.0,
+      "p10": 64.0,
+      "p25": 120.0,
+      "p50": 128.0,
+      "p75": 192.0,
+      "p90": 448.0
+    },
+    "frequencies": [
+      {
+        "value": 128.0,
+        "count": 92
+      },
+      {
+        "value": 448.0,
+        "count": 32
+      },
+      {
+        "value": 192.0,
+        "count": 21
+      },
+      {
+        "value": 120.0,
+        "count": 12
+      },
+      {
+        "value": 64.0,
+        "count": 9
+      },
+      {
+        "value": 112.0,
+        "count": 9
+      },
+      {
+        "value": 176.0,
+        "count": 8
+      },
+      {
+        "value": 256.0,
+        "count": 8
+      },
+      {
+        "value": 240.0,
+        "count": 7
+      },
+      {
+        "value": 16.0,
+        "count": 5
+      },
+      {
+        "value": 4.0,
+        "count": 4
+      },
+      {
+        "value": 8.0,
+        "count": 4
+      },
+      {
+        "value": 68.015642,
+        "count": 4
+      },
+      {
+        "value": 208.0,
+        "count": 4
+      },
+      {
+        "value": 32.0,
+        "count": 3
+      },
+      {
+        "value": 2.0,
+        "count": 3
+      },
+      {
+        "value": 160.0,
+        "count": 3
+      },
+      {
+        "value": 136.0,
+        "count": 3
+      },
+      {
+        "value": 48.0,
+        "count": 2
+      },
+      {
+        "value": 88.0,
+        "count": 2
+      },
+      {
+        "value": 68.0,
+        "count": 2
+      },
+      {
+        "value": 68.015626,
+        "count": 2
+      },
+      {
+        "value": 400.0,
+        "count": 2
+      },
+      {
+        "value": 447.999969,
+        "count": 2
+      },
+      {
+        "value": 96.0,
+        "count": 1
+      }
+    ]
+  },
+  "door_opening_width": {
+    "statistics": {
+      "count": 26,
+      "minimum": 52.0,
+      "maximum": 135.99999334596225,
+      "mean": 89.69230744555236,
+      "median": 64.0,
+      "mode": 64.0,
+      "p10": 64.0,
+      "p25": 64.0,
+      "p50": 64.0,
+      "p75": 128.0,
+      "p90": 128.0
+    },
+    "frequencies": [
+      {
+        "value": 64.0,
+        "count": 14
+      },
+      {
+        "value": 128.0,
+        "count": 9
+      },
+      {
+        "value": 96.0,
+        "count": 1
+      },
+      {
+        "value": 135.999993,
+        "count": 1
+      },
+      {
+        "value": 52.0,
+        "count": 1
+      }
+    ]
+  },
+  "door_opening_height": {
+    "statistics": {
+      "count": 26,
+      "minimum": 32.0,
+      "maximum": 240.0,
+      "mean": 139.76923076923077,
+      "median": 128.0,
+      "mode": 128.0,
+      "p10": 60.0,
+      "p25": 128.0,
+      "p50": 128.0,
+      "p75": 128.0,
+      "p90": 240.0
+    },
+    "frequencies": [
+      {
+        "value": 128.0,
+        "count": 15
+      },
+      {
+        "value": 240.0,
+        "count": 6
+      },
+      {
+        "value": 34.0,
+        "count": 1
+      },
+      {
+        "value": 64.0,
+        "count": 1
+      },
+      {
+        "value": 32.0,
+        "count": 1
+      },
+      {
+        "value": 88.0,
+        "count": 1
+      },
+      {
+        "value": 56.0,
+        "count": 1
+      }
+    ]
+  },
+  "confidence_total": {
+    "REVIEW_REQUIRED": 5117,
+    "MEDIUM": 42083,
+    "LOW": 115205,
+    "HIGH": 751
+  }
+}

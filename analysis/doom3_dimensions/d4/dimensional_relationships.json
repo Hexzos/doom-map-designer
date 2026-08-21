@@ -1,0 +1,299 @@
+{
+  "room_height_vs_area": [
+    {
+      "clear_height": 160,
+      "estimated_area": 16384,
+      "frequency": 22,
+      "map_count": 9
+    },
+    {
+      "clear_height": 128,
+      "estimated_area": 24576,
+      "frequency": 19,
+      "map_count": 11
+    },
+    {
+      "clear_height": 128,
+      "estimated_area": 16384,
+      "frequency": 18,
+      "map_count": 12
+    },
+    {
+      "clear_height": 160,
+      "estimated_area": 24576,
+      "frequency": 14,
+      "map_count": 7
+    },
+    {
+      "clear_height": 192,
+      "estimated_area": 16384,
+      "frequency": 13,
+      "map_count": 8
+    },
+    {
+      "clear_height": 192,
+      "estimated_area": 24576,
+      "frequency": 12,
+      "map_count": 8
+    },
+    {
+      "clear_height": 160,
+      "estimated_area": 36864,
+      "frequency": 10,
+      "map_count": 8
+    },
+    {
+      "clear_height": 160,
+      "estimated_area": 32768,
+      "frequency": 9,
+      "map_count": 5
+    },
+    {
+      "clear_height": 128,
+      "estimated_area": 32768,
+      "frequency": 8,
+      "map_count": 7
+    },
+    {
+      "clear_height": 160,
+      "estimated_area": 20480,
+      "frequency": 8,
+      "map_count": 6
+    },
+    {
+      "clear_height": 256,
+      "estimated_area": 32768,
+      "frequency": 7,
+      "map_count": 6
+    },
+    {
+      "clear_height": 256,
+      "estimated_area": 16384,
+      "frequency": 7,
+      "map_count": 5
+    },
+    {
+      "clear_height": 168,
+      "estimated_area": 16384,
+      "frequency": 6,
+      "map_count": 3
+    },
+    {
+      "clear_height": 144,
+      "estimated_area": 16384,
+      "frequency": 6,
+      "map_count": 3
+    },
+    {
+      "clear_height": 160,
+      "estimated_area": 32256,
+      "frequency": 5,
+      "map_count": 2
+    }
+  ],
+  "corridor_width_vs_height": [
+    {
+      "clear_width": 128,
+      "clear_height": 160,
+      "frequency": 10,
+      "map_count": 7
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 128,
+      "frequency": 9,
+      "map_count": 5
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 192,
+      "frequency": 8,
+      "map_count": 4
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 256,
+      "frequency": 6,
+      "map_count": 6
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 144,
+      "frequency": 4,
+      "map_count": 3
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 184,
+      "frequency": 3,
+      "map_count": 3
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 192,
+      "frequency": 3,
+      "map_count": 3
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 168,
+      "frequency": 3,
+      "map_count": 2
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 176,
+      "frequency": 3,
+      "map_count": 2
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 96,
+      "frequency": 2,
+      "map_count": 2
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 392,
+      "frequency": 2,
+      "map_count": 2
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 264,
+      "frequency": 2,
+      "map_count": 1
+    },
+    {
+      "clear_width": 80,
+      "clear_height": 256,
+      "frequency": 2,
+      "map_count": 2
+    },
+    {
+      "clear_width": 68,
+      "clear_height": 192,
+      "frequency": 2,
+      "map_count": 1
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 256,
+      "frequency": 2,
+      "map_count": 2
+    }
+  ],
+  "door_opening_vs_corridor_width": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "reason": "D2 lacks validated direct association"
+  },
+  "step_rise_vs_stair_run": {
+    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  "vertical_separation_vs_clear_height": {
+    "separations": [
+      {
+        "value": 8.0,
+        "count": 214
+      },
+      {
+        "value": 16.0,
+        "count": 52
+      },
+      {
+        "value": 32.0,
+        "count": 32
+      },
+      {
+        "value": 24.0,
+        "count": 13
+      },
+      {
+        "value": 776.0,
+        "count": 7
+      },
+      {
+        "value": 8.001,
+        "count": 6
+      },
+      {
+        "value": 48.0,
+        "count": 6
+      },
+      {
+        "value": 64.0,
+        "count": 5
+      },
+      {
+        "value": 40.0,
+        "count": 4
+      },
+      {
+        "value": 36.0,
+        "count": 4
+      }
+    ],
+    "clear_heights": [
+      {
+        "value": 160.0,
+        "count": 61
+      },
+      {
+        "value": 192.0,
+        "count": 31
+      },
+      {
+        "value": 128.0,
+        "count": 30
+      },
+      {
+        "value": 184.0,
+        "count": 29
+      },
+      {
+        "value": 120.0,
+        "count": 26
+      },
+      {
+        "value": 224.0,
+        "count": 23
+      },
+      {
+        "value": 144.0,
+        "count": 18
+      },
+      {
+        "value": 256.0,
+        "count": 16
+      },
+      {
+        "value": 152.0,
+        "count": 15
+      },
+      {
+        "value": 384.0,
+        "count": 15
+      }
+    ]
+  },
+  "multiples": {
+    "note": "Observed frequencies include powers of two and intentional intermediate multiples; no preference inferred.",
+    "values": [
+      8,
+      16,
+      32,
+      64,
+      96,
+      128,
+      144,
+      160,
+      168,
+      192,
+      256
+    ]
+  },
+  "map_family_comparison": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "reason": "campaign architecture-family tags remain UNKNOWN"
+  }
+}

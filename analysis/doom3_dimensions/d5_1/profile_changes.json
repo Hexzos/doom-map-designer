@@ -1,0 +1,562 @@
+[
+  {
+    "recommendation_id": "GRID_SNAP_DISCIPLINE",
+    "D5_value": true,
+    "D5_1_value": true,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "STRUCTURAL_GRID",
+    "D5_value": {
+      "recommended": [
+        8,
+        16
+      ],
+      "allowed": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "warning_below": 8
+    },
+    "D5_1_value": {
+      "recommended_grid": {
+        "general_resolution": 8,
+        "coarse_modular": 16
+      },
+      "allowed_grid": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "diagnostic_states": [
+        "NORMAL",
+        "FINE",
+        "VERY_FINE",
+        "MICRO_GEOMETRY_RISK",
+        "OFF_GRID_REVIEW"
+      ],
+      "warning_policy": "context-sensitive; no invented fixed thresholds"
+    },
+    "change_type": "REFINED",
+    "reason": "8 is general structural resolution; 16 is coarser modular resolution. Neither is an engine requirement.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "DETAIL_GRID_GUIDANCE",
+    "D5_value": null,
+    "D5_1_value": null,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "CONVEX_PHYSICAL_BRUSHES",
+    "D5_value": true,
+    "D5_1_value": true,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "CONTROLLED_HOLLOW_SHELL",
+    "D5_value": "NON_OVERLAPPING_TOUCHING_CONVEX_PIECES",
+    "D5_1_value": "CLEAN_TOUCHING_CONVEX_LOW_FRAGMENTATION_SHELL",
+    "change_type": "REFINED",
+    "reason": "Clarifies predictable non-overlapping corner policy and low fragmentation.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "OPAQUE_BRUSH_SEALING",
+    "D5_value": true,
+    "D5_1_value": true,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "MICRO_GAP_DIAGNOSTICS",
+    "D5_value": {
+      "enabled": true,
+      "severity_for_structural": "ERROR",
+      "fine_grid_warning": true
+    },
+    "D5_1_value": {
+      "required": true,
+      "states": [
+        "NORMAL",
+        "FINE",
+        "VERY_FINE",
+        "MICRO_GEOMETRY_RISK",
+        "OFF_GRID_REVIEW"
+      ],
+      "thresholds": "UNRESOLVED_PROFILE_POLICY"
+    },
+    "change_type": "REFINED",
+    "reason": "Removes unsupported production severity/threshold behavior.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "WALL_THICKNESS",
+    "D5_value": {
+      "preferred": 8,
+      "alternatives": [
+        16,
+        32
+      ]
+    },
+    "D5_1_value": {
+      "recommended_range": [
+        8,
+        16,
+        32
+      ],
+      "default": null
+    },
+    "change_type": "DOWNGRADED",
+    "reason": "Recurrence supports a family but not a universal preferred 8-DU wall.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "FLOOR_THICKNESS",
+    "D5_value": {
+      "preferred": 8,
+      "alternatives": [
+        16,
+        32
+      ]
+    },
+    "D5_1_value": {
+      "recommended_range": [
+        8,
+        16,
+        32
+      ],
+      "default": null
+    },
+    "change_type": "DOWNGRADED",
+    "reason": "Grid and floor thickness remain independent.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "CEILING_THICKNESS",
+    "D5_value": {
+      "preferred": 8,
+      "alternatives": [
+        16,
+        32
+      ]
+    },
+    "D5_1_value": {
+      "recommended_range": [
+        8,
+        16,
+        32
+      ],
+      "default": null
+    },
+    "change_type": "DOWNGRADED",
+    "reason": "Grid and ceiling thickness remain independent.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "PATCH_CONTROL_GRID",
+    "D5_value": {
+      "starting_grid": [
+        3,
+        3
+      ],
+      "advanced_valid": [
+        [
+          9,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "hard_limit": false
+    },
+    "D5_1_value": {
+      "default_start": [
+        3,
+        3
+      ],
+      "advanced_valid": [
+        [
+          9,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "universal_requirement": false,
+      "render_subdivision_separate": true,
+      "editor_grid_separate": true
+    },
+    "change_type": "REFINED",
+    "reason": "Makes default/start distinct from a universal requirement.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "HYBRID_CURVED_ARCHITECTURE",
+    "D5_value": {
+      "structural": "BRUSH_PROXY",
+      "visual": "PATCH"
+    },
+    "D5_1_value": {
+      "structural": "BRUSH_PROXY",
+      "visual": "PATCH"
+    },
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "ROOM_CLEAR_HEIGHT_FAMILIES",
+    "D5_value": {
+      "candidates": [
+        160,
+        128,
+        192,
+        256,
+        144
+      ],
+      "primary_measured_mode": 160
+    },
+    "D5_1_value": {
+      "authoring_presets": [
+        160,
+        128,
+        192,
+        256,
+        144
+      ],
+      "canonical_requirement": false
+    },
+    "change_type": "REFINED",
+    "reason": "Explicitly reclassifies measured families as DMD authoring presets.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "CORRIDOR_CLEAR_WIDTH_FAMILIES",
+    "D5_value": {
+      "candidates": [
+        128,
+        64,
+        96,
+        144
+      ],
+      "primary_measured_mode": 128,
+      "excluded_questionable": [
+        32
+      ]
+    },
+    "D5_1_value": {
+      "measured_width_modes": [
+        128,
+        64,
+        96,
+        144
+      ],
+      "questionable_special_case": [
+        32
+      ],
+      "use_cooccurrence_profiles": true
+    },
+    "change_type": "REFINED",
+    "reason": "Prevents arbitrary Cartesian combinations.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "CORRIDOR_CLEAR_HEIGHT_FAMILIES",
+    "D5_value": {
+      "candidates": [
+        192,
+        256,
+        160,
+        128,
+        168
+      ]
+    },
+    "D5_1_value": {
+      "measured_height_modes": [
+        192,
+        256,
+        160,
+        128,
+        168
+      ],
+      "use_cooccurrence_profiles": true
+    },
+    "change_type": "REFINED",
+    "reason": "Requires measured width-height pairs.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "DOOR_CLEAR_OPENING",
+    "D5_value": null,
+    "D5_1_value": null,
+    "change_type": "RECLASSIFIED",
+    "reason": "Stable gameplay/opening preset remains blocked; separate authoring presets are introduced.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "INSUFFICIENT",
+    "new_confidence": "INSUFFICIENT"
+  },
+  {
+    "recommendation_id": "STEP_STAIR_PROFILE",
+    "D5_value": null,
+    "D5_1_value": null,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "REQUIRES_REVIEW",
+    "new_confidence": "REQUIRES_REVIEW"
+  },
+  {
+    "recommendation_id": "GAMEPLAY_CLEARANCE",
+    "D5_value": null,
+    "D5_1_value": null,
+    "change_type": "CONFIRMED",
+    "reason": "D5 classification remains consistent with D4.1 and input overrides.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "INSUFFICIENT",
+    "new_confidence": "INSUFFICIENT"
+  },
+  {
+    "recommendation_id": "STACKED_ARCHITECTURE_REQUIREMENTS",
+    "D5_value": {
+      "local_stacks": true,
+      "different_xy_footprints": true,
+      "nested_spanning_regions": true,
+      "large_region_contains_smaller_stacks": true,
+      "universal_module": null,
+      "maximum_depth": null
+    },
+    "D5_1_value": {
+      "different_xy_footprints": true,
+      "nested_spanning_regions": true,
+      "local_stacks": true,
+      "observed_8_du_gap_interpretation": "SLAB_OR_GAP_AMBIGUOUS",
+      "maximum_depth_limit": null,
+      "doom3_deck_semantics": false
+    },
+    "change_type": "REFINED",
+    "reason": "Preserves 8-DU slab caveat and removes any limit interpretation.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "MEDIUM",
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "SVG_HOLLOW_PIPELINE",
+    "D5_value": [
+      "SVG_BOUNDARY",
+      "DMD_SCALE_NORMALIZATION",
+      "DOOM3_STRUCTURAL_PROFILE",
+      "GRID_AWARE_HOLLOW",
+      "BRUSH_VALIDATION",
+      "LEAK_SAFE_MAP"
+    ],
+    "D5_1_value": [
+      "SVG_BOUNDARY",
+      "SCALE_NORMALIZATION",
+      "BOUNDARY_INTERPRETATION",
+      "ADAPTIVE_GRID_AWARE_SHELL",
+      "CONVEX_DECOMPOSITION",
+      "STRUCTURAL_VALIDATION",
+      "LEAK_SAFE_MAP"
+    ],
+    "change_type": "REFINED",
+    "reason": "Strengthens adaptive orthogonal/curved contract without production behavior.",
+    "D4_evidence": "analysis/doom3_dimensions/d4",
+    "D4_1_evidence": "analysis/doom3_dimensions/d4_1",
+    "external_authoring_evidence": null,
+    "old_confidence": "HIGH",
+    "new_confidence": "HIGH"
+  },
+  {
+    "recommendation_id": "DOOR_COMPACT",
+    "D5_value": null,
+    "D5_1_value": {
+      "clear_width": 64,
+      "clear_height": 96
+    },
+    "change_type": "NEW_D5_1_RECOMMENDATION",
+    "reason": "Conservative authoring preset; never gameplay clearance.",
+    "D4_evidence": "door_statistics.json",
+    "D4_1_evidence": "F4",
+    "external_authoring_evidence": {
+      "D4": "measured Door geometry/opening families 64/96/128",
+      "D4_1": "clear-opening standards insufficient; authoring context only",
+      "D5_1": "explicit conservative override"
+    },
+    "old_confidence": null,
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "DOOR_STANDARD",
+    "D5_value": null,
+    "D5_1_value": {
+      "clear_width": 96,
+      "clear_height": 128
+    },
+    "change_type": "NEW_D5_1_RECOMMENDATION",
+    "reason": "Conservative authoring preset; never gameplay clearance.",
+    "D4_evidence": "door_statistics.json",
+    "D4_1_evidence": "F4",
+    "external_authoring_evidence": {
+      "D4": "measured Door geometry/opening families 64/96/128",
+      "D4_1": "clear-opening standards insufficient; authoring context only",
+      "D5_1": "explicit conservative override"
+    },
+    "old_confidence": null,
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "DOOR_WIDE",
+    "D5_value": null,
+    "D5_1_value": {
+      "clear_width": 128,
+      "clear_height": 128
+    },
+    "change_type": "NEW_D5_1_RECOMMENDATION",
+    "reason": "Conservative authoring preset; never gameplay clearance.",
+    "D4_evidence": "door_statistics.json",
+    "D4_1_evidence": "F4",
+    "external_authoring_evidence": {
+      "D4": "measured Door geometry/opening families 64/96/128",
+      "D4_1": "clear-opening standards insufficient; authoring context only",
+      "D5_1": "explicit conservative override"
+    },
+    "old_confidence": null,
+    "new_confidence": "MEDIUM"
+  },
+  {
+    "recommendation_id": "DOOR_LARGE",
+    "D5_value": null,
+    "D5_1_value": {
+      "clear_width": {
+        "minimum": 128,
+        "recommended_start": 128
+      },
+      "clear_height": {
+        "minimum": 160,
+        "recommended_start": 160
+      }
+    },
+    "change_type": "NEW_D5_1_RECOMMENDATION",
+    "reason": "Conservative authoring preset; never gameplay clearance.",
+    "D4_evidence": "door_statistics.json",
+    "D4_1_evidence": "F4",
+    "external_authoring_evidence": {
+      "D4": "measured Door geometry/opening families 64/96/128",
+      "D4_1": "clear-opening standards insufficient; authoring context only",
+      "D5_1": "explicit conservative override"
+    },
+    "old_confidence": null,
+    "new_confidence": "LOW"
+  }
+]

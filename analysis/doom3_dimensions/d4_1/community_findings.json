@@ -1,0 +1,312 @@
+[
+  {
+    "finding_id": "F1",
+    "category": "GRID",
+    "D4_measurement": "Structural coordinates: ~93% aligned at 8 DU and ~78% at 16 DU",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Editor documentation requires snapped primitives; examples use 16, 8, and 4 depending on task.",
+    "external_source_ids": [
+      "S1",
+      "S4",
+      "S5",
+      "S8"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "Supports task-dependent grids, not a mandatory grid.",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F2",
+    "category": "ROOMS",
+    "D4_measurement": "Room height modes 160/128/192/256/144",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Explicit external dimensional evidence is sparse; a curved-hall tutorial uses 128-DU walls and room tools derive thickness from current grid.",
+    "external_source_ids": [
+      "S1",
+      "S4",
+      "S5"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "CONTEXT_ONLY",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F3",
+    "category": "CORRIDORS",
+    "D4_measurement": "Width mode 128; height modes 192/256/160/128",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Curved-hall workflow uses brush-to-3x3 patches, grid 16, and a 128-DU wall but does not establish universal corridor clearance.",
+    "external_source_ids": [
+      "S4"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "SINGLE_SOURCE",
+    "relationship": "PARTIALLY_SUPPORTS",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F4",
+    "category": "DOORS",
+    "D4_measurement": "263 geometry samples, 33 resolved openings",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Task-specific documentation uses grid 8 for frames, but no broad Doom 3 clear-opening standard was established.",
+    "external_source_ids": [
+      "S8",
+      "S11"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "CONTEXT_ONLY",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "INSUFFICIENT_FOR_D5"
+  },
+  {
+    "finding_id": "F5",
+    "category": "STEPS_STAIRS",
+    "D4_measurement": "Rise candidates include 8/16/24/32 plus suspect large increments",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Brushes commonly create steps, but reliable Doom 3 rise/run conventions were not found in the selected sources.",
+    "external_source_ids": [
+      "S1",
+      "S11"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "INSUFFICIENT_EVIDENCE",
+    "confidence_effect": "WEAKEN",
+    "possible_D4_issue": true,
+    "notes": "Large D4 increments may reflect candidate grouping.",
+    "d5_status": "REQUIRES_REVIEW"
+  },
+  {
+    "finding_id": "F6",
+    "category": "STRUCTURAL_THICKNESS",
+    "D4_measurement": "Wall/floor/ceiling modes strongly include 8/16/32",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Create Room/Hollow wall thickness follows current grid, and structural examples use grids 8/16; this explains recurrence but does not prove thickness standards.",
+    "external_source_ids": [
+      "S1",
+      "S8"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F7",
+    "category": "BRUSH_CONSTRUCTION",
+    "D4_measurement": "D2 separates structural world brushes from detail/trim",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "DarkRadiant defines convex brushes for coarse walls/floors/ceilings and suggests func_static for fine detail.",
+    "external_source_ids": [
+      "S1"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "BROADLY_DOCUMENTED",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F8",
+    "category": "CONVEXITY",
+    "D4_measurement": "DMD/D4 assumes convex physical brushes",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Editor documentation explicitly states every brush must be convex and L/U forms need multiple brushes.",
+    "external_source_ids": [
+      "S1"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "BROADLY_DOCUMENTED",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F9",
+    "category": "CSG_HOLLOW",
+    "D4_measurement": "DMD favors controlled shell pieces",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "DarkRadiant describes Hollow as legacy/inferior to Create Room because walls overlap and complex input increases complexity; DoomEdit documents manual six-brush rooms and subtraction.",
+    "external_source_ids": [
+      "S1",
+      "S2"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F10",
+    "category": "LEAKS_SEALING",
+    "D4_measurement": "D4 separates structural/sealing geometry",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Multiple docs require opaque brush shells, grid discipline, and warn tiny gaps or external entity origins can leak.",
+    "external_source_ids": [
+      "S1",
+      "S2",
+      "S6",
+      "S9",
+      "S12"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "BROADLY_DOCUMENTED",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F11",
+    "category": "PATCHES",
+    "D4_measurement": "3x3 overwhelmingly dominant; 9x3 next",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "A Doom 3 curved-hall tutorial uses four default 3x3 patches; documentation separates control grids from render subdivision.",
+    "external_source_ids": [
+      "S1",
+      "S4",
+      "S7"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F12",
+    "category": "PATCH_SEALING",
+    "D4_measurement": "D4 keeps patches separate from structural thickness",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Editor and community documentation explicitly state patches are one-sided visual surfaces and cannot seal the void without brushes.",
+    "external_source_ids": [
+      "S1",
+      "S7"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "BROADLY_DOCUMENTED",
+    "relationship": "STRONGLY_SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F13",
+    "category": "CURVED_ARCHITECTURE",
+    "D4_measurement": "Patch populations are large and separate",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Historical Doom 3 practice constructs curved floors, walls, and ceilings from aligned patches, with a structural hull still required at map boundaries.",
+    "external_source_ids": [
+      "S1",
+      "S4"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "SUPPORTS",
+    "confidence_effect": "STRENGTHEN",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F14",
+    "category": "VERTICAL_ARCHITECTURE",
+    "D4_measurement": "Recurring local Z planes and clear heights",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Editors support arbitrary overlapping/stacked primitives and multi-axis views, but sources do not define a universal vertical module.",
+    "external_source_ids": [
+      "S1",
+      "S2"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "CONTEXT_ONLY",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "SAFE_TO_INFORM_D5"
+  },
+  {
+    "finding_id": "F15",
+    "category": "STACKED_ARCHITECTURE",
+    "D4_measurement": "293 candidates across 23/28 maps; depth up to 6",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "idTech4 additive solid construction permits independent spaces at different Z; external sources offer conceptual support but no comparable population statistic.",
+    "external_source_ids": [
+      "S1",
+      "S2"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "CONTEXT_ONLY",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "USE_WITH_CAUTION"
+  },
+  {
+    "finding_id": "F16",
+    "category": "UNITS_TEXTURES",
+    "D4_measurement": "D4 dimensions are Doom units",
+    "D4_evidence_strength": "MEDIUM",
+    "external_finding": "Documentation treats units as editor/game units; one tutorial pairs a 128-DU wall with a 128-pixel texture for convenience, not a universal conversion.",
+    "external_source_ids": [
+      "S1",
+      "S4"
+    ],
+    "source_quality": "MEDIUM",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "CONTEXT_ONLY",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "USE_WITH_CAUTION"
+  },
+  {
+    "finding_id": "F17",
+    "category": "GAMEPLAY_CLEARANCE",
+    "D4_measurement": "Door openings and Step/Stair evidence are weak",
+    "D4_evidence_strength": "HIGH",
+    "external_finding": "Original source/CVar docs identify the authoritative systems, but this pass did not validate complete collision, step, and clearance values.",
+    "external_source_ids": [
+      "S10",
+      "S11"
+    ],
+    "source_quality": "HIGH",
+    "consensus_strength": "MULTIPLE_SOURCES",
+    "relationship": "INSUFFICIENT_EVIDENCE",
+    "confidence_effect": "UNCHANGED",
+    "possible_D4_issue": false,
+    "notes": "",
+    "d5_status": "INSUFFICIENT_FOR_D5"
+  }
+]

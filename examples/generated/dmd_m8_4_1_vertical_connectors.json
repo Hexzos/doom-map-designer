@@ -1,0 +1,218 @@
+{
+  "coordinate_model": "WORLD",
+  "geometry_generated": false,
+  "connectors": [
+    {
+      "id": "same_deck",
+      "name": "Same Deck",
+      "type": "STAIRCASE",
+      "stops": [
+        {
+          "id": "source",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "target",
+          "anchor": {
+            "x": 256,
+            "y": 0,
+            "z": 128,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        }
+      ],
+      "displacement": [
+        256,
+        0,
+        128
+      ],
+      "horizontal_distance": 256.0,
+      "signed_vertical_delta": 128,
+      "absolute_vertical_distance": 128,
+      "vertical_direction": "UP"
+    },
+    {
+      "id": "cross_overlap",
+      "name": "Cross Deck",
+      "type": "GENERIC",
+      "stops": [
+        {
+          "id": "source",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "target",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 256,
+            "deck_id": "upper",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        }
+      ],
+      "displacement": [
+        0,
+        0,
+        256
+      ],
+      "horizontal_distance": 0.0,
+      "signed_vertical_delta": 256,
+      "absolute_vertical_distance": 256,
+      "vertical_direction": "UP"
+    },
+    {
+      "id": "cross_offset",
+      "name": "Lateral Cross Deck",
+      "type": "RAMP",
+      "stops": [
+        {
+          "id": "source",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "target",
+          "anchor": {
+            "x": 1152,
+            "y": 640,
+            "z": 192,
+            "deck_id": "offset",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        }
+      ],
+      "displacement": [
+        1152,
+        640,
+        192
+      ],
+      "horizontal_distance": 1317.840658046336,
+      "signed_vertical_delta": 192,
+      "absolute_vertical_distance": 192,
+      "vertical_direction": "UP"
+    },
+    {
+      "id": "downward",
+      "name": "Downward",
+      "type": "GENERIC",
+      "stops": [
+        {
+          "id": "source",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 256,
+            "deck_id": "upper",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "target",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        }
+      ],
+      "displacement": [
+        0,
+        0,
+        -256
+      ],
+      "horizontal_distance": 0.0,
+      "signed_vertical_delta": -256,
+      "absolute_vertical_distance": 256,
+      "vertical_direction": "DOWN"
+    },
+    {
+      "id": "lift_ready",
+      "name": "Lift Stops",
+      "type": "LIFT",
+      "stops": [
+        {
+          "id": "stop_0",
+          "anchor": {
+            "x": 64,
+            "y": 64,
+            "z": 0,
+            "deck_id": "main",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "stop_1",
+          "anchor": {
+            "x": 64,
+            "y": 64,
+            "z": 192,
+            "deck_id": "offset",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        },
+        {
+          "id": "stop_2",
+          "anchor": {
+            "x": 64,
+            "y": 64,
+            "z": 384,
+            "deck_id": "upper",
+            "host_object_id": null,
+            "label": null
+          },
+          "label": null
+        }
+      ],
+      "displacement": [
+        0,
+        0,
+        384
+      ],
+      "horizontal_distance": 0.0,
+      "signed_vertical_delta": 384,
+      "absolute_vertical_distance": 384,
+      "vertical_direction": "UP"
+    }
+  ]
+}

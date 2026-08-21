@@ -1,4 +1,6 @@
 from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any
 
 from dmd.core.config import (
     DEFAULT_CEILING_THICKNESS,
@@ -6,16 +8,40 @@ from dmd.core.config import (
     DEFAULT_WALL_THICKNESS,
 )
 from dmd.core.extrusion import ExtrusionDefinition, build_hollow_shell
+from dmd.core.analysis import GeometryAnalysisResult, GeometryComplexityAnalyzer
+from dmd.core.boundary import BoundaryPath
+from dmd.core.curve_resolution import (
+    AdaptiveCurveResolver, CurvePathResolution, CurveResolutionPolicy,
+)
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Bounds2D, Brush, create_box_brush
-from dmd.core.shell import StructuralShell
-from dmd.core.vertical import resolve_object_z
+from dmd.core.height_profile import HeightInput, HeightSelection, resolve_height, selection_for
+from dmd.core.shell import StructuralShell, WallBrushProvenance
+from dmd.core.vertical import VerticalParameters, resolve_object_z
 from dmd.objects.connector import Connector
 from dmd.objects.opening import (
     Opening,
     WallSide,
     split_wall_around_opening,
 )
+
+
+class ParametricGeometryState(str, Enum):
+    SYNCHRONIZED = "synchronized"
+    EVALUATED_GEOMETRY_MODIFIED = "evaluated_geometry_modified"
+
+
+@dataclass(frozen=True)
+class CurvedRoomDiagnostic:
+    code: str
+    message: str
+    room_id: str
+
+
+class CurvedRoomError(ValueError):
+    def __init__(self, diagnostic: CurvedRoomDiagnostic):
+        self.diagnostic = diagnostic
+        super().__init__(f"{diagnostic.code}: {diagnostic.message}")
 
 
 @dataclass
@@ -28,7 +54,7 @@ class Room:
 
     width: float
     depth: float
-    height: float
+    height: HeightInput
 
     wall_thickness: float = DEFAULT_WALL_THICKNESS
     floor_thickness: float = DEFAULT_FLOOR_THICKNESS
@@ -40,6 +66,27 @@ class Room:
     deck_id: str | None = None
     z_offset: float = 0
     _footprint: Footprint2D | None = field(default=None, repr=False)
+    boundary_source: BoundaryPath | None = field(default=None, repr=False)
+    curve_resolution_policy: CurveResolutionPolicy | None = field(default=None, repr=False)
+    curve_evaluation: CurvePathResolution | None = field(default=None, repr=False)
+    parametric_id: str | None = None
+    semantic_metadata: dict[str, Any] = field(default_factory=dict)
+    parametric_geometry_state: ParametricGeometryState = ParametricGeometryState.SYNCHRONIZED
+    geometry_analysis: GeometryAnalysisResult | None = field(default=None, repr=False)
+    height_selection: HeightSelection | None = field(default=None, init=False)
+
+    def __post_init__(self) -> None:
+        self.height_selection = selection_for(self.height)
+        self.height = resolve_height(self.height)
+        if self.z is not None:
+            self.vertical_parameters()
+        else:
+            # Deck-based legacy objects still validate every local dimension;
+            # their final base plane is validated when resolved.
+            VerticalParameters(
+                0, self.height, self.floor_thickness,
+                self.ceiling_thickness, self.wall_thickness,
+            )
 
     @classmethod
     def from_footprint(
@@ -73,14 +120,134 @@ class Room:
             _footprint=footprint,
         )
 
+    @classmethod
+    def from_boundary_path(
+        cls,
+        name: str,
+        boundary_path: BoundaryPath,
+        z: float | None,
+        height: float,
+        curve_resolution_policy: CurveResolutionPolicy | None = None,
+        wall_thickness: float = DEFAULT_WALL_THICKNESS,
+        floor_thickness: float = DEFAULT_FLOOR_THICKNESS,
+        ceiling_thickness: float = DEFAULT_CEILING_THICKNESS,
+        material: str = "_emptyname",
+        deck_id: str | None = None,
+        z_offset: float = 0,
+        room_id: str | None = None,
+        semantic_metadata: dict[str, Any] | None = None,
+    ) -> "Room":
+        stable_id = room_id or name
+        if not boundary_path.closed:
+            metadata = semantic_metadata or {}
+            opening = any(str(value).lower() in {"opening", "door", "connector"}
+                          for value in metadata.values())
+            code = "CURVED_ROOM_DEFERRED_OPENING" if opening else "CURVED_ROOM_OPEN_BOUNDARY"
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                code, "A Room requires a closed parametric boundary before Hollow generation.", stable_id,
+            ))
+        policy = curve_resolution_policy or CurveResolutionPolicy()
+        resolver = AdaptiveCurveResolver(policy)
+        try:
+            evaluation = resolver.resolve_path(boundary_path)
+            footprint = boundary_path.evaluate(resolver)
+        except ValueError as exc:
+            code = ("CURVED_ROOM_SELF_INTERSECTION" if "self-intersect" in str(exc).lower()
+                    else "CURVED_ROOM_EVALUATION_INVALID")
+            raise CurvedRoomError(CurvedRoomDiagnostic(code, str(exc), stable_id)) from exc
+        analysis = GeometryComplexityAnalyzer().analyze(footprint, wall_thickness)
+        if analysis.wall_overlap_detected:
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                "CURVED_ROOM_RADIUS_TOO_SMALL",
+                "Evaluated curve clearance is too small for the requested wall thickness.", stable_id,
+            ))
+        if not analysis.hollow_supported:
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                "CURVED_ROOM_COMPLEXITY_UNSUPPORTED",
+                "; ".join([*analysis.errors, *analysis.warnings]) or "Curved Room is structurally unsupported.",
+                stable_id,
+            ))
+        room = cls.from_footprint(
+            name, footprint, z, height, wall_thickness, floor_thickness,
+            ceiling_thickness, material, deck_id, z_offset,
+        )
+        room.boundary_source = boundary_path
+        room.curve_resolution_policy = policy
+        room.curve_evaluation = evaluation
+        room.parametric_id = stable_id
+        room.semantic_metadata = dict(semantic_metadata or {})
+        room.geometry_analysis = analysis
+        return room
+
+    @property
+    def is_parametric(self) -> bool:
+        return self.boundary_source is not None
+
+    def mark_evaluated_geometry_modified(self) -> None:
+        if self.is_parametric:
+            self.parametric_geometry_state = ParametricGeometryState.EVALUATED_GEOMETRY_MODIFIED
+
+    def reevaluate_boundary(
+        self, policy: CurveResolutionPolicy | None = None,
+    ) -> Footprint2D:
+        if self.boundary_source is None:
+            raise ValueError("Legacy Room has no parametric BoundaryPath to re-evaluate")
+        selected = policy or self.curve_resolution_policy or CurveResolutionPolicy()
+        resolver = AdaptiveCurveResolver(selected)
+        try:
+            evaluation = resolver.resolve_path(self.boundary_source)
+            footprint = self.boundary_source.evaluate(resolver)
+        except ValueError as exc:
+            code = ("CURVED_ROOM_SELF_INTERSECTION" if "self-intersect" in str(exc).lower()
+                    else "CURVED_ROOM_EVALUATION_INVALID")
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                code, str(exc), self.parametric_id or self.name,
+            )) from exc
+        analysis = GeometryComplexityAnalyzer().analyze(footprint, self.wall_thickness)
+        if analysis.wall_overlap_detected:
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                "CURVED_ROOM_RADIUS_TOO_SMALL",
+                "Evaluated curve clearance is too small for the requested wall thickness.",
+                self.parametric_id or self.name,
+            ))
+        if not analysis.hollow_supported:
+            raise CurvedRoomError(CurvedRoomDiagnostic(
+                "CURVED_ROOM_COMPLEXITY_UNSUPPORTED",
+                "; ".join([*analysis.errors, *analysis.warnings]), self.parametric_id or self.name,
+            ))
+        self._footprint = footprint
+        self.curve_evaluation = evaluation
+        self.curve_resolution_policy = selected
+        self.geometry_analysis = analysis
+        bounds = footprint.bounds
+        self.x, self.y, self.width, self.depth = bounds.min_x, bounds.min_y, bounds.width, bounds.depth
+        self.parametric_geometry_state = ParametricGeometryState.SYNCHRONIZED
+        return footprint
+
     def effective_z(self, level=None) -> float:
         return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
 
+    @property
+    def base_z(self) -> float | None:
+        """M8 semantic name; ``z`` remains the backward-compatible alias."""
+        return self.z
+
+    @property
+    def clear_height(self) -> float:
+        """M8 semantic name; ``height`` remains the backward-compatible alias."""
+        return self.height
+
+    def vertical_parameters(self, level=None) -> VerticalParameters:
+        return VerticalParameters(
+            self.effective_z(level), self.height, self.floor_thickness,
+            self.ceiling_thickness, self.wall_thickness,
+        )
+
     def outer_bottom_z(self, level=None) -> float:
-        return self.effective_z(level) - self.floor_thickness
+        return self.vertical_parameters(level).structural_bottom_z
 
     def outer_top_z(self, level=None) -> float:
-        return self.effective_z(level) + self.height + self.ceiling_thickness
+        return self.vertical_parameters(level).structural_top_z
 
     def add_connector(self, connector: Connector) -> None:
         if connector.owner is not self:
@@ -158,7 +325,7 @@ class Room:
         if self._footprint is not None:
             if self.openings:
                 raise ValueError("Openings on arbitrary Edges are not implemented in M4")
-            return build_hollow_shell(
+            shell = build_hollow_shell(
                 self._footprint,
                 ExtrusionDefinition(
                     base_z=self.effective_z(level),
@@ -169,6 +336,9 @@ class Room:
                 ),
                 self.material,
             )
+            if self.is_parametric and self.curve_evaluation is not None:
+                shell.wall_provenance = self._wall_provenance()
+            return shell
 
         x0 = self.x
         x1 = self.x + self.width
@@ -285,3 +455,24 @@ class Room:
     def generate_brushes(self, level=None) -> list[Brush]:
         """Generate the room shell as a flat M0-compatible brush list."""
         return self.generate_shell(level).generate_brushes()
+
+    def _wall_provenance(self) -> list[WallBrushProvenance]:
+        by_geometry = {}
+        for segment in self.curve_evaluation.segments:
+            key = (round(segment.start.x, 9), round(segment.start.y, 9),
+                   round(segment.end.x, 9), round(segment.end.y, 9))
+            by_geometry[key] = segment.provenance
+            by_geometry[(key[2], key[3], key[0], key[1])] = segment.provenance
+        records = []
+        vertices = self._footprint.normalized_vertices()
+        for index, (start, end) in enumerate(zip(vertices, vertices[1:] + vertices[:1])):
+            provenance = by_geometry.get((round(start.x, 9), round(start.y, 9),
+                                          round(end.x, 9), round(end.y, 9)))
+            parameters = provenance.source_parameters if provenance else {}
+            records.append(WallBrushProvenance(
+                self.parametric_id or self.name, index,
+                parameters.get("source_boundary_path", self.boundary_source.id),
+                parameters.get("source_path_segment") if provenance else None,
+                parameters.get("source_t0"), parameters.get("source_t1"),
+            ))
+        return records

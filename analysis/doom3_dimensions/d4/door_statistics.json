@@ -1,0 +1,1010 @@
+{
+  "door_geometry": {
+    "samples": 263,
+    "width": {
+      "count": 263,
+      "statistics": {
+        "count": 263,
+        "minimum": 4.0,
+        "maximum": 592.0002498621243,
+        "mean": 108.12181831411333,
+        "median": 96.0,
+        "p10": 64.0,
+        "p25": 64.0,
+        "p50": 96.0,
+        "p75": 128.00000214556317,
+        "p90": 144.0,
+        "map_coverage_count": 24
+      },
+      "frequencies": [
+        {
+          "value": 64,
+          "frequency": 93,
+          "map_count": 15,
+          "map_coverage": 0.5357142857142857,
+          "pattern_scope": "COMMON"
+        },
+        {
+          "value": 128,
+          "frequency": 86,
+          "map_count": 19,
+          "map_coverage": 0.6785714285714286,
+          "pattern_scope": "COMMON"
+        },
+        {
+          "value": 96,
+          "frequency": 15,
+          "map_count": 6,
+          "map_coverage": 0.21428571428571427,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 80,
+          "frequency": 13,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 224,
+          "frequency": 6,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 144,
+          "frequency": 5,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 112,
+          "frequency": 5,
+          "map_count": 4,
+          "map_coverage": 0.14285714285714285,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 128.015,
+          "frequency": 4,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 48,
+          "frequency": 3,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 176,
+          "frequency": 3,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 160,
+          "frequency": 3,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 92,
+          "frequency": 3,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 256,
+          "frequency": 2,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 56,
+          "frequency": 2,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 152,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 40,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 28,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 83,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 4,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 63,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        }
+      ],
+      "outliers": [
+        {
+          "value": 256,
+          "map": "maps/game/alphalabs4.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 256,
+          "map": "maps/game/cpuboss.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 320,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 272,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 512,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 536,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 288,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 592,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        }
+      ],
+      "status": "MEASURED"
+    },
+    "height": {
+      "count": 263,
+      "statistics": {
+        "count": 263,
+        "minimum": 2.0,
+        "maximum": 800.0,
+        "mean": 174.47567137440782,
+        "median": 128.0,
+        "p10": 64.0,
+        "p25": 120.0,
+        "p50": 128.0,
+        "p75": 192.0,
+        "p90": 448.0,
+        "map_coverage_count": 24
+      },
+      "frequencies": [
+        {
+          "value": 128,
+          "frequency": 99,
+          "map_count": 19,
+          "map_coverage": 0.6785714285714286,
+          "pattern_scope": "COMMON"
+        },
+        {
+          "value": 448,
+          "frequency": 34,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 192,
+          "frequency": 21,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 120,
+          "frequency": 12,
+          "map_count": 4,
+          "map_coverage": 0.14285714285714285,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 64,
+          "frequency": 10,
+          "map_count": 5,
+          "map_coverage": 0.17857142857142858,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 112,
+          "frequency": 9,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 176,
+          "frequency": 8,
+          "map_count": 4,
+          "map_coverage": 0.14285714285714285,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 256,
+          "frequency": 8,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 240,
+          "frequency": 7,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 68.016,
+          "frequency": 6,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 16,
+          "frequency": 5,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 4,
+          "frequency": 4,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 8,
+          "frequency": 4,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 208,
+          "frequency": 4,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 32,
+          "frequency": 3,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 2,
+          "frequency": 3,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 160,
+          "frequency": 3,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 136,
+          "frequency": 3,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 96,
+          "frequency": 2,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 48,
+          "frequency": 2,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "RARE"
+        }
+      ],
+      "outliers": [
+        {
+          "value": 4,
+          "map": "maps/game/alphalabs2.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 4,
+          "map": "maps/game/alphalabs3.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 4,
+          "map": "maps/game/alphalabs3.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 2,
+          "map": "maps/game/alphalabs4.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 2,
+          "map": "maps/game/alphalabs4.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 8,
+          "map": "maps/game/caverns1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 8,
+          "map": "maps/game/caverns1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 8,
+          "map": "maps/game/caverns1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 8,
+          "map": "maps/game/caverns1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 4,
+          "map": "maps/game/caverns1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 2,
+          "map": "maps/game/enpro.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 800,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 400,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 400,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 320,
+          "map": "maps/game/hell1.map",
+          "severity": "RARE"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 448,
+          "map": "maps/game/monorail.map",
+          "severity": "EXTREME"
+        }
+      ],
+      "status": "MEASURED"
+    },
+    "thickness": {
+      "count": 263,
+      "statistics": {
+        "count": 263,
+        "minimum": 2.0,
+        "maximum": 312.0000892381972,
+        "mean": 26.874463261523466,
+        "median": 8.0000000001,
+        "p10": 4.0,
+        "p25": 8.0,
+        "p50": 8.0000000001,
+        "p75": 64.0,
+        "p90": 64.00003051519636,
+        "map_coverage_count": 24
+      },
+      "frequencies": [
+        {
+          "value": 8,
+          "frequency": 105,
+          "map_count": 20,
+          "map_coverage": 0.7142857142857143,
+          "pattern_scope": "COMMON"
+        },
+        {
+          "value": 64,
+          "frequency": 54,
+          "map_count": 4,
+          "map_coverage": 0.14285714285714285,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 4,
+          "frequency": 40,
+          "map_count": 14,
+          "map_coverage": 0.5,
+          "pattern_scope": "COMMON"
+        },
+        {
+          "value": 16,
+          "frequency": 23,
+          "map_count": 6,
+          "map_coverage": 0.21428571428571427,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 2,
+          "frequency": 10,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 128,
+          "frequency": 5,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 6,
+          "frequency": 3,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 7,
+          "frequency": 2,
+          "map_count": 2,
+          "map_coverage": 0.07142857142857142,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 72,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 96,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 32,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 87,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 90,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 10,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 12,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 83,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 56,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 3,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 52,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 7.969,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        }
+      ],
+      "outliers": [
+        {
+          "value": 240,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 312,
+          "map": "maps/game/hell1.map",
+          "severity": "EXTREME"
+        }
+      ],
+      "status": "MEASURED"
+    },
+    "reliability": {
+      "human_sample_size": 120,
+      "confirmation_rate": null,
+      "rejection_rate": null,
+      "reclassification_rate": null,
+      "uncertainty_rate": null,
+      "aggregate_human_sanity_check": "OK",
+      "per_candidate_results_available": false,
+      "reliability": "HIGH RELIABILITY",
+      "evidence_strength": "HIGH",
+      "population_size": 1317,
+      "note": "Aggregate D3.1 approval; no per-candidate rates were inferred."
+    }
+  },
+  "clear_opening": {
+    "samples": 33,
+    "width": {
+      "count": 33,
+      "statistics": {
+        "count": 33,
+        "minimum": 52.0,
+        "maximum": 135.99999334596225,
+        "mean": 88.12121198459255,
+        "median": 64.0,
+        "p10": 64.0,
+        "p25": 64.0,
+        "p50": 64.0,
+        "p75": 128.0,
+        "p90": 128.0,
+        "map_coverage_count": 6
+      },
+      "frequencies": [
+        {
+          "value": 64,
+          "frequency": 19,
+          "map_count": 4,
+          "map_coverage": 0.14285714285714285,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 128,
+          "frequency": 11,
+          "map_count": 3,
+          "map_coverage": 0.10714285714285714,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 96,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 136,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 52,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        }
+      ],
+      "outliers": [],
+      "status": "MEASURED"
+    },
+    "height": {
+      "count": 33,
+      "statistics": {
+        "count": 33,
+        "minimum": 32.0,
+        "maximum": 240.0,
+        "mean": 134.36363636363637,
+        "median": 128.0,
+        "p10": 64.0,
+        "p25": 128.0,
+        "p50": 128.0,
+        "p75": 128.0,
+        "p90": 240.0,
+        "map_coverage_count": 6
+      },
+      "frequencies": [
+        {
+          "value": 128,
+          "frequency": 20,
+          "map_count": 5,
+          "map_coverage": 0.17857142857142858,
+          "pattern_scope": "MULTI_MAP"
+        },
+        {
+          "value": 240,
+          "frequency": 6,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "MAP_SPECIFIC"
+        },
+        {
+          "value": 64,
+          "frequency": 2,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 34,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 96,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 32,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 88,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        },
+        {
+          "value": 56,
+          "frequency": 1,
+          "map_count": 1,
+          "map_coverage": 0.03571428571428571,
+          "pattern_scope": "RARE"
+        }
+      ],
+      "outliers": [
+        {
+          "value": 34,
+          "map": "maps/game/cpu.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 64,
+          "map": "maps/game/delta2a.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 64,
+          "map": "maps/game/delta2a.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 96,
+          "map": "maps/game/delta2a.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 32,
+          "map": "maps/game/delta2a.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 88,
+          "map": "maps/game/mc_underground.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 56,
+          "map": "maps/game/mc_underground.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        },
+        {
+          "value": 240,
+          "map": "maps/game/site3.map",
+          "severity": "EXTREME"
+        }
+      ],
+      "status": "MEASURED"
+    },
+    "reliability": {
+      "human_sample_size": 120,
+      "confirmation_rate": null,
+      "rejection_rate": null,
+      "reclassification_rate": null,
+      "uncertainty_rate": null,
+      "aggregate_human_sanity_check": "OK",
+      "per_candidate_results_available": false,
+      "reliability": "LOW RELIABILITY",
+      "evidence_strength": "LOW",
+      "population_size": 33,
+      "note": "Aggregate D3.1 approval; no per-candidate rates were inferred."
+    },
+    "limitation": "Only geometrically resolved openings; insufficient for strong campaign-wide conclusions."
+  }
+}

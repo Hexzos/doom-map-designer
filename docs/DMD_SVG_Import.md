@@ -1,5 +1,50 @@
 # DMD SVG Import
 
+## M7.2 Parametric Curve Preservation
+
+The optional M7.2 curve adapter consumes the structured `SVGPathCommand`
+objects produced by the existing M6 parser; it does not parse path strings a
+second time. `M/m`, `L/l`, `H/h`, `V/v`, and `Z/z` create parametric linear
+paths. `A/a` preserves corrected elliptical-arc center geometry, rotation,
+large-arc/sweep selection, and transformed ellipse basis vectors. `Q/q` and
+`T/t` preserve quadratic Béziers; `C/c` and `S/s` preserve cubic Béziers,
+including SVG-defined reflected-control behavior.
+
+Multiple subpaths remain separate and open paths remain open. Provenance
+records element, subpath, command index/type, original values, and relative
+state. Effective nested transforms are applied exactly once to endpoints,
+controls, centers, and ellipse basis vectors, including non-uniform and
+negative scales.
+
+Parametric segments expose deterministic `point_at(t)`, `tangent_at(t)`, exact
+curve bounds, and bounded numerical length queries. Rounded rectangles,
+circles, and ellipses also have an explicit curve-preserving path. The legacy
+M6 production topology converter remains available and unchanged for callers
+requiring linear circle approximation or straight production footprints.
+
+M7.2 does not define production tessellation, curved Room/Corridor extrusion,
+or Doom 3 patches. Curve-containing structural objects remain
+`CURVE_EVALUATION_DEFERRED` until a later milestone explicitly evaluates them.
+M6.1B document and complexity limits still gate parametric import.
+
+## SVG to DMD Coordinate Orientation
+
+SVG's initial visual coordinate convention uses a top-left origin with `+Y`
+downward. DMD normalizes imports into its architectural XY convention so the
+source drawing retains the same visible top/bottom arrangement in XY Top. SVG
+hierarchy transforms are resolved first; one document-level
+`SVGToDMDCoordinateTransform` then reflects Y using the viewBox interval. A
+non-zero `viewBox.min_y` is preserved. If no viewBox exists, an explicit
+document height provides the reference.
+
+When neither reference is available, DMD does not guess an extent: it preserves
+legacy coordinates and emits `SVG_DMD_ORIENTATION_UNRESOLVED`. The same
+conversion object transforms linear points, curve endpoints and controls, arc
+centers, and ellipse basis vectors. Reflected arc orientation and closed
+production winding are normalized deliberately. The exporter, extrusion,
+adaptive resolver, and source SVG remain unchanged and unaware of SVG axis
+conventions.
+
 M6.1 provides a safe, version-aware document parser and compatibility layer.
 It reads SVG structure into DMD-owned data classes for inspection by later
 milestones. M6.1B classifies structural suitability, and M6.2 can convert only

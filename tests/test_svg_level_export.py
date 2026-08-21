@@ -71,7 +71,8 @@ def test_minimum_player_and_light_are_generated_at_reference_room(tmp_path):
     content = export_svg_to_map(REFERENCE_SVG, tmp_path / "entities.map").export_path.read_text()
     assert content.count('"classname" "info_player_start"') == 1
     assert content.count('"classname" "light"') == 1
-    assert '"origin" "256 256 17"' in content
+    # The 700-unit SVG viewBox is normalized once into DMD's +Y-up workspace.
+    assert '"origin" "256 444 17"' in content
 
 
 def test_partial_export_excludes_unknown_and_unsupported_content(tmp_path):
@@ -123,8 +124,8 @@ def test_edit_before_export_changes_map_without_rereading_svg(tmp_path):
     before_text = baseline.export_path.read_text()
     after_text = edited.export_path.read_text()
     assert before_text != after_text
-    assert '"origin" "320 256 17"' in after_text
-    assert '"origin" "256 256 17"' in before_text
+    assert '"origin" "320 366 17"' in after_text
+    assert '"origin" "256 444 17"' in before_text
     assert room.footprint.bounds.max_x == 640
 
 

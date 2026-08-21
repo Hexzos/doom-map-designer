@@ -29,3 +29,18 @@ and degenerate corners are rejected with structured diagnostics.
 Parametric intent and evaluated geometry deliberately remain distinct. Future
 manual editing of evaluated vertices will need an explicit conflict policy; it
 must not silently rewrite or discard the parametric definition.
+
+M7.2 connects M6 parsed SVG commands to this boundary model. Elliptical arcs
+retain corrected center/radii, axis orientation, sweep, and effective affine
+basis; quadratic and cubic Béziers retain their transformed controls and kind.
+Curves provide point, tangent, bounds, and bounded-length queries without
+creating production vertices. Curve endpoint gaps are visible to M7.1B, while
+tangent-based repair remains deferred. Production tessellation and curved
+structural export remain later milestones.
+
+SVG parametric paths receive the same canonical document-level orientation
+conversion as M6 linear topology. The reflection is applied after nested SVG
+transforms and before `BoundarySegment` construction, including arc basis
+vectors and Bézier controls. Original command values remain in provenance.
+Closed evaluated SVG paths request canonical counter-clockwise production
+winding after the reflection.

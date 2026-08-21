@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560"
+     data-dmd-authoring-mode="DMD_TEMPLATE" data-dmd-profile="DMD_TEMPLATE">
+  <rect id="l1-envelope" data-dmd-type="deck-region" data-dmd-name="L1"
+        x="30" y="30" width="560" height="350" fill="none" stroke="#0066ff" stroke-width="4"/>
+  <rect id="room-main" data-dmd-type="room" data-dmd-deck="L1"
+        x="70" y="75" width="220" height="220" fill="none" stroke="#000000" stroke-width="4"/>
+  <rect id="nested-unresolved" x="105" y="110" width="70" height="55" fill="none" stroke="#000"/>
+  <rect id="room-solid" data-dmd-type="solid" x="205" y="205" width="45" height="45" fill="rgb(0,0,0)"/>
+  <circle id="room-hole" data-dmd-type="hole" cx="230" cy="130" r="24" fill="none" stroke="#555"/>
+  <line id="opening-marker" data-dmd-type="opening-marker" x1="290" y1="165" x2="320" y2="165"
+        stroke="rgb(100%,0%,0%)" stroke-width="7"/>
+  <rect id="room-secondary" data-dmd-type="room" x="340" y="105" width="190" height="150" fill="none" stroke="black"/>
+  <rect id="stacked-deck-preview" data-dmd-type="deck-region" data-dmd-name="L2"
+        data-dmd-stack="true" data-dmd-deck-index="1" x="630" y="30" width="290" height="350"
+        fill="none" stroke="#8a2be2" stroke-width="4"/>
+  <rect id="l2-room" data-dmd-type="room" x="675" y="95" width="190" height="180" fill="none" stroke="#000"/>
+  <g id="visual-legend" data-dmd-role="reference" transform="translate(30 420)">
+    <rect x="0" y="0" width="45" height="24" fill="none" stroke="#000"/><rect x="210" y="0" width="45" height="24" fill="#000"/>
+    <line x1="390" y1="12" x2="435" y2="12" stroke="#f00" stroke-width="6"/>
+    <rect x="0" y="48" width="45" height="24" fill="none" stroke="#0066ff"/>
+    <rect x="210" y="48" width="45" height="24" fill="none" stroke="#8a2be2"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "mover_entity_candidates": 82,
+  "previous_stair_candidates": 58,
+  "previous_step_candidates": 3400,
+  "refined_staircases": 0,
+  "stair_confidence": {
+    "LOW": 57,
+    "REVIEW_REQUIRED": 1
+  },
+  "target_maps_revisited": 20,
+  "validated_lifts": 0,
+  "validated_moving_platforms": 0
+}

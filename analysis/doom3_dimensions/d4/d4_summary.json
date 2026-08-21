@@ -1,0 +1,49 @@
+{
+  "campaign_maps_analyzed": 28,
+  "rooms": 868,
+  "corridors": 122,
+  "door_geometry_samples": 263,
+  "opening_samples": 33,
+  "steps": 3400,
+  "stairs": 58,
+  "platforms": 678,
+  "stacked_architecture": {
+    "campaign_maps_with_stacking": 23,
+    "stack_candidates": 293,
+    "depth_distribution": {
+      "2_layer": 239,
+      "3_layer": 41,
+      "4_layer": 7,
+      "5_plus_layer": 6
+    },
+    "maximum_observed_local_stack_depth": 6,
+    "irregular_footprint_stacks": 229,
+    "large_horizontal_structures_spanning_smaller_regions": 119,
+    "vertical_connections_detected": 224,
+    "confidence": {
+      "MEDIUM": 237,
+      "LOW": 14,
+      "HIGH": 42
+    }
+  },
+  "d3_1_gate": "APPROVED_AGGREGATE",
+  "evidence_suitable_for_dmd_profile": [
+    "Room clear-height distributions",
+    "Corridor width/height distributions",
+    "structural wall/floor/ceiling thickness",
+    "semantic grid alignment",
+    "stacked-architecture prevalence and depth",
+    "campaign patch grid frequencies"
+  ],
+  "insufficient_evidence": [
+    "Door clear-opening campaign conventions",
+    "Step run and isolated rise",
+    "Stair run/span/slope",
+    "map-family comparison",
+    "patch control-point alignment"
+  ],
+  "recommended_records": 0,
+  "dmd_deck_semantics": 0,
+  "ready_for_d5": true,
+  "warning": "D4 consolidates MEASURED evidence only; D5 must decide recommendations and retain category limitations."
+}

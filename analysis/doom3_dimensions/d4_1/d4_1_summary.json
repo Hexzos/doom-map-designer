@@ -1,0 +1,32 @@
+{
+  "external_sources_analyzed": 12,
+  "source_types": {
+    "EDITOR_DOCUMENTATION": 1,
+    "PRIMARY_ID": 4,
+    "TUTORIAL": 3,
+    "ESTABLISHED_COMMUNITY_DOCUMENTATION": 4
+  },
+  "d4_findings_cross_validated": 17,
+  "relationship_counts": {
+    "STRONGLY_SUPPORTS": 7,
+    "CONTEXT_ONLY": 5,
+    "PARTIALLY_SUPPORTS": 1,
+    "INSUFFICIENT_EVIDENCE": 2,
+    "SUPPORTS": 2
+  },
+  "confidence_effect_counts": {
+    "STRENGTHEN": 9,
+    "UNCHANGED": 7,
+    "WEAKEN": 1
+  },
+  "possible_d4_issues": {
+    "MEDIUM": 2,
+    "LOW": 1
+  },
+  "ready_for_d5": true,
+  "original_d4_modified": false,
+  "dmd_recommendations_generated": 0,
+  "dmd_deck_semantics_generated": 0,
+  "doom3_maps_modified": false,
+  "dmd_systems_modified": false
+}

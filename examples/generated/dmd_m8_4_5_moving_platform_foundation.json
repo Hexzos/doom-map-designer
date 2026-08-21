@@ -1,0 +1,287 @@
+{
+  "milestone": "M8.4.5",
+  "static_architectural_foundation": true,
+  "parameters_are_custom_authoring_examples_not_presets": true,
+  "functional_movement": false,
+  "shaft_generated": false,
+  "platforms": [
+    {
+      "connector_id": "platform_a_two_position",
+      "platform": {
+        "width": 96.0,
+        "depth": 64.0,
+        "thickness": 8.0,
+        "material": "_emptyname"
+      },
+      "positions": [
+        {
+          "id": "a0",
+          "authoring_order": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "deck": "main",
+          "host": null,
+          "label": "Source"
+        },
+        {
+          "id": "a1",
+          "authoring_order": 1,
+          "x": 0,
+          "y": 0,
+          "z": 192,
+          "deck": "upper",
+          "host": null,
+          "label": "Target"
+        }
+      ],
+      "path_mode": "LINEAR_SEGMENTS",
+      "preview_position": "a0",
+      "travel_vectors": [
+        [
+          0,
+          0,
+          192
+        ]
+      ],
+      "travel_distances": [
+        192.0
+      ],
+      "vertical_deltas": [
+        192
+      ],
+      "horizontal_distances": [
+        0.0
+      ],
+      "vertical_travel_validated": true,
+      "swept_volume": {
+        "min_x": -48.0,
+        "max_x": 48.0,
+        "min_y": -32.0,
+        "max_y": 32.0,
+        "min_z": -8.0,
+        "max_z": 192
+      },
+      "travel_volume_exported_as_solid": false,
+      "platform_top_z": 0,
+      "platform_bottom_z": -8.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_platform_brush_count": 1
+    },
+    {
+      "connector_id": "platform_b_same_deck",
+      "platform": {
+        "width": 112.0,
+        "depth": 80.0,
+        "thickness": 12.0,
+        "material": "_emptyname"
+      },
+      "positions": [
+        {
+          "id": "b0",
+          "authoring_order": 0,
+          "x": 512,
+          "y": 0,
+          "z": 0,
+          "deck": "main",
+          "host": null,
+          "label": "Local lower"
+        },
+        {
+          "id": "b1",
+          "authoring_order": 1,
+          "x": 512,
+          "y": 0,
+          "z": 128,
+          "deck": "main",
+          "host": null,
+          "label": "Local upper"
+        }
+      ],
+      "path_mode": "LINEAR_SEGMENTS",
+      "preview_position": "b1",
+      "travel_vectors": [
+        [
+          0,
+          0,
+          128
+        ]
+      ],
+      "travel_distances": [
+        128.0
+      ],
+      "vertical_deltas": [
+        128
+      ],
+      "horizontal_distances": [
+        0.0
+      ],
+      "vertical_travel_validated": true,
+      "swept_volume": {
+        "min_x": 456.0,
+        "max_x": 568.0,
+        "min_y": -40.0,
+        "max_y": 40.0,
+        "min_z": -12.0,
+        "max_z": 128
+      },
+      "travel_volume_exported_as_solid": false,
+      "platform_top_z": 128,
+      "platform_bottom_z": 116.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": false,
+      "warnings": [],
+      "generated_platform_brush_count": 1
+    },
+    {
+      "connector_id": "platform_c_cross_deck",
+      "platform": {
+        "width": 128.0,
+        "depth": 96.0,
+        "thickness": 16.0,
+        "material": "_emptyname"
+      },
+      "positions": [
+        {
+          "id": "c0",
+          "authoring_order": 0,
+          "x": 1024,
+          "y": 0,
+          "z": 32,
+          "deck": "main",
+          "host": null,
+          "label": "Main"
+        },
+        {
+          "id": "c1",
+          "authoring_order": 1,
+          "x": 1024,
+          "y": 0,
+          "z": 256,
+          "deck": "upper",
+          "host": null,
+          "label": "Upper"
+        }
+      ],
+      "path_mode": "LINEAR_SEGMENTS",
+      "preview_position": "c1",
+      "travel_vectors": [
+        [
+          0,
+          0,
+          224
+        ]
+      ],
+      "travel_distances": [
+        224.0
+      ],
+      "vertical_deltas": [
+        224
+      ],
+      "horizontal_distances": [
+        0.0
+      ],
+      "vertical_travel_validated": true,
+      "swept_volume": {
+        "min_x": 960.0,
+        "max_x": 1088.0,
+        "min_y": -48.0,
+        "max_y": 48.0,
+        "min_z": 16.0,
+        "max_z": 256
+      },
+      "travel_volume_exported_as_solid": false,
+      "platform_top_z": 256,
+      "platform_bottom_z": 240.0,
+      "grid_16_compatible": true,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_platform_brush_count": 1
+    },
+    {
+      "connector_id": "platform_d_three_position",
+      "platform": {
+        "width": 88.0,
+        "depth": 72.0,
+        "thickness": 8.0,
+        "material": "_emptyname"
+      },
+      "positions": [
+        {
+          "id": "d0",
+          "authoring_order": 0,
+          "x": 1536,
+          "y": 0,
+          "z": 0,
+          "deck": "main",
+          "host": null,
+          "label": "Start"
+        },
+        {
+          "id": "d1",
+          "authoring_order": 1,
+          "x": 1536,
+          "y": 0,
+          "z": 256,
+          "deck": "upper",
+          "host": null,
+          "label": "High"
+        },
+        {
+          "id": "d2",
+          "authoring_order": 2,
+          "x": 1536,
+          "y": 0,
+          "z": 128,
+          "deck": "main",
+          "host": null,
+          "label": "Return level"
+        }
+      ],
+      "path_mode": "LINEAR_SEGMENTS",
+      "preview_position": "d2",
+      "travel_vectors": [
+        [
+          0,
+          0,
+          256
+        ],
+        [
+          0,
+          0,
+          -128
+        ]
+      ],
+      "travel_distances": [
+        256.0,
+        128.0
+      ],
+      "vertical_deltas": [
+        256,
+        -128
+      ],
+      "horizontal_distances": [
+        0.0,
+        0.0
+      ],
+      "vertical_travel_validated": true,
+      "swept_volume": {
+        "min_x": 1492.0,
+        "max_x": 1580.0,
+        "min_y": -36.0,
+        "max_y": 36.0,
+        "min_z": -8.0,
+        "max_z": 256
+      },
+      "travel_volume_exported_as_solid": false,
+      "platform_top_z": 128,
+      "platform_bottom_z": 120.0,
+      "grid_16_compatible": false,
+      "grid_8_compatible": true,
+      "warnings": [],
+      "generated_platform_brush_count": 1
+    }
+  ]
+}

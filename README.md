@@ -11,6 +11,14 @@ refined in DoomEdit or another compatible id Tech 4 editor.
 
 DMD is a companion to DoomEdit, not a replacement for it.
 
+Current milestone: **Alpha 0.0.3 release-ready (M8.7)**. M8 adds height and
+authoring profiles, local/nested/stacked Deck architecture, floating-tread
+stairs, architectural Lift/Shaft and MovingPlatform scaffolds, source-neutral
+Deck import planning, and local connector placement reservations. The mover
+scaffolds do not create Doom 3 movers, scripts, buttons, or gameplay logic.
+See [M8 Architecture Summary](docs/m8_architecture_summary.md) and the
+[Alpha 0.0.3 release notes](docs/releases/alpha-0.0.3.md).
+
 ## Workflow
 
 ```text
@@ -76,6 +84,22 @@ recreate conceptual layouts from scratch during the transition to 3D. DMD
 handles architectural planning and blockout generation; DoomEdit remains the
 place for detailed geometry, lighting, entities, scripting, gameplay, and
 final polish.
+
+DMD can analyze nested SVG boundaries and use optional template visual
+conventions to identify structural, Solid, Opening and Deck-region semantic
+candidates without relying solely on geometry inference. These remain
+reviewable 2D import semantics: M7.4B does not yet perform CSG holes or
+multi-Deck generation. See [DMD Visual Semantic Profile v1](docs/DMD_Visual_Semantic_Profile.md).
+
+DMD supports constant-width curved Corridors defined from parametric
+centerlines containing straight, arc and Bézier segments, evaluated into
+editable Doom 3 brush geometry. This does not imply automatic Room connections
+or smooth patch-based Corridors. See [Curved Corridors](docs/DMD_Curved_Corridors.md).
+
+DMD can export id Tech 4 patch surfaces and optionally pair smooth curved
+visual patches with structurally reliable brush-based Room and Corridor
+geometry. Patches do not replace sealing geometry or constitute a complete
+patch-editing system. See [Patch and Hybrid Architecture](docs/DMD_Patch_Hybrid_Architecture.md).
 
 ## 2D Vector Philosophy
 
@@ -446,8 +470,20 @@ Some base models near the beginning of this sequence already exist, but their
 full editing and import workflows do not.
 
 DMD includes a parametric boundary foundation and supports chamfer/polygonal
-bevel operations on compatible `Footprint2D` corners. This does not yet include
-SVG curve conversion, adaptive curve evaluation, or patch geometry.
+bevel operations on compatible `Footprint2D` corners. DMD can preserve
+supported SVG arcs and Bézier paths as parametric boundary geometry for later
+structural evaluation. This does not introduce native smooth patch geometry.
+
+DMD can adaptively linearize supported parametric SVG curves into editable
+production geometry while respecting configurable geometry and complexity
+limits. These curves remain polygonal brush approximations, not native smooth
+id Tech 4 patches.
+
+SVG imports use a canonical document-level coordinate conversion so their
+visual top/bottom arrangement is preserved in DMD's XY workspace.
+
+DMD supports Room boundaries containing parametric SVG arcs and Bézier curves,
+which are adaptively evaluated into editable Doom 3 brush geometry.
 
 DMD can detect and safely repair selected small topology gaps while preserving
 larger or explicitly intentional openings for review.

@@ -1,0 +1,27 @@
+{
+  "campaign_maps_analyzed": 28,
+  "semantic_brush_classification": {
+    "UNKNOWN": 5110,
+    "STRUCTURAL_BRUSH": 26260,
+    "TRIM_BRUSH": 51994,
+    "DETAIL_BRUSH": 58130,
+    "SEALING_BRUSH": 137
+  },
+  "floors": 4539,
+  "ceilings": 4539,
+  "walls": 9193,
+  "func_door_analyzed": 1317,
+  "door_candidates": 1317,
+  "door_openings_resolved": 33,
+  "rooms": 868,
+  "corridors": 122,
+  "ambiguous": 947,
+  "platform_candidates": 678,
+  "step_candidates": 3400,
+  "stair_candidates": 58,
+  "vertical_plane_candidates": 4964,
+  "patches_analyzed": 38627,
+  "recommended_records": 0,
+  "no_deck_interpretation": true,
+  "methodological_warning": "All records are candidates; D3 review is required before semantic statistics become authoritative."
+}

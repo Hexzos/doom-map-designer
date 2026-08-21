@@ -1,0 +1,20 @@
+{
+  "profile_status": "REVIEWED_NON_PRODUCTION",
+  "production_integration": false,
+  "physical_brush_convexity": "REQUIRED",
+  "concave_source_policy": "CONVEX_DECOMPOSITION",
+  "wall_thickness_independent": true,
+  "floor_thickness_independent": true,
+  "ceiling_thickness_independent": true,
+  "editor_grid_independent": true,
+  "svg_tolerance_independent": true,
+  "curve_resolution_independent": true,
+  "patch_subdivision_independent": true,
+  "corner_policy": "CLEAN_TOUCHING_BOUNDARIES; MINIMIZE_UNNECESSARY_OVERLAP",
+  "sealing_policy": "OPAQUE_STRUCTURAL_BRUSH_SHELL",
+  "snap_policy": "ADAPTIVE_FUTURE_REQUIREMENT",
+  "orthogonal_policy": "strong structural-grid compatibility",
+  "curved_policy": "grid-aware anchors; preserve evaluated curve precision",
+  "patch_relationship": "STRUCTURAL_BRUSH_PROXY + VISUAL_PATCH",
+  "micro_gap_diagnostics": "FUTURE_DMD_REQUIREMENT"
+}

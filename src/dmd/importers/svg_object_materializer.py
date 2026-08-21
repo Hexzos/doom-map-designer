@@ -9,7 +9,8 @@ import re
 
 from dmd.core.analysis import GeometryComplexityAnalyzer
 from dmd.core.config import (
-    DEFAULT_CEILING_THICKNESS, DEFAULT_FLOOR_THICKNESS, DEFAULT_WALL_THICKNESS,
+    DEFAULT_CEILING_THICKNESS, DEFAULT_CORRIDOR_WIDTH, DEFAULT_FLOOR_THICKNESS,
+    DEFAULT_WALL_THICKNESS,
 )
 from dmd.importers.svg_semantic_classifier import (
     ImportedSemanticCandidate, SVGSemanticClassificationResult,
@@ -34,11 +35,13 @@ class SVGMaterializationDefaults:
     wall_thickness: float = DEFAULT_WALL_THICKNESS
     floor_thickness: float = DEFAULT_FLOOR_THICKNESS
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
+    corridor_width: float = DEFAULT_CORRIDOR_WIDTH
 
     def __post_init__(self):
         values = (
             self.room_height, self.corridor_height, self.solid_height,
             self.wall_thickness, self.floor_thickness, self.ceiling_thickness,
+            self.corridor_width,
         )
         if not all(isfinite(value) and value > 0 for value in values):
             raise ValueError("Materialization dimensions must be finite and positive")

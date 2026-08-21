@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Literal
 from typing import TYPE_CHECKING
 
@@ -7,15 +8,29 @@ from dmd.core.config import (
     DEFAULT_FLOOR_THICKNESS,
     DEFAULT_WALL_THICKNESS,
 )
+from dmd.core.analysis import GeometryAnalysisResult, GeometryComplexityAnalyzer
+from dmd.core.boundary import BoundaryPath
+from dmd.core.corridor_offset import (
+    CorridorCapMode, CorridorJoinMode, CorridorOffsetDiagnostic, CorridorOffsetError,
+    CorridorOffsetResolver, CorridorOffsetResult,
+)
+from dmd.core.curve_resolution import CurveResolutionPolicy
 from dmd.core.extrusion import ExtrusionDefinition, build_hollow_shell
 from dmd.core.footprint import Footprint2D, Point2D
 from dmd.core.geometry import Brush, create_box_brush
-from dmd.core.shell import StructuralShell
-from dmd.core.vertical import resolve_object_z
+from dmd.core.height_profile import HeightInput, HeightSelection, resolve_height, selection_for
+from dmd.core.shell import StructuralShell, WallBrushProvenance
+from dmd.core.vertical import VerticalParameters, resolve_object_z
 from dmd.objects.connector import Connector, Point3D, Vector3D
 
 if TYPE_CHECKING:
     from dmd.objects.room import Room
+
+
+class CorridorSourceMode(str, Enum):
+    LEGACY = "LEGACY"
+    FOOTPRINT = "FOOTPRINT"
+    CENTERLINE = "CENTERLINE"
 
 
 @dataclass
@@ -34,7 +49,7 @@ class Corridor:
     z: float | None
     width: float
     length: float
-    height: float
+    height: HeightInput
     wall_thickness: float = DEFAULT_WALL_THICKNESS
     floor_thickness: float = DEFAULT_FLOOR_THICKNESS
     ceiling_thickness: float = DEFAULT_CEILING_THICKNESS
@@ -47,10 +62,28 @@ class Corridor:
     deck_id: str | None = None
     z_offset: float = 0
     _footprint: Footprint2D | None = field(default=None, repr=False)
+    source_mode: CorridorSourceMode = CorridorSourceMode.LEGACY
+    centerline_source: BoundaryPath | None = field(default=None, repr=False)
+    join_mode: CorridorJoinMode = CorridorJoinMode.MITER
+    cap_mode: CorridorCapMode = CorridorCapMode.BUTT
+    corridor_miter_limit: float = 4.0
+    curve_resolution_policy: CurveResolutionPolicy | None = field(default=None, repr=False)
+    offset_evaluation: CorridorOffsetResult | None = field(default=None, repr=False)
+    geometry_analysis: GeometryAnalysisResult | None = field(default=None, repr=False)
+    height_selection: HeightSelection | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
+        self.height_selection = selection_for(self.height)
+        self.height = resolve_height(self.height)
         if self.orientation not in ("x", "y"):
             raise ValueError("Corridor orientation must be 'x' or 'y'")
+        if self.z is not None:
+            self.vertical_parameters()
+        else:
+            VerticalParameters(
+                0, self.height, self.floor_thickness,
+                self.ceiling_thickness, self.wall_thickness,
+            )
         if self.z is not None and self._footprint is None:
             self._create_endpoint_connectors(self.z)
 
@@ -81,16 +114,105 @@ class Corridor:
             ceiling_thickness=ceiling_thickness,
             material=material, orientation=orientation,
             deck_id=deck_id, z_offset=z_offset, _footprint=footprint,
+            source_mode=CorridorSourceMode.FOOTPRINT,
         )
+
+    @classmethod
+    def from_centerline(
+        cls, name: str, centerline: BoundaryPath, width: float, z: float | None,
+        height: float, curve_resolution_policy: CurveResolutionPolicy | None = None,
+        join_mode: CorridorJoinMode = CorridorJoinMode.MITER,
+        cap_mode: CorridorCapMode = CorridorCapMode.BUTT,
+        corridor_miter_limit: float = 4.0,
+        wall_thickness: float = DEFAULT_WALL_THICKNESS,
+        floor_thickness: float = DEFAULT_FLOOR_THICKNESS,
+        ceiling_thickness: float = DEFAULT_CEILING_THICKNESS,
+        material: str = "_emptyname", deck_id: str | None = None,
+        z_offset: float = 0,
+    ) -> "Corridor":
+        """Create a production Corridor while preserving its centerline source."""
+        policy = curve_resolution_policy or CurveResolutionPolicy()
+        result = CorridorOffsetResolver(policy, corridor_miter_limit).resolve(
+            centerline, width, join_mode, cap_mode)
+        analysis = GeometryComplexityAnalyzer().analyze(result.footprint, wall_thickness)
+        if not analysis.hollow_supported:
+            raise CorridorOffsetError(result.diagnostics[0] if result.diagnostics else
+                CorridorOffsetDiagnostic(
+                    "CORRIDOR_COMPLEXITY_UNSUPPORTED",
+                    "; ".join([*analysis.errors, *analysis.warnings]) or "Corridor Hollow is unsupported."))
+        bounds = result.footprint.bounds
+        orientation: Literal["x", "y"] = "x" if bounds.width >= bounds.depth else "y"
+        corridor = cls(
+            name, bounds.min_x, bounds.min_y, z, width,
+            bounds.width if orientation == "x" else bounds.depth, height,
+            wall_thickness, floor_thickness, ceiling_thickness,
+            False, False, material, orientation, deck_id=deck_id,
+            z_offset=z_offset, _footprint=result.footprint,
+            source_mode=CorridorSourceMode.CENTERLINE,
+            centerline_source=centerline, join_mode=join_mode, cap_mode=cap_mode,
+            corridor_miter_limit=corridor_miter_limit,
+            curve_resolution_policy=policy, offset_evaluation=result,
+            geometry_analysis=analysis,
+        )
+        return corridor
+
+    @property
+    def is_parametric(self) -> bool:
+        return self.source_mode is CorridorSourceMode.CENTERLINE
+
+    def reevaluate_centerline(
+        self, *, width: float | None = None, centerline: BoundaryPath | None = None,
+        join_mode: CorridorJoinMode | None = None,
+        cap_mode: CorridorCapMode | None = None,
+        policy: CurveResolutionPolicy | None = None,
+    ) -> Footprint2D:
+        """Regenerate atomically; an invalid edit leaves the last footprint valid."""
+        if self.centerline_source is None:
+            raise ValueError("Legacy Corridor has no centerline to re-evaluate")
+        selected_centerline = centerline or self.centerline_source
+        selected_width = self.width if width is None else width
+        selected_join = join_mode or self.join_mode
+        selected_cap = cap_mode or self.cap_mode
+        selected_policy = policy or self.curve_resolution_policy or CurveResolutionPolicy()
+        result = CorridorOffsetResolver(selected_policy, self.corridor_miter_limit).resolve(
+            selected_centerline, selected_width, selected_join, selected_cap)
+        analysis = GeometryComplexityAnalyzer().analyze(result.footprint, self.wall_thickness)
+        if not analysis.hollow_supported:
+            raise CorridorOffsetError(CorridorOffsetDiagnostic(
+                "CORRIDOR_COMPLEXITY_UNSUPPORTED",
+                "; ".join([*analysis.errors, *analysis.warnings]) or "Corridor Hollow is unsupported."))
+        self.centerline_source, self.width = selected_centerline, selected_width
+        self.join_mode, self.cap_mode = selected_join, selected_cap
+        self.curve_resolution_policy, self.offset_evaluation = selected_policy, result
+        self._footprint, self.geometry_analysis = result.footprint, analysis
+        bounds = result.footprint.bounds
+        self.x, self.y = bounds.min_x, bounds.min_y
+        self.orientation = "x" if bounds.width >= bounds.depth else "y"
+        self.length = bounds.width if self.orientation == "x" else bounds.depth
+        return result.footprint
 
     def effective_z(self, level=None) -> float:
         return resolve_object_z(self.z, self.deck_id, self.z_offset, level)
 
+    @property
+    def base_z(self) -> float | None:
+        return self.z
+
+    @property
+    def clear_height(self) -> float:
+        return self.height
+
+    def vertical_parameters(self, level=None) -> VerticalParameters:
+        return VerticalParameters(
+            self.effective_z(level), self.height, self.floor_thickness,
+            self.ceiling_thickness, self.wall_thickness,
+        )
+
     def outer_bottom_z(self, level=None) -> float:
-        return self.effective_z(level) - self.floor_thickness
+        return self.vertical_parameters(level).structural_bottom_z
 
     def outer_top_z(self, level=None) -> float:
-        return self.effective_z(level) + self.height + self.ceiling_thickness
+        return self.vertical_parameters(level).structural_top_z
 
     def ensure_connectors(self, level=None) -> None:
         if self._footprint is not None:
@@ -237,7 +359,7 @@ class Corridor:
     def generate_shell(self, level=None) -> StructuralShell:
         """Build an intentionally open or capped rectangular shell."""
         if self._footprint is not None:
-            return build_hollow_shell(
+            shell = build_hollow_shell(
                 self._footprint,
                 ExtrusionDefinition(
                     base_z=self.effective_z(level), height=self.height,
@@ -247,6 +369,12 @@ class Corridor:
                 ),
                 self.material,
             )
+            if self.offset_evaluation is not None:
+                shell.wall_provenance = [WallBrushProvenance(
+                    self.name, index, item.source_centerline_path,
+                    item.source_segment_id, item.source_t0, item.source_t1,
+                ) for index, item in enumerate(self.offset_evaluation.edge_provenance)]
+            return shell
         x0 = self.x
         x1 = self.x + self.x_span
         y0 = self.y

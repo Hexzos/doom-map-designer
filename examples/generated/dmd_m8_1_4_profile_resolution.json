@@ -1,0 +1,231 @@
+{
+  "DEFAULT": {
+    "diagnostics": [],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 8,
+        "fine_precision_threshold": 4,
+        "primary_structural": 16
+      },
+      "height_guidance": [
+        128.0,
+        144.0,
+        160.0,
+        192.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  },
+  "FINE_GRID_WARNING": {
+    "diagnostics": [
+      {
+        "code": "PROFILE_FINE_GRID",
+        "effective_value": 4.0,
+        "fallback_applied": false,
+        "message": "Fine grid is valid but intended for explicit precision work.",
+        "original_value": 4,
+        "path": "grid.complex_structural",
+        "severity": "WARNING"
+      }
+    ],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 4.0,
+        "fine_precision_threshold": 4,
+        "primary_structural": 16
+      },
+      "height_guidance": [
+        128.0,
+        144.0,
+        160.0,
+        192.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  },
+  "INVALID_PROPERTY_FALLBACK": {
+    "diagnostics": [
+      {
+        "code": "PROFILE_INVALID_VALUE",
+        "effective_value": 16,
+        "fallback_applied": true,
+        "message": "Grid must be a supported positive power-of-two DoomEdit/DMD grid.",
+        "original_value": -16,
+        "path": "grid.primary_structural",
+        "severity": "ERROR"
+      }
+    ],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 8.0,
+        "fine_precision_threshold": 4,
+        "primary_structural": 16
+      },
+      "height_guidance": [
+        128.0,
+        176.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  },
+  "MALFORMED_FILE_FALLBACK": {
+    "diagnostics": [
+      {
+        "code": "PROFILE_PARSE_FAILED",
+        "effective_value": "doom3_authoring",
+        "fallback_applied": true,
+        "message": "Expecting value: line 1 column 9 (char 8)",
+        "original_value": null,
+        "path": "$",
+        "severity": "ERROR"
+      }
+    ],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 8,
+        "fine_precision_threshold": 4,
+        "primary_structural": 16
+      },
+      "height_guidance": [
+        128.0,
+        144.0,
+        160.0,
+        192.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  },
+  "PARTIAL_OVERRIDE": {
+    "diagnostics": [],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 8,
+        "fine_precision_threshold": 4,
+        "primary_structural": 16
+      },
+      "height_guidance": [
+        128.0,
+        160.0,
+        192.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  },
+  "VALID_OVERRIDE": {
+    "diagnostics": [],
+    "effective": {
+      "custom_height_allowed": true,
+      "evidence_semantics": {
+        "engine_requirement": "NONE",
+        "gameplay_requirement": "NONE",
+        "grid_policy": "DMD_AUTHORING_POLICY",
+        "height_guidance": "DOOM3_MEASURED_GUIDANCE",
+        "thickness_guidance": "DOOM3_MEASURED_GUIDANCE"
+      },
+      "grid": {
+        "adaptive_fallback": true,
+        "complex_structural": 8.0,
+        "fine_precision_threshold": 4,
+        "primary_structural": 32.0
+      },
+      "height_guidance": [
+        128.0,
+        176.0,
+        256.0
+      ],
+      "id": "doom3_authoring",
+      "profile_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "thickness_guidance": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    }
+  }
+}

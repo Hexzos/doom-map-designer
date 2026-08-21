@@ -1,0 +1,19 @@
+[
+  {
+    "study": "DOOM_3_COLLISION_AAS_CLEARANCE_STUDY",
+    "required": true,
+    "sources": [
+      "GPL player physics",
+      "collision bounds",
+      "monster bounds",
+      "AAS settings",
+      "step logic",
+      "door interaction",
+      "SDK"
+    ]
+  },
+  {
+    "study": "STEP_STAIR_CANONICAL_AND_ADJACENCY_STUDY",
+    "required": true
+  }
+]

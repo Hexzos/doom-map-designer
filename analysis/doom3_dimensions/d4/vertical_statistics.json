@@ -1,0 +1,3525 @@
+{
+  "floor_z": {
+    "count": 4539,
+    "statistics": {
+      "count": 4539,
+      "minimum": -4592.0,
+      "maximum": 27312.0,
+      "mean": -98.46152295344154,
+      "median": 0.0,
+      "p10": -1088.0,
+      "p25": -352.0,
+      "p50": 0.0,
+      "p75": 256.0,
+      "p90": 512.0,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": 0,
+        "frequency": 266,
+        "map_count": 21,
+        "map_coverage": 0.75,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 128,
+        "frequency": 121,
+        "map_count": 17,
+        "map_coverage": 0.6071428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 121,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -128,
+        "frequency": 103,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -64,
+        "frequency": 84,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -192,
+        "frequency": 80,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -704,
+        "frequency": 80,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 79,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 78,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -256,
+        "frequency": 77,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -32,
+        "frequency": 65,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -288,
+        "frequency": 64,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 62,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 320,
+        "frequency": 59,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -768,
+        "frequency": 57,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -448,
+        "frequency": 55,
+        "map_count": 8,
+        "map_coverage": 0.2857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 200,
+        "frequency": 52,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 448,
+        "frequency": 52,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -248,
+        "frequency": 51,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 136,
+        "frequency": 48,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1504,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1504,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3240,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3240,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3560,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3976,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3696,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3426,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3192,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3856,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3960,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1344,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1432,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1584,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3136,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "ceiling_z": {
+    "count": 4539,
+    "statistics": {
+      "count": 4539,
+      "minimum": -4608.0,
+      "maximum": 27296.0,
+      "mean": -112.93630198749413,
+      "median": -8.0,
+      "p10": -1107.1999999999998,
+      "p25": -360.0,
+      "p50": -8.0,
+      "p75": 240.0,
+      "p90": 448.0001831055,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": -8,
+        "frequency": 184,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 110,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 184,
+        "frequency": 94,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 120,
+        "frequency": 93,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 160,
+        "frequency": 90,
+        "map_count": 17,
+        "map_coverage": 0.6071428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 128,
+        "frequency": 84,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -256,
+        "frequency": 69,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 64,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 62,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 248,
+        "frequency": 61,
+        "map_count": 8,
+        "map_coverage": 0.2857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -96,
+        "frequency": 61,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -136,
+        "frequency": 60,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -712,
+        "frequency": 58,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -32,
+        "frequency": 55,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -40,
+        "frequency": 54,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 352,
+        "frequency": 53,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 320,
+        "frequency": 52,
+        "map_count": 18,
+        "map_coverage": 0.6428571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 448,
+        "frequency": 47,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -296,
+        "frequency": 46,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 0,
+        "frequency": 45,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1520,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1392,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1520,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3056,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3192,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3536,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3536,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3376,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3968,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3376,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3376,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3688,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3376,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3184,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3224,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3056,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3408,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3260,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3240,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3376,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3536,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3248,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3448,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3448,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3448,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3448,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1344,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3848,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3952,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1352,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1440,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1600,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1616,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3144,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2752,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2752,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2752,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "local_plane_z": {
+    "count": 4964,
+    "statistics": {
+      "count": 4964,
+      "minimum": -4608.0,
+      "maximum": 27312.0,
+      "mean": -84.90485253827559,
+      "median": 0.0,
+      "p10": -1085.6,
+      "p25": -352.0,
+      "p50": 0.0,
+      "p75": 256.0,
+      "p90": 520.0,
+      "map_coverage_count": 28
+    },
+    "frequencies": [
+      {
+        "value": 0,
+        "frequency": 130,
+        "map_count": 24,
+        "map_coverage": 0.8571428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 128,
+        "frequency": 99,
+        "map_count": 23,
+        "map_coverage": 0.8214285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 90,
+        "map_count": 22,
+        "map_coverage": 0.7857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -8,
+        "frequency": 87,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 78,
+        "map_count": 18,
+        "map_coverage": 0.6428571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 70,
+        "map_count": 21,
+        "map_coverage": 0.75,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -64,
+        "frequency": 68,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -128,
+        "frequency": 68,
+        "map_count": 18,
+        "map_coverage": 0.6428571428571429,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 160,
+        "frequency": 68,
+        "map_count": 19,
+        "map_coverage": 0.6785714285714286,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 320,
+        "frequency": 64,
+        "map_count": 21,
+        "map_coverage": 0.75,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -32,
+        "frequency": 61,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 57,
+        "map_count": 17,
+        "map_coverage": 0.6071428571428571,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -256,
+        "frequency": 57,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 448,
+        "frequency": 57,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -192,
+        "frequency": 53,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 512,
+        "frequency": 48,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 120,
+        "frequency": 45,
+        "map_count": 15,
+        "map_coverage": 0.5357142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 32,
+        "frequency": 44,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -96,
+        "frequency": 44,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 184,
+        "frequency": 42,
+        "map_count": 12,
+        "map_coverage": 0.42857142857142855,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1504,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1376,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1504,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3072,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3064,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3240,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3560,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3464,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3976,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3696,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3426,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3416,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3192,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3424,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3256,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3456,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3856,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3960,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1344,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1432,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1584,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3136,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3136,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3136,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -2848,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3144,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3144,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3131,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -1480,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1408,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1477,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1480,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1416,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1416,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1496,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1484,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1600,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1600,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1304,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1304,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1600,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1488,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1304,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1480,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1416,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1464,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1464,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1336,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1464,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1408,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1408,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1608,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1480,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -1504,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1728,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1712,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1528,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1536,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1680,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2496,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "room_clear_height": {
+    "count": 868,
+    "statistics": {
+      "count": 868,
+      "minimum": 64.0,
+      "maximum": 1008.0,
+      "mean": 249.69354624962523,
+      "median": 192.0,
+      "p10": 128.0,
+      "p25": 159.99999832860019,
+      "p50": 192.0,
+      "p75": 280.0,
+      "p90": 480.0,
+      "map_coverage_count": 27
+    },
+    "frequencies": [
+      {
+        "value": 160,
+        "frequency": 147,
+        "map_count": 24,
+        "map_coverage": 0.8571428571428571,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 128,
+        "frequency": 94,
+        "map_count": 25,
+        "map_coverage": 0.8928571428571429,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 192,
+        "frequency": 70,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 59,
+        "map_count": 23,
+        "map_coverage": 0.8214285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 144,
+        "frequency": 41,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 30,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 168,
+        "frequency": 22,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 184,
+        "frequency": 20,
+        "map_count": 11,
+        "map_coverage": 0.39285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 512,
+        "frequency": 18,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 224,
+        "frequency": 18,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 112,
+        "frequency": 17,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 448,
+        "frequency": 16,
+        "map_count": 8,
+        "map_coverage": 0.2857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 152,
+        "frequency": 15,
+        "map_count": 8,
+        "map_coverage": 0.2857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 120,
+        "frequency": 13,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 352,
+        "frequency": 12,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 216,
+        "frequency": 11,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 288,
+        "frequency": 11,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 176,
+        "frequency": 10,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 136,
+        "frequency": 10,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 208,
+        "frequency": 10,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 832,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 864,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 864,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 760,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 768,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 728,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 736,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 608,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 760,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 768,
+        "map": "maps/game/commoutside.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 508,
+        "map": "maps/game/commoutside.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 508,
+        "map": "maps/game/commoutside.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/commoutside.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1008,
+        "map": "maps/game/cpu.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 992,
+        "map": "maps/game/cpu.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 960,
+        "map": "maps/game/cpu.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 832,
+        "map": "maps/game/cpu.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 496,
+        "map": "maps/game/delta1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 984,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 640,
+        "map": "maps/game/delta3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 852,
+        "map": "maps/game/delta5.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 716,
+        "map": "maps/game/delta5.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 496,
+        "map": "maps/game/delta5.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 624,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 464,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 768,
+        "map": "maps/game/enpro.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 536,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 888,
+        "map": "maps/game/enpro.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 952,
+        "map": "maps/game/enpro.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 504,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 556,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 516,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 580,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 496,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 656,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 656,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 496,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 520,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 520,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 504,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 672,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 928,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 536,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 556,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 800,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 640,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 624,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 592,
+        "map": "maps/game/mars_city1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 592,
+        "map": "maps/game/mars_city1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 896,
+        "map": "maps/game/mars_city2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/mc_underground.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 952,
+        "map": "maps/game/mc_underground.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 736,
+        "map": "maps/game/recycling1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 768,
+        "map": "maps/game/recycling1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 768,
+        "map": "maps/game/recycling1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 536,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 524,
+        "map": "maps/game/recycling2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 544,
+        "map": "maps/game/recycling2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 520,
+        "map": "maps/game/recycling2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 520,
+        "map": "maps/game/recycling2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 528,
+        "map": "maps/game/recycling2.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "corridor_clear_height": {
+    "count": 122,
+    "statistics": {
+      "count": 122,
+      "minimum": 88.0,
+      "maximum": 896.0,
+      "mean": 240.32786778919555,
+      "median": 192.0,
+      "p10": 128.0,
+      "p25": 160.0,
+      "p50": 192.0,
+      "p75": 256.0,
+      "p90": 413.60000000000014,
+      "map_coverage_count": 26
+    },
+    "frequencies": [
+      {
+        "value": 192,
+        "frequency": 16,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 256,
+        "frequency": 16,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 160,
+        "frequency": 15,
+        "map_count": 10,
+        "map_coverage": 0.35714285714285715,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 128,
+        "frequency": 12,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 176,
+        "frequency": 5,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 168,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 144,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 512,
+        "frequency": 4,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 184,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 96,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 3,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 88,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 224,
+        "frequency": 3,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 392,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 264,
+        "frequency": 2,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 744,
+        "frequency": 2,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 112,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 576,
+        "frequency": 2,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 208,
+        "frequency": 2,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "RARE"
+      },
+      {
+        "value": 320,
+        "frequency": 2,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "RARE"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 744,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 744,
+        "map": "maps/game/comm1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 508,
+        "map": "maps/game/commoutside.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 448,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 896,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 576,
+        "map": "maps/game/hell1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 416,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 512,
+        "map": "maps/game/monorail.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 736,
+        "map": "maps/game/recycling1.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "platform_elevation": {
+    "count": 678,
+    "statistics": {
+      "count": 678,
+      "minimum": -4592.0,
+      "maximum": 27312.0,
+      "mean": -162.88199396831666,
+      "median": -44.0,
+      "p10": -1999.9999999999998,
+      "p25": -768.0,
+      "p50": -44.0,
+      "p75": 336.0,
+      "p90": 596.8000000000011,
+      "map_coverage_count": 27
+    },
+    "frequencies": [
+      {
+        "value": 0,
+        "frequency": 27,
+        "map_count": 8,
+        "map_coverage": 0.2857142857142857,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 512,
+        "frequency": 17,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": -248,
+        "frequency": 12,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -1776,
+        "frequency": 12,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": -256,
+        "frequency": 11,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 10,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 16,
+        "frequency": 10,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -2816,
+        "frequency": 10,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": 136,
+        "frequency": 9,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 416,
+        "frequency": 9,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 384,
+        "frequency": 9,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 320,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -192,
+        "frequency": 9,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -64,
+        "frequency": 9,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -128,
+        "frequency": 8,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 184,
+        "frequency": 8,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -832,
+        "frequency": 8,
+        "map_count": 1,
+        "map_coverage": 0.03571428571428571,
+        "pattern_scope": "MAP_SPECIFIC"
+      },
+      {
+        "value": -160,
+        "frequency": 7,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 1024,
+        "frequency": 7,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": -152,
+        "frequency": 6,
+        "map_count": 2,
+        "map_coverage": 0.07142857142857142,
+        "pattern_scope": "MAP_SPECIFIC"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3264,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3552,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3392,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3232,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3696,
+        "map": "maps/game/caverns1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 3384,
+        "map": "maps/game/caverns1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2736,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3144,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3131,
+        "map": "maps/game/caverns2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2496,
+        "map": "maps/game/comm1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2256,
+        "map": "maps/game/cpuboss.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2496,
+        "map": "maps/game/delta3.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2496,
+        "map": "maps/game/delta5.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3584,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3840,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -4096,
+        "map": "maps/game/enpro.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3840,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -4592,
+        "map": "maps/game/enpro.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": -3512,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2616,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3136,
+        "map": "maps/game/enpro.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -3296,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2560,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2560,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2480,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2912,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2784,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2752,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2784,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2824,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2928,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2448,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2496,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2544,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2480,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2480,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2816,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2512,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2688,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2688,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": -2720,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2056,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2632,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2064,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 2064,
+        "map": "maps/game/hellhole.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 3656,
+        "map": "maps/game/hellhole.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 16728,
+        "map": "maps/game/mars_city1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 16120,
+        "map": "maps/game/mars_city1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 27312,
+        "map": "maps/game/mars_city1.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 26704,
+        "map": "maps/game/mars_city1.map",
+        "severity": "EXTREME"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "stair_rise": {
+    "count": 253,
+    "statistics": {
+      "count": 253,
+      "minimum": 4.0,
+      "maximum": 1248.0,
+      "mean": 110.03952569169961,
+      "median": 32.0,
+      "p10": 8.0,
+      "p25": 16.0,
+      "p50": 32.0,
+      "p75": 168.0,
+      "p90": 243.20000000000005,
+      "map_coverage_count": 25
+    },
+    "frequencies": [
+      {
+        "value": 8,
+        "frequency": 44,
+        "map_count": 20,
+        "map_coverage": 0.7142857142857143,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 32,
+        "frequency": 31,
+        "map_count": 16,
+        "map_coverage": 0.5714285714285714,
+        "pattern_scope": "COMMON"
+      },
+      {
+        "value": 16,
+        "frequency": 22,
+        "map_count": 13,
+        "map_coverage": 0.4642857142857143,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 24,
+        "frequency": 21,
+        "map_count": 14,
+        "map_coverage": 0.5,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 168,
+        "frequency": 12,
+        "map_count": 9,
+        "map_coverage": 0.32142857142857145,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 192,
+        "frequency": 9,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 136,
+        "frequency": 8,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 64,
+        "frequency": 8,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 160,
+        "frequency": 8,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 96,
+        "frequency": 7,
+        "map_count": 7,
+        "map_coverage": 0.25,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 200,
+        "frequency": 7,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 256,
+        "frequency": 6,
+        "map_count": 5,
+        "map_coverage": 0.17857142857142858,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 4,
+        "frequency": 6,
+        "map_count": 6,
+        "map_coverage": 0.21428571428571427,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 152,
+        "frequency": 5,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 56,
+        "frequency": 4,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 48,
+        "frequency": 4,
+        "map_count": 4,
+        "map_coverage": 0.14285714285714285,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 128,
+        "frequency": 4,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 224,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 176,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      },
+      {
+        "value": 12,
+        "frequency": 3,
+        "map_count": 3,
+        "map_coverage": 0.10714285714285714,
+        "pattern_scope": "MULTI_MAP"
+      }
+    ],
+    "outliers": [
+      {
+        "value": 488,
+        "map": "maps/game/alphalabs2.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 1248,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 1248,
+        "map": "maps/game/alphalabs4.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 888,
+        "map": "maps/game/caverns2.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 992,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 992,
+        "map": "maps/game/delta2a.map",
+        "severity": "EXTREME"
+      },
+      {
+        "value": 464,
+        "map": "maps/game/hell1.map",
+        "severity": "RARE"
+      },
+      {
+        "value": 480,
+        "map": "maps/game/recycling1.map",
+        "severity": "RARE"
+      }
+    ],
+    "status": "MEASURED"
+  },
+  "deck_semantics_generated": 0
+}

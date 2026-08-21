@@ -1,0 +1,52 @@
+{
+  "study_stage": "D3",
+  "sampling_seed": "dmd-doom3-d3-v1",
+  "sampling_algorithm": "stratum coverage followed by SHA-256 order",
+  "source_directory": "C:\\Users\\gabri\\Documents\\DMD\\DoomMapDesigner\\analysis\\doom3_dimensions",
+  "source_hashes": {
+    "room_candidates.csv": "4c472978c628014d6a2f2864006e8145bf2e4d06f9bde335e7c1e635a68f97e6",
+    "corridor_candidates.csv": "bafea9e2fc085c3373d6559595578eadf99ddaa42f4af66a4cfb573829f6de2e",
+    "door_candidates.csv": "78eebbac1ccf716a1f40ce5d01b2ec277429052c97f6ef7cf9e9f1efa95e45f8",
+    "vertical_plane_candidates.csv": "1575c5f95ec07433fa7b742c72751da456a3055f6a7c38410516631330d4db98",
+    "semantic_brush_classification.csv": "21f411ed015f8b638af8152beeb64b03f8a1330b3e65a8395721d6483a85cd18",
+    "spatial_connectivity.json": "1c85235314edfabba4c7ab145f6f89c49a0636ee74a6a64d08a3547eb4d0da40",
+    "d2_summary.json": "04f18dee9b06909e0252fe69ce20a34bc3233116de1ece4354ef5de1ce78df3e",
+    "semantic_statistics.json": "77f5b9169e91e49e3f7cc54e0345538f3474ef354df5ae5774a72ceb9ee4e402",
+    "patch_conventions.json": "42490d447ca143f2c20abdede9079a0685ca6c96c333331195dd1de881f54133"
+  },
+  "sample_limits": {
+    "room": 60,
+    "corridor": 60,
+    "ambiguous": 70,
+    "door": 140,
+    "platform": 60,
+    "step": 100,
+    "stair": null,
+    "vertical": 90,
+    "unknown": 90
+  },
+  "validation_states": [
+    "CONFIRMED",
+    "RECLASSIFIED",
+    "REJECTED",
+    "UNCERTAIN",
+    "UNREVIEWED"
+  ],
+  "records_by_classifier": {
+    "room": 60,
+    "corridor": 60,
+    "ambiguous": 70,
+    "door": 140,
+    "platform": 60,
+    "step": 100,
+    "stair": 58,
+    "vertical": 90,
+    "unknown": 90,
+    "stacked_architecture": 293
+  },
+  "campaign_maps_represented": 28,
+  "d2_records_modified": false,
+  "dmd_presets_generated": 0,
+  "deck_interpretations_generated": 0,
+  "original_assets_copied": false
+}

@@ -1,0 +1,64 @@
+{
+  "decks": [
+    {
+      "id": "deck_main",
+      "name": "Main",
+      "reference_z": 0,
+      "members": [
+        {
+          "id": "room_a",
+          "type": "Room",
+          "base_z": 0,
+          "clear_height": 160.0
+        },
+        {
+          "id": "room_b",
+          "type": "Room",
+          "base_z": 16,
+          "clear_height": 192.0
+        },
+        {
+          "id": "corridor_a",
+          "type": "Corridor",
+          "base_z": 0,
+          "clear_height": 144.0
+        }
+      ],
+      "bounds": {
+        "min_x": -16,
+        "min_y": -16,
+        "min_z": -16,
+        "max_x": 656,
+        "max_y": 272,
+        "max_z": 224.0
+      }
+    },
+    {
+      "id": "deck_upper",
+      "name": "Upper",
+      "reference_z": 256,
+      "members": [
+        {
+          "id": "room_c",
+          "type": "Room",
+          "base_z": 256,
+          "clear_height": 160.0
+        },
+        {
+          "id": "room_d",
+          "type": "Room",
+          "base_z": 320,
+          "clear_height": 128.0
+        }
+      ],
+      "bounds": {
+        "min_x": -16,
+        "min_y": 496,
+        "min_z": 240,
+        "max_x": 656,
+        "max_y": 784,
+        "max_z": 464.0
+      }
+    }
+  ]
+}

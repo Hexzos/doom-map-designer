@@ -1,0 +1,24 @@
+{
+  "recommendations_generated": 20,
+  "confidence_counts": {
+    "REQUIRES_REVIEW": 1,
+    "INSUFFICIENT": 2,
+    "LOW": 0,
+    "HIGH": 9,
+    "MEDIUM": 8
+  },
+  "status_counts": {
+    "STABLE_RESEARCH_RECOMMENDATION": 12,
+    "INSUFFICIENT_EVIDENCE": 3,
+    "FUTURE_REQUIREMENT": 4,
+    "CONTEXTUAL_GUIDANCE": 1,
+    "EXPERIMENTAL": 0
+  },
+  "stable_door_opening_presets": 0,
+  "stable_step_stair_presets": 0,
+  "gameplay_clearance_presets": 0,
+  "doom3_deck_semantics": 0,
+  "runtime_integration": false,
+  "production_systems_modified": false,
+  "ready_for_profile_review": true
+}

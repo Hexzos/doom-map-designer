@@ -1,0 +1,29 @@
+[
+  {
+    "issue_id": "I1",
+    "category": "STEPS_STAIRS",
+    "D4_finding": "Large inferred stair-rise increments coexist with 8/16/24/32 modes",
+    "external_evidence": "Sources confirm brush-based steps and movement CVars but not those large dimensional increments",
+    "reason_for_concern": "D2 local grouping may join unrelated elevations",
+    "severity": "MEDIUM",
+    "recommended_review": "Before using stair dimensions in D5, retain only adjacency-validated sequences; do not change D4 raw output."
+  },
+  {
+    "issue_id": "I2",
+    "category": "STACKED_ARCHITECTURE",
+    "D4_finding": "8 DU is the dominant gap between stacked candidate volumes",
+    "external_evidence": "8 DU is also a dominant structural thickness and documented structural grid scale",
+    "reason_for_concern": "Some adjacent layer gaps may describe a separating slab rather than an independent vertical-spacing convention",
+    "severity": "MEDIUM",
+    "recommended_review": "Treat stack presence as supported but vertical-gap modes as USE_WITH_CAUTION in D5."
+  },
+  {
+    "issue_id": "I3",
+    "category": "ROOM_CORRIDOR_DIMENSIONS",
+    "D4_finding": "Bounding-box semantic volumes produce clear dimensions",
+    "external_evidence": "Community sources describe construction workflows but do not validate the inferred interior bounds",
+    "reason_for_concern": "External evidence cannot independently verify all semantic clearance calculations",
+    "severity": "LOW",
+    "recommended_review": "Preserve D4 uncertainty and map coverage; avoid universalizing modes."
+  }
+]

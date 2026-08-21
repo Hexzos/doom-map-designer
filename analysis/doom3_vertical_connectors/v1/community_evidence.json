@@ -1,0 +1,53 @@
+{
+  "scope": "V1 targeted vertical-connector cross-validation",
+  "sources": [
+    {
+      "id": "C1",
+      "authority": "DOOM3_DOCUMENTATION",
+      "title": "id.sdk Cvars",
+      "url": "https://iddevnet.dhewm3.org/doom3/cvars.html",
+      "finding": "pm_stepsize is the maximum player step-up height, but the indexed documentation does not publish a verified numeric default.",
+      "evidence_label": "UNCONFIRMED"
+    },
+    {
+      "id": "C2",
+      "authority": "DOOM3_DOCUMENTATION",
+      "title": "id.sdk Radiant map files",
+      "url": "https://iddevnet.dhewm3.org/doom3/maps.html",
+      "finding": "Doom 3 map and AAS files are distinct inputs; navigation validation is required and geometry alone cannot establish AI traversal.",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    },
+    {
+      "id": "C3",
+      "authority": "DOOM3_COMMUNITY_PRACTICE",
+      "title": "Scripting a Bridge in Doom 3",
+      "url": "https://www.moddb.com/tutorials/scripting-a-bridge-in-doom-3",
+      "finding": "func_mover travel is commonly scripted toward separate func_static destinations; entity spawnargs alone may not contain travel distance. Small-grid origin alignment is recommended for exact mover placement.",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    },
+    {
+      "id": "C4",
+      "authority": "DOOM3_COMMUNITY_PRACTICE",
+      "title": "Maxell's Tutorials for id Tech 4",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2775368502",
+      "finding": "The tutorial collection supports collision-aware idTech4 construction but supplies no population-level Stair/Lift dimensions suitable as presets.",
+      "evidence_label": "UNCONFIRMED"
+    },
+    {
+      "id": "C5",
+      "authority": "IDTECH4_PRACTICE",
+      "title": "The Dark Mod multistate elevator",
+      "url": "https://wiki.thedarkmod.com/index.php?title=Multistate_elevator",
+      "finding": "Multiple named targets/stops are a valid idTech4 authoring pattern. This is conceptual evidence, not Doom 3 scale evidence.",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    },
+    {
+      "id": "C6",
+      "authority": "IDTECH4_PRACTICE",
+      "title": "Platform That Moves When Button Is Pressed",
+      "url": "https://wiki.thedarkmod.com/index.php?title=Platform_That_Moves_When_Button_Is_Pressed",
+      "finding": "Mover platform travel, acceleration, speed and timing are separate authoring concerns. Example distances are tutorial examples, not Doom 3 standards.",
+      "evidence_label": "COMMUNITY_SUPPORTED"
+    }
+  ]
+}

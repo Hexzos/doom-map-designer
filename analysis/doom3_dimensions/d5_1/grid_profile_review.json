@@ -1,0 +1,35 @@
+{
+  "profile_status": "REVIEWED_NON_PRODUCTION",
+  "structural_alignment": {
+    "8_du": 92.97981721249047,
+    "16_du": 77.94173648134044
+  },
+  "structural": {
+    "recommended_grid": {
+      "general_resolution": 8,
+      "coarse_modular": 16
+    },
+    "allowed_grid": [
+      64,
+      32,
+      16,
+      8,
+      4,
+      2,
+      1,
+      0.5,
+      0.25,
+      0.125
+    ]
+  },
+  "universal_grid": false,
+  "grid_equals_thickness": false,
+  "task_hierarchy": "FLEXIBLE_AUTHORING_CATEGORIES",
+  "warning_states": [
+    "NORMAL",
+    "FINE",
+    "VERY_FINE",
+    "MICRO_GEOMETRY_RISK",
+    "OFF_GRID_REVIEW"
+  ]
+}
