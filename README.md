@@ -11,13 +11,14 @@ refined in DoomEdit or another compatible id Tech 4 editor.
 
 DMD is a companion to DoomEdit, not a replacement for it.
 
-Current milestone: **Alpha 0.0.3 release-ready (M8.7)**. M8 adds height and
-authoring profiles, local/nested/stacked Deck architecture, floating-tread
-stairs, architectural Lift/Shaft and MovingPlatform scaffolds, source-neutral
-Deck import planning, and local connector placement reservations. The mover
-scaffolds do not create Doom 3 movers, scripts, buttons, or gameplay logic.
-See [M8 Architecture Summary](docs/m8_architecture_summary.md) and the
-[Alpha 0.0.3 release notes](docs/releases/alpha-0.0.3.md).
+Current milestone: **Beta 0.1.0**. M9-M11 add planned architectural openings,
+a production SVG semantic importer, and the deterministic end-to-end
+SVG-to-brush pipeline. The Beta reference converts SVG-authored Rooms,
+Corridors, and a structural Solid into editable Doom 3 world brushes, including
+approved physical passages, and has passed DoomEdit/`dmap` validation.
+See the [Beta architecture summary](docs/beta_0_1_architecture_summary.md) and
+[Beta 0.1.0 release notes](docs/releases/beta-0.1.0.md). Historical Alpha notes,
+including [Alpha 0.0.3](docs/releases/alpha-0.0.3.md), remain available.
 
 ## Workflow
 

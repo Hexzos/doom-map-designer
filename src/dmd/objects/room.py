@@ -23,6 +23,7 @@ from dmd.objects.opening import (
     Opening,
     WallSide,
     split_wall_around_opening,
+    split_wall_around_openings,
 )
 
 
@@ -390,9 +391,6 @@ class Room:
 
     def _generate_wall_brushes(self, side: WallSide, level=None) -> list[Brush]:
         openings = self.openings.get(side, [])
-        if len(openings) > 1:
-            raise ValueError("Multiple openings on one wall are not supported yet")
-
         x0 = self.x
         x1 = self.x + self.width
         y0 = self.y
@@ -413,19 +411,18 @@ class Room:
                 min_x, min_y, z0, max_x, max_y, z1, self.material,
             )]
 
-        opening = openings[0]
         vertical_wall = side in (WallSide.WEST, WallSide.EAST)
         wall_min_u = (y0 - wt) if vertical_wall else x0
         wall_max_u = (y1 + wt) if vertical_wall else x1
         interior_start_u = y0 if vertical_wall else x0
-        fragments = split_wall_around_opening(
-            wall_min_u,
-            wall_max_u,
-            z0,
-            z1,
-            interior_start_u + opening.offset,
-            opening,
-        )
+        if len(openings) == 1:
+            fragments = split_wall_around_opening(
+                wall_min_u, wall_max_u, z0, z1,
+                interior_start_u + openings[0].offset, openings[0])
+        else:
+            fragments = split_wall_around_openings(
+                wall_min_u, wall_max_u, z0, z1,
+                [(interior_start_u + opening.offset, opening) for opening in openings])
 
         brushes = []
         for fragment in fragments:

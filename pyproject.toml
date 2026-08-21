@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doom-map-designer"
-version = "0.0.3"
+version = "0.1.0"
 description = "A vector-driven architectural blockout and Doom 3 map generation tool for id Tech 4."
 readme = "README.md"
 requires-python = ">=3.11"

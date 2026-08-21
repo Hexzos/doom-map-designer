@@ -25,6 +25,9 @@ class Level:
     incoming_layouts: list[object] = field(default_factory=list)
     connector_records: list[object] = field(default_factory=list)
     connector_reservations: list[object] = field(default_factory=list)
+    # M9 committed semantic openings. Geometry remains owned by Room shells.
+    opening_records: list[object] = field(default_factory=list)
+    svg_import_sources: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         deck_ids = [deck.id for deck in self.decks]
