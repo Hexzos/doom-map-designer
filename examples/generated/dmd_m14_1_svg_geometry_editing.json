@@ -1,0 +1,46 @@
+{
+  "assembly_update": "PASS",
+  "dmd_created_object_count": 3,
+  "editable_object_count": 9,
+  "imported_object_count": 7,
+  "invalid_geometry_detection": [
+    "SELF_INTERSECTION",
+    "ZERO_AREA"
+  ],
+  "locked_object_count": 1,
+  "node_mode_operations": [
+    "MOVE_VERTEX",
+    "MULTI_VERTEX",
+    "ADD_VERTEX",
+    "DELETE_VERTEX",
+    "MOVE_EDGE"
+  ],
+  "object_mode_operations": [
+    "MOVE",
+    "RESIZE",
+    "ROTATE",
+    "SCALE",
+    "DUPLICATE",
+    "MIRROR_X",
+    "MIRROR_Y",
+    "ALIGN"
+  ],
+  "persistence": "PASS",
+  "physical_world_mutation": false,
+  "regressions": "PASS",
+  "semantic_creation": {
+    "corridor": "PASS",
+    "reference": "PASS",
+    "room": "PASS",
+    "solid": "PASS",
+    "void": "PASS"
+  },
+  "undo_redo": "PASS",
+  "validation_cases": [
+    "FINITE",
+    "MINIMUM_VERTICES",
+    "SELF_INTERSECTION",
+    "ZERO_AREA",
+    "ZERO_LENGTH_EDGE"
+  ]
+}

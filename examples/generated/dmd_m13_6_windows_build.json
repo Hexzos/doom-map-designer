@@ -1,0 +1,56 @@
+{
+  "application": "Doom Map Designer",
+  "artifact": {
+    "bundle_file_count": 63,
+    "bundle_size_bytes": 84970816,
+    "executable": "dist/windows/DMD.dist/DMD.exe",
+    "file_version": "0.1.0.0",
+    "form": "one-folder",
+    "product_version": "0.1.0.0"
+  },
+  "automated_validation": {
+    "alternate_working_directory": "PASS",
+    "baseline_tests": {
+      "count": 883,
+      "status": "PASS"
+    },
+    "clean_shutdown": "PASS",
+    "diagnostic_packaged_smoke": "PASS",
+    "dmd_exe_to_development_runtime": "PASS",
+    "final_tests": {
+      "count": 889,
+      "status": "PASS"
+    },
+    "gui_packaged_smoke": "PASS",
+    "spaces_and_unicode_paths": "PASS"
+  },
+  "build": {
+    "console": false,
+    "mode": "standalone",
+    "pipeline": "scripts/build_windows.py",
+    "status": "PASS"
+  },
+  "icon": {
+    "configured_dmd_icon": false,
+    "follow_up": "Create and wire a licensed DMD-owned icon.",
+    "tool_default_placeholder": true
+  },
+  "manual_native_gui": {
+    "reason": "A visible hardware-rendered Windows desktop session requires human interaction.",
+    "status": "READY_FOR_MANUAL_VALIDATION"
+  },
+  "milestone": "M13.6",
+  "project_version": "0.1.0",
+  "resources": {
+    "dmd_owned_binary_assets": [],
+    "qt_platform_plugin": "PySide6/qt-plugins/platforms/qwindows.dll",
+    "qt_platform_plugin_status": "PRESENT",
+    "runtime_log_policy": "Qt per-user local application data"
+  },
+  "toolchain": {
+    "deployment_tool": "pyside6-deploy",
+    "nuitka": "4.1.1",
+    "pyside6": "6.11.2",
+    "python": "3.13.7"
+  }
+}

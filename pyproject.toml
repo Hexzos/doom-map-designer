@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doom-map-designer"
-version = "0.1.0"
+version = "0.2.0"
 description = "A vector-driven architectural blockout and Doom 3 map generation tool for id Tech 4."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,7 +30,7 @@ keywords = [
 ]
 
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -40,7 +40,12 @@ classifiers = [
     "Topic :: Multimedia :: Graphics :: Editors"
 ]
 
-dependencies = []
+dependencies = [
+    "PySide6>=6.8",
+]
+
+[project.scripts]
+dmd-gui = "dmd.gui.application:main"
 
 
 [project.optional-dependencies]

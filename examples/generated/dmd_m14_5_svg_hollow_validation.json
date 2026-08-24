@@ -1,0 +1,116 @@
+{
+  "checkpoint_a": {
+    "authoring_revision": 4,
+    "base_z": 0,
+    "construction": "HOLLOW",
+    "deck": "Deck 1",
+    "generic_svg": true,
+    "height": 128,
+    "kinds": [
+      "CORRIDOR",
+      "ROOM",
+      "ROOM"
+    ],
+    "persistent_override_id": "semantic:m14-5-1",
+    "production_import": "PASS",
+    "semantic_ids": [
+      "semantic:m14-5-1",
+      "semantic:m14-5-2",
+      "semantic:m14-5-3"
+    ],
+    "source_ids": [
+      "connector",
+      "room_a",
+      "room_b"
+    ],
+    "source_sha256": "d82e7be879e6053bd545c15ac26bcdb864df8a0c6e18e0f1653534cf859d4fa1",
+    "status": "PASS",
+    "thickness": 16,
+    "undo_redo": "PASS"
+  },
+  "checkpoint_b": {
+    "assembly_volumes": 3,
+    "authoring_locked": "PASS",
+    "commit_undo_empty": true,
+    "generated_provenance": "PASS",
+    "opening_relationships": 2,
+    "preview_nonmutating": true,
+    "proposal_brushes": 18,
+    "proposal_openings": 2,
+    "status": "PASS"
+  },
+  "final_checkpoint": {
+    "bounds": [
+      16.0,
+      64.0,
+      -16.0,
+      384.0,
+      1008.0,
+      144.0
+    ],
+    "engine_validation": {
+      "aas": "NOT_REQUIRED",
+      "areaportals": 0,
+      "bounds": [
+        16,
+        64,
+        -16,
+        384,
+        1008,
+        144
+      ],
+      "cm": "GENERATED",
+      "collision": "PASS",
+      "collision_brushes": 18,
+      "collision_edges": 145,
+      "collision_memory_kb": 14,
+      "collision_models": 1,
+      "collision_nodes": 16,
+      "collision_polygons": 56,
+      "collision_vertices": 104,
+      "degenerate_brush_errors": 0,
+      "dmap": "PASS",
+      "doomedit": "PASS",
+      "edge_optimized_triangles": 200,
+      "entities": 3,
+      "fatal_geometry_errors": 0,
+      "final_tjunction_triangles": 360,
+      "input_triangles": 216,
+      "leaks": 0,
+      "map": "examples\\generated\\dmd_m14_5_svg_hollow_validation.map",
+      "node_without_a_volume": "PRESENT_NONFATAL",
+      "planes": 46,
+      "proc": "GENERATED",
+      "status": "PASS",
+      "world_brushes": 18
+    },
+    "finite": true,
+    "map_brushes": 18,
+    "map_sha256": "1048b7dde9dc6ee3d0c2e121e68939707478d018cd6b094a9468ad62a297ea91",
+    "physical_brushes": 18,
+    "physical_objects": 3,
+    "save_open_source_independent": "PASS",
+    "status": "PASS",
+    "worldspawn": true
+  },
+  "regressions": {
+    "concave": "PASS",
+    "curved": "PASS",
+    "dmd_prepared": "PASS",
+    "invalid_and_tiny": "PASS",
+    "multi_deck": "PASS",
+    "multiple_imports": "PASS"
+  },
+  "selective_rebuild": {
+    "affected": [
+      "semantic:m14-5-1",
+      "semantic:m14-5-3"
+    ],
+    "corridor_dependency": true,
+    "openings": 2,
+    "room_a_preserved": true,
+    "room_b_changed": true,
+    "selected": "semantic:m14-5-3",
+    "status": "PASS"
+  }
+}

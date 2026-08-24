@@ -1,0 +1,75 @@
+{
+  "checkpoint_a": {
+    "object_mode": "PASS",
+    "physical_rendering": "PASS",
+    "provenance": "PASS",
+    "selection": "PASS",
+    "status": "PASS",
+    "transforms": [
+      "MOVE",
+      "ROTATE",
+      "SCALE"
+    ],
+    "unrelated_preservation": "PASS"
+  },
+  "checkpoint_b": {
+    "brush_safety": "PASS",
+    "convexity": "PASS",
+    "edge_mode": "LIMITED_SAFE_IMPLEMENTATION",
+    "face_mode": "PASS",
+    "status": "PASS",
+    "structural_leak_risk": "DETECTED",
+    "vertex_mode": "PASS"
+  },
+  "edited_fingerprint_after": "sha256:e2e9f5d8593c3fa7d21aae466c281b5108fbd76ce0740ed62c2b8297e9762a02",
+  "edited_fingerprint_before": "sha256:bcbe82b312485fbbfec46b4de8ea13eae9f1a292548bc6bb88a08b76b60d4dcf",
+  "final_checkpoint": {
+    "engine_validation": {
+      "aas": "NOT_REQUIRED",
+      "areaportals": 0,
+      "bounds": [
+        -16,
+        -16,
+        -24,
+        704,
+        384,
+        432
+      ],
+      "cm": "GENERATED",
+      "collision": "PASS",
+      "collision_brushes": 27,
+      "collision_edges": 235,
+      "collision_memory_kb": 24,
+      "collision_models": 1,
+      "collision_nodes": 56,
+      "collision_polygons": 92,
+      "collision_vertices": 126,
+      "degenerate_brush_errors": 0,
+      "dmap": "PASS",
+      "doomedit": "PASS",
+      "edge_optimized_triangles": 296,
+      "emptyname_warning": "ABSENT",
+      "entities": 3,
+      "fatal_geometry_errors": 0,
+      "final_tjunction_triangles": 414,
+      "input_triangles": 332,
+      "leaks": 0,
+      "node_without_a_volume": "PRESENT_NONFATAL",
+      "planes": 114,
+      "proc": "GENERATED",
+      "status": "PASS",
+      "world_brushes": 27
+    },
+    "final_map": "C:\\Users\\gabri\\Documents\\DMD\\DoomMapDesigner\\examples\\generated\\dmd_m14_4_brush_workspace_validation.map",
+    "generated_modified": "PASS",
+    "location_preservation": "PASS",
+    "manual_block": "PASS",
+    "persistence": "PASS",
+    "rebuild_conflict": "DETECTED",
+    "status": "PASS",
+    "undo_redo": "PASS"
+  },
+  "physical_brush_count": 27,
+  "physical_object_count": 6,
+  "regressions": "PASS"
+}

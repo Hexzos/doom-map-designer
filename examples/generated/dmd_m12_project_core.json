@@ -1,0 +1,18 @@
+{
+  "atomic_save_test_status": "PASS_AUTOMATED_TEST",
+  "committed_import_count": 1,
+  "deck_count": 1,
+  "determinism_status": "PASS",
+  "extension_preservation": "PASS",
+  "format_version": 1,
+  "import_count": 1,
+  "opening_count": 2,
+  "physical_brush_count": 21,
+  "physical_object_count": 4,
+  "preview_brush_count": 17,
+  "project_id": "project:m12-reference",
+  "relationship_count": 2,
+  "round_trip_status": "PASS",
+  "semantic_object_count": 4,
+  "source_count": 1
+}

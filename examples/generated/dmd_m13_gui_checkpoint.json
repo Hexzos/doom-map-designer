@@ -1,0 +1,18 @@
+{
+  "application_launch": "PASS",
+  "dirty_after_edit": "PASS",
+  "grid_sequence": "PASS",
+  "history": "PASS",
+  "inspector_selection": "PASS",
+  "map_generated": false,
+  "persistent_ids": "PASS",
+  "physical_world": "PASS",
+  "project_tree": "PASS",
+  "redo": "PASS",
+  "reopen_persisted_edit": "PASS",
+  "save_clean": "PASS",
+  "source_provenance": "PASS",
+  "undo": "PASS",
+  "viewport_selection": "PASS",
+  "workspace_stability": "PASS"
+}

@@ -1,0 +1,17 @@
+{
+  "authoring_revision": {
+    "after": 1,
+    "before": 0
+  },
+  "brush_safety": "SAFE",
+  "dependency_source": "AUTHORITATIVE_RELATIONSHIPS_ONLY",
+  "location_count": 1,
+  "location_persistence": "PASS",
+  "lock_undo_redo": "PASS",
+  "physical_status": "NOT_GENERATED",
+  "physical_world_mutation": false,
+  "rebuild_scope": "AFFECTED",
+  "rebuild_unit_count": 1,
+  "seal_safety": "SAFE",
+  "unsupported_generation_attempted": false
+}

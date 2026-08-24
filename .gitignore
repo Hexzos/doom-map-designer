@@ -23,6 +23,7 @@ Thumbs.db
 # Build / packaging
 build/
 dist/
+packaging/deployment/
 *.egg-info/
 
 # Logs / temporary files

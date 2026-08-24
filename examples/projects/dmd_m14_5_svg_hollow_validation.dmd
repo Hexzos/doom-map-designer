@@ -1,0 +1,1152 @@
+{
+  "authoring_profile": {
+    "name": "doom3_default"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "project_xy": "X_RIGHT_Y_FORWARD",
+    "source_xy": "SVG_X_RIGHT_Y_DOWN",
+    "units_per_doom_unit": 1.0,
+    "up_axis": "Z"
+  },
+  "decks": [
+    {
+      "display_order": null,
+      "id": "deck_1",
+      "kind": "REGION",
+      "name": "Deck 1",
+      "reference_z": null
+    }
+  ],
+  "editor_state": {},
+  "extensions": {
+    "org.doom-map-designer.locations-v1": {
+      "locations": [
+        {
+          "display_name": "M14.5 Validation Suite",
+          "id": "location:m14-5",
+          "internal_name": "validation_suite",
+          "member_object_ids": [
+            "semantic:m14-5-1",
+            "semantic:m14-5-2",
+            "semantic:m14-5-3"
+          ]
+        }
+      ]
+    }
+  },
+  "format": {
+    "format_version": 1,
+    "name": "doom-map-designer"
+  },
+  "imports": [
+    {
+      "decisions": {
+        "objects": [
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 160.0,
+            "semantic_id": "semantic:m14-5-1",
+            "thickness": 16.0
+          },
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 160.0,
+            "semantic_id": "semantic:m14-5-2",
+            "thickness": 16.0
+          },
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 160.0,
+            "semantic_id": "semantic:m14-5-3",
+            "thickness": 16.0
+          }
+        ],
+        "requires_user_review": false,
+        "safe_auto_accept": true
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-5-1",
+      "provenance": {
+        "source_identity": "c:\\users\\gabri\\documents\\dmd\\doommapdesigner\\examples\\svg\\dmd_m14_5_hollow_validation.svg"
+      },
+      "semantic_object_ids": [
+        "semantic:m14-5-1",
+        "semantic:m14-5-2",
+        "semantic:m14-5-3"
+      ],
+      "source_id": "source:m14-5-1",
+      "state": "RESOLVED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "materials": {
+    "libraries": [],
+    "references": {}
+  },
+  "physical_world": {
+    "extensions": {},
+    "objects": [
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -736.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                96.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -288.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                128.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -144.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -736.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                96.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -288.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -736.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                96.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -112.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -736.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                272.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -288.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:m14-5-1",
+        "import_session_id": "import:m14-5-1",
+        "kind": "BRUSH_GROUP",
+        "name": "Corridor",
+        "properties": {
+          "authoring_revision": 4,
+          "base_z": 0.0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:m14-5-1:0",
+            "brush:physical:generated:semantic:m14-5-1:1",
+            "brush:physical:generated:semantic:m14-5-1:2",
+            "brush:physical:generated:semantic:m14-5-1:3"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:m14-5-1",
+          "source_id": "source:m14-5-1",
+          "source_object_id": "connector",
+          "structural_rebuild_unit_id": "rebuild:semantic:m14-5-1"
+        },
+        "semantic_object_id": "semantic:m14-5-1"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -1008.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -368.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                128.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -144.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -1008.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -368.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -1008.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -32.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -1008.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                352.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -368.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -752.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -128.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                736.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -752.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                256.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -352.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                992.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -1008.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -352.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:m14-5-2",
+        "import_session_id": "import:m14-5-1",
+        "kind": "BRUSH_GROUP",
+        "name": "Room A",
+        "properties": {
+          "authoring_revision": 2,
+          "base_z": 0.0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:m14-5-2:0",
+            "brush:physical:generated:semantic:m14-5-2:1",
+            "brush:physical:generated:semantic:m14-5-2:2",
+            "brush:physical:generated:semantic:m14-5-2:3",
+            "brush:physical:generated:semantic:m14-5-2:4",
+            "brush:physical:generated:semantic:m14-5-2:5",
+            "brush:physical:generated:semantic:m14-5-2:6"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:m14-5-2",
+          "source_id": "source:m14-5-1",
+          "source_object_id": "room_a",
+          "structural_rebuild_unit_id": "rebuild:semantic:m14-5-2"
+        },
+        "semantic_object_id": "semantic:m14-5-2"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                64.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -384.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                128.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -144.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                64.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -384.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                64.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -32.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                64.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                368.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -384.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                64.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -80.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -368.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                320.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -128.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                320.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -336.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                256.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -368.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:m14-5-3",
+        "import_session_id": "import:m14-5-1",
+        "kind": "BRUSH_GROUP",
+        "name": "Room B",
+        "properties": {
+          "authoring_revision": 3,
+          "base_z": 0.0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:m14-5-3:0",
+            "brush:physical:generated:semantic:m14-5-3:1",
+            "brush:physical:generated:semantic:m14-5-3:2",
+            "brush:physical:generated:semantic:m14-5-3:3",
+            "brush:physical:generated:semantic:m14-5-3:4",
+            "brush:physical:generated:semantic:m14-5-3:5",
+            "brush:physical:generated:semantic:m14-5-3:6"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:m14-5-3",
+          "source_id": "source:m14-5-1",
+          "source_object_id": "room_b",
+          "structural_rebuild_unit_id": "rebuild:semantic:m14-5-3"
+        },
+        "semantic_object_id": "semantic:m14-5-3"
+      }
+    ],
+    "openings": [
+      {
+        "candidate_id": "candidate:Corridor->Room A",
+        "height": 128.0,
+        "id": "plan:candidate:Corridor->Room A",
+        "source": "Corridor",
+        "source_semantic_id": "semantic:m14-5-1",
+        "target": "Room A",
+        "target_semantic_id": "semantic:m14-5-2",
+        "type": "PASSAGE",
+        "width": 128.0
+      },
+      {
+        "candidate_id": "candidate:Corridor->Room B",
+        "height": 128.0,
+        "id": "plan:candidate:Corridor->Room B",
+        "source": "Corridor",
+        "source_semantic_id": "semantic:m14-5-1",
+        "target": "Room B",
+        "target_semantic_id": "semantic:m14-5-3",
+        "type": "PASSAGE",
+        "width": 128.0
+      }
+    ]
+  },
+  "project": {
+    "created_with": "0.2.0",
+    "id": "project:a5af90d6-a844-400d-82e4-6b3c4ec937f8",
+    "name": "M14.5 SVG Hollow Validation",
+    "target_engine": "idTech4/Doom3",
+    "units": "doom_units"
+  },
+  "semantic_world": {
+    "objects": [
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            112.0,
+            336.0
+          ],
+          [
+            272.0,
+            336.0
+          ],
+          [
+            272.0,
+            736.0
+          ],
+          [
+            112.0,
+            736.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:m14-5-1"
+        ],
+        "height": 128,
+        "id": "semantic:m14-5-1",
+        "kind": "CORRIDOR",
+        "name": "Corridor",
+        "properties": {
+          "authoring_last_operation": "CHANGE_HEIGHT",
+          "authoring_locked": true,
+          "authoring_revision": 4,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "geometry_closed": true,
+          "geometry_revision": 4,
+          "import_session_id": "import:m14-5-1",
+          "physical_revision": 4,
+          "semantic_resolved": true,
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "user_overrides": {
+            "height": true,
+            "kind": true
+          }
+        },
+        "source_id": "source:m14-5-1",
+        "source_object_id": "connector",
+        "thickness": 16.0
+      },
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            32.0,
+            752.0
+          ],
+          [
+            352.0,
+            752.0
+          ],
+          [
+            352.0,
+            992.0
+          ],
+          [
+            32.0,
+            992.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:m14-5-2"
+        ],
+        "height": 128,
+        "id": "semantic:m14-5-2",
+        "kind": "ROOM",
+        "name": "Room A",
+        "properties": {
+          "authoring_last_operation": "CHANGE_HEIGHT",
+          "authoring_locked": true,
+          "authoring_revision": 2,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "geometry_closed": true,
+          "geometry_revision": 2,
+          "import_session_id": "import:m14-5-1",
+          "physical_revision": 2,
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "user_overrides": {
+            "height": true
+          }
+        },
+        "source_id": "source:m14-5-1",
+        "source_object_id": "room_a",
+        "thickness": 16.0
+      },
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            32.0,
+            80.0
+          ],
+          [
+            368.0,
+            80.0
+          ],
+          [
+            368.0,
+            320.0
+          ],
+          [
+            32.0,
+            320.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:m14-5-3"
+        ],
+        "height": 128,
+        "id": "semantic:m14-5-3",
+        "kind": "ROOM",
+        "name": "Room B",
+        "properties": {
+          "authoring_last_operation": "RESIZE",
+          "authoring_locked": true,
+          "authoring_revision": 3,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "geometry_closed": true,
+          "geometry_last_operation": "RESIZE",
+          "geometry_modified_in_dmd": true,
+          "geometry_revision": 3,
+          "import_session_id": "import:m14-5-1",
+          "physical_revision": 3,
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "source_geometry_identity": "sha256:2b4eacba12740a8308fe1bad1d878d560fd907b3e077d4a5b007766c0bb43637",
+          "transform_height": 240.0,
+          "transform_width": 336.0,
+          "user_overrides": {
+            "height": true
+          }
+        },
+        "source_id": "source:m14-5-1",
+        "source_object_id": "room_b",
+        "thickness": 16.0
+      }
+    ],
+    "relationships": [
+      {
+        "id": "candidate:connector->room_a",
+        "kind": "OPENING_BOUNDARY",
+        "relationship": "TOUCHING",
+        "source_id": "semantic:m14-5-1",
+        "source_name": "connector",
+        "target_id": "semantic:m14-5-2",
+        "target_name": "room_a"
+      },
+      {
+        "id": "candidate:connector->room_b",
+        "kind": "OPENING_BOUNDARY",
+        "relationship": "TOUCHING",
+        "source_id": "semantic:m14-5-1",
+        "source_name": "connector",
+        "target_id": "semantic:m14-5-3",
+        "target_name": "room_b"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "content_hash": "sha256:d82e7be879e6053bd545c15ac26bcdb864df8a0c6e18e0f1653534cf859d4fa1",
+      "filename": "dmd_m14_5_hollow_validation.svg",
+      "id": "source:m14-5-1",
+      "metadata": {
+        "source_identity": "c:\\users\\gabri\\documents\\dmd\\doommapdesigner\\examples\\svg\\dmd_m14_5_hollow_validation.svg"
+      },
+      "path": "../svg/dmd_m14_5_hollow_validation.svg",
+      "source_type": "SVG"
+    }
+  ]
+}

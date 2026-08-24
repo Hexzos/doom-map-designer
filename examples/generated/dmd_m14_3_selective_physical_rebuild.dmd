@@ -1,0 +1,1639 @@
+{
+  "authoring_profile": {
+    "name": "doom3_default"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "project_xy": "X_RIGHT_Y_FORWARD",
+    "source_xy": "SVG_X_RIGHT_Y_DOWN",
+    "units_per_doom_unit": 1.0,
+    "up_axis": "Z"
+  },
+  "decks": [
+    {
+      "base_z": 0,
+      "id": "deck_1",
+      "index": 0,
+      "kind": "DECK",
+      "name": "Deck 1"
+    },
+    {
+      "base_z": 256,
+      "id": "deck_2",
+      "index": 1,
+      "kind": "DECK",
+      "name": "Deck 2"
+    }
+  ],
+  "editor_state": {},
+  "extensions": {
+    "org.doom-map-designer.locations-v1": {
+      "locations": [
+        {
+          "display_name": "Maintenance Corridor",
+          "id": "location:maintenance",
+          "internal_name": "maintenance",
+          "member_object_ids": [
+            "semantic:corridor-a",
+            "semantic:room-b"
+          ]
+        }
+      ]
+    }
+  },
+  "format": {
+    "format_version": 1,
+    "name": "doom-map-designer"
+  },
+  "imports": [
+    {
+      "decisions": {
+        "deck_assignment": "reviewed"
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-3",
+      "provenance": {
+        "source_identity": "m14-3-reference"
+      },
+      "semantic_object_ids": [
+        "semantic:corridor-a",
+        "semantic:room-a",
+        "semantic:room-b",
+        "semantic:room-c",
+        "semantic:solid-a"
+      ],
+      "source_id": "source:m14-3",
+      "state": "RESOLVED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "materials": {
+    "libraries": [],
+    "references": {}
+  },
+  "physical_world": {
+    "extensions": {},
+    "objects": [
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -8
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                40.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -360.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -120.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                184.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                160.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -168.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                40.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -360.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -120.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                184.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                40.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -282.84271247461896
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -48.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                101.82337649086284
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -360.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                169.7056274847714
+              ],
+              [
+                -1.0,
+                0.0,
+                0,
+                352.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                282.84271247461896
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -120.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                214.96046148071042
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                112.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -169.70562748477138
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                184.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -101.82337649086284
+              ],
+              [
+                1.0,
+                0.0,
+                0,
+                -192.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -214.96046148071042
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:corridor-a",
+        "import_session_id": "import:m14-3",
+        "kind": "BRUSH_GROUP",
+        "name": "Corridor_A",
+        "properties": {
+          "authoring_revision": 1,
+          "base_z": 0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:corridor-a:0",
+            "brush:physical:generated:semantic:corridor-a:1",
+            "brush:physical:generated:semantic:corridor-a:2",
+            "brush:physical:generated:semantic:corridor-a:3",
+            "brush:physical:generated:semantic:corridor-a:4",
+            "brush:physical:generated:semantic:corridor-a:5"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:corridor-a",
+          "source_id": "source:m14-3",
+          "source_object_id": "Corridor_A",
+          "structural_rebuild_unit_id": "rebuild:semantic:corridor-a"
+        },
+        "semantic_object_id": "semantic:corridor-a"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                160.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -176.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -135.7645019878171
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -0.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                22.627416997969533
+              ],
+              [
+                -1.0,
+                0.0,
+                0,
+                192.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                135.7645019878171
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                113.13708498984758
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                160.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -22.62741699796952
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -113.1370849898476
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:room-a",
+        "import_session_id": "import:m14-3",
+        "kind": "BRUSH_GROUP",
+        "name": "Room_A",
+        "properties": {
+          "authoring_revision": 1,
+          "base_z": 0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:room-a:0",
+            "brush:physical:generated:semantic:room-a:1",
+            "brush:physical:generated:semantic:room-a:2",
+            "brush:physical:generated:semantic:room-a:3",
+            "brush:physical:generated:semantic:room-a:4",
+            "brush:physical:generated:semantic:room-a:5"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:room-a",
+          "source_id": "source:m14-3",
+          "source_object_id": "Room_A",
+          "structural_rebuild_unit_id": "rebuild:semantic:room-a"
+        },
+        "semantic_object_id": "semantic:room-a"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -4
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -4.0
+              ],
+              [
+                0.7071067811865479,
+                -0.7071067811865471,
+                0,
+                -399.97979746446686
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -580.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -164.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                364.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                160.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -164.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -4.0
+              ],
+              [
+                0.7071067811865479,
+                -0.7071067811865471,
+                0,
+                -399.97979746446686
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -580.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -164.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                364.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -4.0
+              ],
+              [
+                0.9238795325112831,
+                0.38268343236509883,
+                0,
+                -517.3725382063185
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                260.2152954766495
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.7071067811865479,
+                -0.7071067811865471,
+                0,
+                -399.97979746446686
+              ],
+              [
+                0.3826834323650943,
+                0.923879532511285,
+                0,
+                -235.20772956247487
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                395.9797974644666
+              ],
+              [
+                -0.9238795325112831,
+                -0.38268343236509883,
+                0,
+                517.3725382063185
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -580.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                294.15642097360376
+              ],
+              [
+                -1.0,
+                0.0,
+                0,
+                576.0
+              ],
+              [
+                -0.3826834323650943,
+                -0.923879532511285,
+                0,
+                235.20772956247484
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -164.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                373.35238046649704
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                160.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -294.15642097360376
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                364.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -260.2152954766495
+              ],
+              [
+                1.0,
+                0.0,
+                0,
+                -368.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -373.3523804664971
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:room-b",
+        "import_session_id": "import:m14-3",
+        "kind": "BRUSH_GROUP",
+        "name": "Room_B",
+        "properties": {
+          "authoring_revision": 2,
+          "base_z": 0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:room-b:0",
+            "brush:physical:generated:semantic:room-b:1",
+            "brush:physical:generated:semantic:room-b:2",
+            "brush:physical:generated:semantic:room-b:3",
+            "brush:physical:generated:semantic:room-b:4",
+            "brush:physical:generated:semantic:room-b:5",
+            "brush:physical:generated:semantic:room-b:6"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:room-b",
+          "source_id": "source:m14-3",
+          "source_object_id": "Room_B",
+          "structural_rebuild_unit_id": "rebuild:semantic:room-b"
+        },
+        "semantic_object_id": "semantic:room-b"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                240
+              ],
+              [
+                0,
+                0,
+                1,
+                -256
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                416.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -432.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                256
+              ],
+              [
+                0,
+                0,
+                1,
+                -416.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                -16.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -135.7645019878171
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -0.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                256
+              ],
+              [
+                0,
+                0,
+                1,
+                -416.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0,
+                -208.0
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                0,
+                22.627416997969533
+              ],
+              [
+                -1.0,
+                0.0,
+                0,
+                192.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                135.7645019878171
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                256
+              ],
+              [
+                0,
+                0,
+                1,
+                -416.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -176.0
+              ],
+              [
+                -0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                113.13708498984758
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                160.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -22.62741699796952
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                256
+              ],
+              [
+                0,
+                0,
+                1,
+                -416.0
+              ],
+              [
+                -1.0,
+                -0.0,
+                0,
+                -16.0
+              ],
+              [
+                0.7071067811865475,
+                -0.7071067811865475,
+                0,
+                -0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -113.1370849898476
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:room-c",
+        "import_session_id": "import:m14-3",
+        "kind": "BRUSH_GROUP",
+        "name": "Room_C",
+        "properties": {
+          "authoring_revision": 1,
+          "base_z": 256,
+          "brush_ids": [
+            "brush:physical:generated:semantic:room-c:0",
+            "brush:physical:generated:semantic:room-c:1",
+            "brush:physical:generated:semantic:room-c:2",
+            "brush:physical:generated:semantic:room-c:3",
+            "brush:physical:generated:semantic:room-c:4",
+            "brush:physical:generated:semantic:room-c:5"
+          ],
+          "construction": "HOLLOW",
+          "deck_id": "deck_2",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:room-c",
+          "source_id": "source:m14-3",
+          "source_object_id": "Room_C",
+          "structural_rebuild_unit_id": "rebuild:semantic:room-c"
+        },
+        "semantic_object_id": "semantic:room-c"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -128
+              ],
+              [
+                0.0,
+                -1.0,
+                0,
+                208.0
+              ],
+              [
+                1.0,
+                0.0,
+                0,
+                -128.0
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -272.0
+              ],
+              [
+                -1.0,
+                0.0,
+                0,
+                64.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:generated:semantic:solid-a",
+        "import_session_id": "import:m14-3",
+        "kind": "BRUSH_GROUP",
+        "name": "Solid_A",
+        "properties": {
+          "authoring_revision": 1,
+          "base_z": 0,
+          "brush_ids": [
+            "brush:physical:generated:semantic:solid-a:0"
+          ],
+          "construction": "SOLID",
+          "deck_id": "deck_1",
+          "generator": "M14.3_EXISTING_BACKEND",
+          "provenance": "GENERATED_PHYSICAL",
+          "semantic_source_id": "semantic:solid-a",
+          "source_id": "source:m14-3",
+          "source_object_id": "Solid_A",
+          "structural_rebuild_unit_id": "rebuild:semantic:solid-a"
+        },
+        "semantic_object_id": "semantic:solid-a"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                -32
+              ],
+              [
+                0,
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                -32
+              ],
+              [
+                -1,
+                0,
+                0,
+                704
+              ],
+              [
+                1,
+                0,
+                0,
+                -736
+              ]
+            ]
+          }
+        ],
+        "id": "physical:manual-unrelated",
+        "import_session_id": null,
+        "kind": "BRUSH_GROUP",
+        "name": "Manual Unrelated",
+        "properties": {
+          "provenance": "MANUAL_PHYSICAL"
+        },
+        "semantic_object_id": null
+      }
+    ],
+    "openings": []
+  },
+  "project": {
+    "created_with": "0.1.0",
+    "id": "project:m14-3-reference",
+    "name": "DMD M14.3 Selective Physical Rebuild",
+    "target_engine": "idTech4/Doom3",
+    "units": "doom_units"
+  },
+  "semantic_world": {
+    "objects": [
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            192,
+            48
+          ],
+          [
+            352,
+            48
+          ],
+          [
+            352,
+            112
+          ],
+          [
+            192,
+            112
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:corridor-a"
+        ],
+        "height": 160,
+        "id": "semantic:corridor-a",
+        "kind": "CORRIDOR",
+        "name": "Corridor_A",
+        "properties": {
+          "authoring_locked": true,
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "physical_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:corridor-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Corridor_A",
+        "thickness": 8
+      },
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:room-a"
+        ],
+        "height": 160,
+        "id": "semantic:room-a",
+        "kind": "ROOM",
+        "name": "Room_A",
+        "properties": {
+          "authoring_locked": true,
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "physical_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_A",
+        "thickness": 16
+      },
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            368,
+            0
+          ],
+          [
+            560,
+            0
+          ],
+          [
+            576,
+            16
+          ],
+          [
+            576,
+            160
+          ],
+          [
+            368,
+            160
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:room-b"
+        ],
+        "height": 160,
+        "id": "semantic:room-b",
+        "kind": "ROOM",
+        "name": "Room_B",
+        "properties": {
+          "authoring_last_operation": "MOVE",
+          "authoring_locked": true,
+          "authoring_revision": 2,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "MOVE",
+          "geometry_modified_in_dmd": true,
+          "geometry_origin": "DMD",
+          "geometry_revision": 2,
+          "physical_revision": 2,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-b"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_B",
+        "thickness": 4
+      },
+      {
+        "base_z": 256,
+        "construction": "HOLLOW",
+        "deck_id": "deck_2",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:room-c"
+        ],
+        "height": 160,
+        "id": "semantic:room-c",
+        "kind": "ROOM",
+        "name": "Room_C",
+        "properties": {
+          "authoring_locked": true,
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "physical_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-c"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_C",
+        "thickness": 16
+      },
+      {
+        "base_z": 0,
+        "construction": "SOLID",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            64,
+            208
+          ],
+          [
+            128,
+            208
+          ],
+          [
+            128,
+            272
+          ],
+          [
+            64,
+            272
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:generated:semantic:solid-a"
+        ],
+        "height": 128,
+        "id": "semantic:solid-a",
+        "kind": "STRUCTURAL_SOLID",
+        "name": "Solid_A",
+        "properties": {
+          "authoring_locked": true,
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "physical_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:solid-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Solid_A",
+        "thickness": 8
+      }
+    ],
+    "relationships": [
+      {
+        "id": "relationship:room-b-corridor",
+        "kind": "OPENING_BOUNDARY",
+        "source_id": "semantic:room-b",
+        "target_id": "semantic:corridor-a"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "content_hash": "sha256:m14-3",
+      "filename": "m14_3_reference.svg",
+      "id": "source:m14-3",
+      "metadata": {
+        "source_identity": "m14-3-reference"
+      },
+      "path": "../sources/m14_3_reference.svg",
+      "source_type": "SVG"
+    }
+  ]
+}

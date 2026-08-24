@@ -1,0 +1,1232 @@
+{
+  "authoring_profile": {
+    "name": "doom3_default"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "project_xy": "X_RIGHT_Y_FORWARD",
+    "source_xy": "SVG_X_RIGHT_Y_DOWN",
+    "units_per_doom_unit": 1.0,
+    "up_axis": "Z"
+  },
+  "decks": [
+    {
+      "display_order": null,
+      "id": "deck_1",
+      "kind": "REGION",
+      "name": "Deck 1",
+      "reference_z": null
+    }
+  ],
+  "editor_state": {},
+  "extensions": {
+    "org.doom-map-designer.reference": {
+      "purpose": "format-v1"
+    }
+  },
+  "format": {
+    "format_version": 1,
+    "name": "doom-map-designer"
+  },
+  "imports": [
+    {
+      "decisions": {
+        "objects": [
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 160.0,
+            "semantic_id": "semantic:m12-001",
+            "thickness": 16.0
+          },
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 160.0,
+            "semantic_id": "semantic:m12-002",
+            "thickness": 16.0
+          },
+          {
+            "base_z": 0.0,
+            "construction": "HOLLOW",
+            "deck_id": "deck_1",
+            "height": 192.0,
+            "semantic_id": "semantic:m12-003",
+            "thickness": 16.0
+          },
+          {
+            "base_z": 0.0,
+            "construction": "SOLID",
+            "deck_id": "deck_1",
+            "height": 64.0,
+            "semantic_id": "semantic:m12-004",
+            "thickness": 16
+          }
+        ],
+        "requires_user_review": false,
+        "safe_auto_accept": true
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [
+        "physical:m12-001:semantic:m12-001",
+        "physical:m12-001:semantic:m12-002",
+        "physical:m12-001:semantic:m12-003",
+        "physical:m12-001:semantic:m12-004"
+      ],
+      "id": "import:m12-001",
+      "provenance": {
+        "source_identity": "example:dmd_beta_reference.svg"
+      },
+      "semantic_object_ids": [
+        "semantic:m12-001",
+        "semantic:m12-002",
+        "semantic:m12-003",
+        "semantic:m12-004"
+      ],
+      "source_id": "source:m12-001",
+      "state": "COMMITTED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "materials": {
+    "libraries": [
+      {
+        "id": "doom3-base",
+        "kind": "idtech4-materials"
+      }
+    ],
+    "references": {}
+  },
+  "physical_world": {
+    "extensions": {},
+    "objects": [
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -560.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                560.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -944.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                160.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -176.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -560.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                560.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -944.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                336.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -352.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                560.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -944.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                544.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -560.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                560.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -944.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:m12-001:semantic:m12-001",
+        "import_session_id": "import:m12-001",
+        "kind": "BRUSH_GROUP",
+        "name": "Beta Corridor",
+        "properties": {
+          "construction": "HOLLOW",
+          "material": "_emptyname"
+        },
+        "semantic_object_id": "semantic:m12-001"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -560.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                160.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -176.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -560.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                16.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -32.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -384.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                544.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -560.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                512.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                544.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -560.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                128.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                384.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -512.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                544.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -560.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -192.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -544.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -160.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                704.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                32.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -544.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:m12-001:semantic:m12-002",
+        "import_session_id": "import:m12-001",
+        "kind": "BRUSH_GROUP",
+        "name": "Beta Room A",
+        "properties": {
+          "construction": "HOLLOW",
+          "material": "_emptyname"
+        },
+        "semantic_object_id": "semantic:m12-002"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                -16.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -0.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                944.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -1360.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                192.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -208.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                944.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -1360.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -384.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                944.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -960.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                512.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                944.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -960.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                128.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                384.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -512.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                944.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -960.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                1344.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -1360.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                176.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -192.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                960.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -1344.0
+              ]
+            ]
+          },
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -192.0
+              ],
+              [
+                0,
+                -1,
+                0,
+                704.0
+              ],
+              [
+                0,
+                1,
+                0,
+                -720.0
+              ],
+              [
+                -1,
+                0,
+                0,
+                960.0
+              ],
+              [
+                1,
+                0,
+                0,
+                -1344.0
+              ]
+            ]
+          }
+        ],
+        "id": "physical:m12-001:semantic:m12-003",
+        "import_session_id": "import:m12-001",
+        "kind": "BRUSH_GROUP",
+        "name": "Beta Room B",
+        "properties": {
+          "construction": "HOLLOW",
+          "material": "_emptyname"
+        },
+        "semantic_object_id": "semantic:m12-003"
+      },
+      {
+        "brushes": [
+          {
+            "material": "_emptyname",
+            "planes": [
+              [
+                0,
+                0,
+                -1,
+                0.0
+              ],
+              [
+                0,
+                0,
+                1,
+                -64.0
+              ],
+              [
+                -0.4472135954999579,
+                -0.8944271909999159,
+                0,
+                572.4334022399462
+              ],
+              [
+                0.3511234415883917,
+                -0.9363291775690445,
+                0,
+                -370.78635431734165
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0,
+                -995.6063479106588
+              ],
+              [
+                0.0,
+                1.0,
+                0,
+                -160.0
+              ],
+              [
+                -0.8944271909999159,
+                0.4472135954999579,
+                0,
+                930.2042786399124
+              ]
+            ]
+          }
+        ],
+        "id": "physical:m12-001:semantic:m12-004",
+        "import_session_id": "import:m12-001",
+        "kind": "BRUSH_GROUP",
+        "name": "Beta Structural Solid",
+        "properties": {
+          "construction": "SOLID",
+          "material": "_emptyname"
+        },
+        "semantic_object_id": "semantic:m12-004"
+      }
+    ],
+    "openings": [
+      {
+        "height": 128.0,
+        "id": "plan:plan:candidate:Beta Corridor->Beta Room A",
+        "import_session_id": "import:m12-001",
+        "source": "Beta Corridor",
+        "target": "Beta Room A",
+        "type": "PASSAGE",
+        "width": 128.0
+      },
+      {
+        "height": 128.0,
+        "id": "plan:plan:candidate:Beta Corridor->Beta Room B",
+        "import_session_id": "import:m12-001",
+        "source": "Beta Corridor",
+        "target": "Beta Room B",
+        "type": "PASSAGE",
+        "width": 128.0
+      }
+    ]
+  },
+  "project": {
+    "created_with": "0.1.0",
+    "id": "project:m12-reference",
+    "name": "DMD M12 Native Project Reference",
+    "target_engine": "idTech4/Doom3",
+    "units": "doom_units"
+  },
+  "semantic_world": {
+    "objects": [
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            560.0,
+            352.0
+          ],
+          [
+            944.0,
+            352.0
+          ],
+          [
+            944.0,
+            544.0
+          ],
+          [
+            560.0,
+            544.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:m12-001:semantic:m12-001"
+        ],
+        "height": 160.0,
+        "id": "semantic:m12-001",
+        "kind": "CORRIDOR",
+        "name": "Beta Corridor",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m12-001",
+        "source_object_id": "beta_corridor",
+        "thickness": 16.0
+      },
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            32.0,
+            192.0
+          ],
+          [
+            544.0,
+            192.0
+          ],
+          [
+            544.0,
+            704.0
+          ],
+          [
+            32.0,
+            704.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:m12-001:semantic:m12-002"
+        ],
+        "height": 160.0,
+        "id": "semantic:m12-002",
+        "kind": "ROOM",
+        "name": "Beta Room A",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m12-001",
+        "source_object_id": "beta_room_a",
+        "thickness": 16.0
+      },
+      {
+        "base_z": 0.0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            960.0,
+            192.0
+          ],
+          [
+            1344.0,
+            192.0
+          ],
+          [
+            1344.0,
+            704.0
+          ],
+          [
+            960.0,
+            704.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:m12-001:semantic:m12-003"
+        ],
+        "height": 192.0,
+        "id": "semantic:m12-003",
+        "kind": "ROOM",
+        "name": "Beta Room B",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m12-001",
+        "source_object_id": "beta_room_b",
+        "thickness": 16.0
+      },
+      {
+        "base_z": 0.0,
+        "construction": "SOLID",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            1088.0,
+            96.0
+          ],
+          [
+            1184.0,
+            48.0
+          ],
+          [
+            1312.0,
+            96.0
+          ],
+          [
+            1248.0,
+            160.0
+          ],
+          [
+            1120.0,
+            160.0
+          ]
+        ],
+        "generated_object_ids": [
+          "physical:m12-001:semantic:m12-004"
+        ],
+        "height": 64.0,
+        "id": "semantic:m12-004",
+        "kind": "STRUCTURAL_SOLID",
+        "name": "Beta Structural Solid",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m12-001",
+        "source_object_id": "beta_solid",
+        "thickness": 16
+      }
+    ],
+    "relationships": []
+  },
+  "sources": [
+    {
+      "content_hash": "sha256:4cfedc8e70080440cedb444c4fc42e4849e9a67b31f571c38c5d8560c94c4991",
+      "filename": "dmd_beta_reference.svg",
+      "id": "source:m12-001",
+      "metadata": {
+        "source_identity": "example:dmd_beta_reference.svg"
+      },
+      "path": "../svg/dmd_beta_reference.svg",
+      "source_type": "SVG"
+    }
+  ]
+}

@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.2.0-beta - 2026-08-24
+
+### Native Projects and GUI
+
+- Added the deterministic `.dmd` V1 project format with Sources, Semantic World,
+  Physical World, import sessions, provenance, extensions, and multi-Deck state.
+- Added the PySide6 editor shell, SVG/Assembly/Brush workspaces, project and
+  diagnostic panels, undo/redo, grid foundations, autosave, and recovery.
+- Added the reproducible Windows one-folder packaging checkpoint.
+
+### SVG authoring and Assembly
+
+- Added production SVG import into persistent semantic objects, controlled
+  geometry editing, semantic/Deck/construction controls, revisions, selective
+  locks, Location Zones, and non-mutating Assembly preview.
+- Added Brush and structural safety diagnostics with explicit readiness states.
+
+### Physical World and persistence
+
+- Added transactional physical generation, direct-dependency selective rebuild,
+  and preservation of unrelated geometry.
+- Added the Brush Workspace and distinct `GENERATED_PHYSICAL`,
+  `GENERATED_MODIFIED`, and `MANUAL_PHYSICAL` provenance behavior.
+- Added deterministic save/reopen and MAP export from the persisted Physical World.
+
+### Engine validation
+
+- Validated the generic SVG → HOLLOW → `.dmd` → MAP reference through DoomEdit
+  and `dmap`: 18 world brushes, 3 entities, 46 planes, generated `.proc` and
+  `.cm`, collision output, and no leak, degenerate-brush, or fatal geometry error.
+- Recorded `node without a volume` as a non-fatal observation for the open
+  validation fixture.
+
 ## 0.1.0-beta - 2026-08-21
 
 - Added M9 deterministic opening discovery, validation, and transactional

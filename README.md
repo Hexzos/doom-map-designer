@@ -1,4 +1,4 @@
-# Doom Map Designer
+# Doom Map Designer — Beta 0.2.0
 
 Doom Map Designer (DMD) is an open-source level-design and blockout tool
 initially focused on Doom 3, id Tech 4, DoomEdit, and dhewm3.
@@ -11,36 +11,73 @@ refined in DoomEdit or another compatible id Tech 4 editor.
 
 DMD is a companion to DoomEdit, not a replacement for it.
 
-Current milestone: **Beta 0.1.0**. M9-M11 add planned architectural openings,
-a production SVG semantic importer, and the deterministic end-to-end
-SVG-to-brush pipeline. The Beta reference converts SVG-authored Rooms,
-Corridors, and a structural Solid into editable Doom 3 world brushes, including
-approved physical passages, and has passed DoomEdit/`dmap` validation.
-See the [Beta architecture summary](docs/beta_0_1_architecture_summary.md) and
-[Beta 0.1.0 release notes](docs/releases/beta-0.1.0.md). Historical Alpha notes,
-including [Alpha 0.0.3](docs/releases/alpha-0.0.3.md), remain available.
+Current milestone: **Beta 0.2.0**. This release is the first validated native
+authoring pipeline: DMD imports an external SVG, preserves semantic Rooms and
+Corridors in a `.dmd` project, configures Deck and HOLLOW/SOLID construction,
+derives an Assembly preview, explicitly commits safe physical brushes, supports
+selective rebuild and Brush Workspace edits, and exports a Doom 3 `.map`.
+The reference passed DoomEdit and `dmap` with BSP and collision output.
+See the [Beta 0.2 architecture summary](docs/beta_0_2_architecture_summary.md)
+and [Beta 0.2.0 release notes](docs/releases/beta-0.2.0.md).
 
 ## Workflow
 
 ```text
-2D Vector Layout
-        ↓
-Doom Map Designer
-        ↓
-2D Geometry Interpretation
-        ↓
-Z-Axis Extrusion
-        ↓
-3D Structural Geometry
-        ↓
-id Tech 4 Brushes
-        ↓
-Doom 3 .map
-        ↓
-DoomEdit / compatible editor
-        ↓
-Detailed Level Design
+Import SVG
+    ↓
+Review semantics and assign Deck
+    ↓
+Configure HOLLOW / SOLID
+    ↓
+Assembly Preview
+    ↓
+Generate Physical
+    ↓
+Brush Workspace
+    ↓
+Save native .dmd
+    ↓
+Export Doom 3 .map
+    ↓
+DoomEdit / Doom 3
 ```
+
+## Available now
+
+- native deterministic `.dmd` projects with Semantic and Physical Worlds;
+- PySide6 desktop GUI, workspaces, Project Tree, Inspector, Problems, Output,
+  History, Undo/Redo, autosave, and recovery;
+- production SVG import and controlled vector authoring;
+- semantic types, Deck assignment, HOLLOW/SOLID construction, and Assembly Preview;
+- geometry, Brush, and structural safety with locks and revisions;
+- explicit physical commit, selective rebuild, and provenance-aware preservation;
+- Brush Workspace editing for generated and manual physical geometry;
+- Location Zones as project-domain organization;
+- Doom 3 MAP export validated through DoomEdit/`dmap`.
+
+## Beta limitations and roadmap
+
+Materials and surface mapping, production 3D editing, OBJ import, MAP import,
+procedural generation, automatic visportals, and complete gameplay tooling are
+not implemented. Location Zones do not yet provide Doom 3 `info_location`/HUD
+integration. These are planned capabilities, not Beta 0.2.0 features. See the
+[roadmap](docs/DMD_Roadmap.md); the next milestone is M15 — Materials & Surface
+Mapping.
+
+## Desktop GUI
+
+The M13 editor foundation uses PySide6 and Qt Widgets around the native `.dmd`
+project model. Install the project dependencies and launch it with:
+
+```powershell
+python -m dmd.gui
+```
+
+The initial GUI provides native New/Open/Save/Save As, dockable Project and
+Inspector panels, SVG/Assembly/Brush/3D workspace shells, shared selection,
+Undo/Redo, grid/snapping foundations, and safe autosave recovery. See
+[M13 GUI Foundation](docs/m13_gui_foundation.md). Backend modules such as
+`dmd.project` remain independent from Qt initialization.
 
 The goal is to let designers concentrate first on layout, scale, navigation,
 connectivity, spatial organization, and vertical relationships instead of
@@ -296,8 +333,9 @@ planned model distinguishes hollow spaces, solid volumes, and open wall paths:
     └── Wall Geometry
 ```
 
-Solid-volume extrusion and generic SVG topology interpretation are not yet
-implemented.
+Solid-volume extrusion and production SVG topology interpretation are
+implemented for supported validated profiles; ambiguous or unsupported input
+remains reviewable or blocked rather than being guessed aggressively.
 
 A closed valid shape may eventually represent an extrudable area, but DMD must
 first determine whether the intended operation is Hollow, Solid, or something
@@ -341,10 +379,9 @@ popup for every field.
 
 ## Grid and Convexity
 
-The current design default is a 16-Doom-unit grid. Generated structural
-geometry is intended to snap to the project grid so subsequent DoomEdit work is
-predictable. The default exists as shared configuration, but user-configurable
-grid handling and SVG snapping are not implemented yet.
+The current design default is a 16-Doom-unit grid. The GUI provides controlled
+grid and snapping foundations so generated and edited structural geometry stays
+predictable for subsequent DoomEdit work.
 
 id Tech 4 brushes are convex. Arbitrary concave footprints will therefore need
 future decomposition:
@@ -462,13 +499,13 @@ Curved Geometry
     ↓
 Validation
     ↓
-Leak Detection Assistance
+    Leak Detection Assistance
     ↓
-Desktop UI
+    Materials and production 3D workflows
 ```
 
-Some base models near the beginning of this sequence already exist, but their
-full editing and import workflows do not.
+The authoring stages through the desktop UI are available in Beta 0.2.0. Later
+materials, asset import, generation, and production 3D stages remain planned.
 
 DMD includes a parametric boundary foundation and supports chamfer/polygonal
 bevel operations on compatible `Footprint2D` corners. DMD can preserve
@@ -488,6 +525,21 @@ which are adaptively evaluated into editable Doom 3 brush geometry.
 
 DMD can detect and safely repair selected small topology gaps while preserving
 larger or explicitly intentional openings for review.
+
+## Windows executable
+
+M13.6 provides a reproducible, one-folder Windows build based on the official
+PySide6 deployment tool and pinned Nuitka 4.1.1. From a prepared development
+environment, build the final native GUI application with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_windows.py --mode gui --clean
+```
+
+The expected executable is `dist/windows/DMD.dist/DMD.exe`. Build and
+distribution directories are local artifacts and are not committed. See
+`docs/m13_6_windows_executable.md` for prerequisites, diagnostic builds,
+automated checks, and the native-GUI manual validation checklist.
 
 Leak detection is planned as assistance, not as a guarantee that generated
 maps are leak-free. Future validation may identify open or incomplete geometry,
