@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
+  <path id="open_room" d="M 0 0 L 128 0 L 128 128" data-dmd-type="room"/>
+  <polygon id="self_cross" points="200,0 328,128 200,128 328,0" data-dmd-type="room"/>
+  <foreignObject id="unsupported" x="0" y="200" width="100" height="100"/>
+</svg>

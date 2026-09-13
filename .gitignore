@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.test-tmp-*/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / packaging
+build/
+dist/
+packaging/deployment/
+*.egg-info/
+
+# Logs / temporary files
+*.log
+*.tmp
+
+# Doom 3 generated/compiler files
+*.proc
+*.cm
+*.aas
+*.lin
+*.autosave.dmd
+
+# Public-source hygiene (never globally ignore MAP/SVG/JSON fixtures)
+.mypy_cache/
+.ruff_cache/
+.coverage.*
+coverage.xml
+env/
+*.dist/
+*.build/
+*.user
+*.suo
+desktop.ini
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Reproducible local reports / accidental duplicate export root
+/analysis/*.xml
+/examples/generated/diagnostics/
+/src/examples/
+
+# Non-public local research. Required inputs are in tests/fixtures now.
+# Previously tracked files still require the reviewed cached-removal plan.
+/analysis/
+/examples/

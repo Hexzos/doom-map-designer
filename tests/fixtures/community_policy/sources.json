@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "authority": "DOOM3_DOCUMENTATION"
+    },
+    {
+      "id": "S2",
+      "authority": "DOOM3_DOCUMENTATION"
+    },
+    {
+      "id": "S3",
+      "authority": "IDTECH4_DOCUMENTATION"
+    },
+    {
+      "id": "S4",
+      "authority": "DOOM3_COMMUNITY_PRACTICE"
+    },
+    {
+      "id": "S5",
+      "authority": "DOOM3_COMMUNITY_PRACTICE"
+    },
+    {
+      "id": "S6",
+      "authority": "IDTECH4_PRACTICE"
+    },
+    {
+      "id": "S7",
+      "authority": "IDTECH4_PRACTICE"
+    },
+    {
+      "id": "S8",
+      "authority": "DOOM3_COMMUNITY_DISCUSSION"
+    },
+    {
+      "id": "D4",
+      "authority": "ORIGINAL_DOOM3_MEASUREMENT"
+    }
+  ]
+}

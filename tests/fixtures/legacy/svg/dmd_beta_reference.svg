@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <g id="Deck_1" data-dmd-deck="1">
+    <g id="Rooms">
+      <rect id="beta_room_a" x="32" y="96" width="512" height="512" fill="#4caf50" data-dmd-type="room" data-dmd-name="Beta Room A"/>
+      <rect id="beta_room_b" x="960" y="96" width="384" height="512" fill="#4caf50" data-dmd-type="room" data-dmd-name="Beta Room B" data-dmd-construction="hollow" data-dmd-height="192" data-dmd-thickness="16"/>
+    </g>
+    <g id="Corridors">
+      <rect id="beta_corridor" x="560" y="256" width="384" height="192" fill="#2196f3" data-dmd-type="corridor" data-dmd-name="Beta Corridor"/>
+    </g>
+    <g id="Solids">
+      <polygon id="beta_solid" points="1120,640 1248,640 1312,704 1184,752 1088,704" data-dmd-type="solid" data-dmd-construction="solid" data-dmd-name="Beta Structural Solid" data-dmd-height="64"/>
+    </g>
+  </g>
+</svg>

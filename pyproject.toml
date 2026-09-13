@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "doom-map-designer"
+version = "0.2.5"
+description = "A vector-driven architectural blockout and Doom 3 map generation tool for id Tech 4."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+
+authors = [
+    { name = "Hexzos" }
+]
+
+keywords = [
+    "doom",
+    "doom3",
+    "idtech4",
+    "level-design",
+    "level-editor",
+    "map-editor",
+    "map-generator",
+    "brush-geometry",
+    "vector",
+    "blockout",
+    "greybox",
+    "doomedit"
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics :: Editors"
+]
+
+dependencies = [
+    "PySide6>=6.8",
+]
+
+[project.scripts]
+dmd-gui = "dmd.gui.application:main"
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0"
+]
+
+
+[project.urls]
+Homepage = "https://github.com/Hexzos/doom-map-designer"
+Repository = "https://github.com/Hexzos/doom-map-designer"
+Issues = "https://github.com/Hexzos/doom-map-designer/issues"
+
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests"
+]
+
+python_files = [
+    "test_*.py"
+]
+
+python_classes = [
+    "Test*"
+]
+
+python_functions = [
+    "test_*"
+]
+
+addopts = [
+    "-ra"
+]

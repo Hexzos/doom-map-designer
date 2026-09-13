@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640mm" height="1024mm" viewBox="0 0 640 1024">
+  <title>DMD M14.7 Outline Shared-Boundary Quickstart</title>
+  <g id="floor_plan" fill="none" stroke="#263238" stroke-width="2">
+    <rect id="room_a" data-dmd-type="room" data-dmd-name="Room A" x="32" y="32" width="320" height="240"/>
+    <rect id="corridor" data-dmd-type="corridor" data-dmd-name="Corridor" x="112" y="272" width="160" height="400"/>
+    <rect id="room_b" data-dmd-type="room" data-dmd-name="Room B" x="32" y="672" width="320" height="240"/>
+  </g>
+</svg>

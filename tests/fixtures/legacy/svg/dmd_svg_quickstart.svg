@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <g id="Deck_1" data-dmd-deck="1">
+    <g id="Rooms">
+      <rect id="room_a" x="32" y="64" width="512" height="512" fill="#4caf50" data-dmd-type="room" data-dmd-name="Room A" data-dmd-height="192"/>
+      <rect id="room_b" x="960" y="64" width="192" height="512" fill="#4caf50" data-dmd-type="room" data-dmd-name="Room B" data-dmd-construction="hollow"/>
+    </g>
+    <g id="Corridors">
+      <rect id="corridor_a_b" x="560" y="224" width="384" height="192" fill="#2196f3" data-dmd-type="corridor"/>
+    </g>
+  </g>
+</svg>

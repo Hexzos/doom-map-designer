@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+  <rect id="explicit_room" x="0" y="0" width="160" height="128" data-dmd-type="room"/>
+  <rect id="explicit_corridor" x="220" y="0" width="320" height="48" data-dmd-type="corridor"/>
+  <rect id="explicit_solid" x="620" y="0" width="64" height="64" data-dmd-type="solid"/>
+  <rect id="heuristic_room" x="760" y="0" width="160" height="128"/>
+  <polygon id="ambiguous" points="0,250 180,250 180,280 60,280 60,420 0,420"/>
+  <polyline id="open_path" points="300,300 400,300 400,400"/>
+</svg>

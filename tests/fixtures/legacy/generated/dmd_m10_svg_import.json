@@ -1,0 +1,158 @@
+{
+  "milestone": "M10.3",
+  "analysis_mutates_project": false,
+  "svg_overlap_directly_performs_csg": false,
+  "documents": [
+    {
+      "source": "examples\\svg\\dmd_svg_quickstart.svg",
+      "elements": 3,
+      "rooms": [
+        "Room A",
+        "Room B"
+      ],
+      "corridors": [
+        "corridor_a_b"
+      ],
+      "ambiguous": [],
+      "unknown": [],
+      "deck_plans": [
+        {
+          "layout": "corridor_a_b",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "room_a",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "room_b",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        }
+      ],
+      "opening_candidates": [
+        "candidate:Room A->corridor_a_b",
+        "candidate:Room B->corridor_a_b"
+      ],
+      "blocking_errors": [],
+      "requires_user_review": false,
+      "safe_auto_accept": true
+    },
+    {
+      "source": "examples\\svg\\dmd_svg_reference.svg",
+      "elements": 9,
+      "rooms": [
+        "ambiguous_space",
+        "curved_room",
+        "irregular_room",
+        "large_room",
+        "rect_room"
+      ],
+      "corridors": [
+        "curved_corridor",
+        "straight_corridor"
+      ],
+      "ambiguous": [
+        "unknown_shape"
+      ],
+      "unknown": [],
+      "deck_plans": [
+        {
+          "layout": "ambiguous_space",
+          "deck": "deck_3",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "curved_corridor",
+          "deck": "deck_2",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "curved_room",
+          "deck": "deck_2",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "irregular_room",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "large_room",
+          "deck": "deck_2",
+          "base_z": 320.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "rect_room",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "straight_corridor",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        }
+      ],
+      "opening_candidates": [
+        "candidate:curved_corridor->curved_room",
+        "candidate:curved_corridor->large_room",
+        "candidate:irregular_room->straight_corridor",
+        "candidate:rect_room->straight_corridor"
+      ],
+      "blocking_errors": [],
+      "requires_user_review": true,
+      "safe_auto_accept": false
+    },
+    {
+      "source": "tests\\fixtures\\m10_generic.svg",
+      "elements": 3,
+      "rooms": [
+        "Room 001",
+        "Room 002"
+      ],
+      "corridors": [
+        "Corridor 003"
+      ],
+      "ambiguous": [],
+      "unknown": [],
+      "deck_plans": [
+        {
+          "layout": "svg:root:polygon003",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "svg:root:rect001",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        },
+        {
+          "layout": "svg:root:rect002",
+          "deck": "deck_1",
+          "base_z": 0.0,
+          "status": "RESOLVED"
+        }
+      ],
+      "opening_candidates": [
+        "candidate:Corridor 003->Room 002"
+      ],
+      "blocking_errors": [],
+      "requires_user_review": false,
+      "safe_auto_accept": true
+    }
+  ]
+}

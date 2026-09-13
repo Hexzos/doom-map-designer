@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640mm" height="640mm" viewBox="0 0 640 640">
+  <g fill="none" stroke="#263238" stroke-width="2">
+    <rect id="room_a" data-dmd-type="room" x="32" y="32" width="320" height="240"/>
+    <rect id="corridor" data-dmd-type="corridor" x="112" y="275" width="160" height="300"/>
+  </g>
+</svg>

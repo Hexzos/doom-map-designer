@@ -1,0 +1,549 @@
+{
+  "milestone": "M10.1",
+  "unit_policy": "SVG user units and px map 1:1 to DMD units; physical units are document dimensions only",
+  "coordinate_policy": "canonical SVG Y-down to DMD Y-up",
+  "documents": [
+    {
+      "source": "examples\\svg\\dmd_svg_quickstart.svg",
+      "elements": [
+        {
+          "stable_id": "corridor_a_b",
+          "source_element_id": "corridor_a_b",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 560.0,
+            "max_x": 944.0,
+            "min_y": 284.0,
+            "max_y": 476.0
+          },
+          "area": 73728.0,
+          "group_path": [
+            "Deck_1",
+            "Corridors"
+          ],
+          "style": {
+            "id": "corridor_a_b",
+            "x": "560",
+            "y": "224",
+            "width": "384",
+            "height": "192",
+            "fill": "#2196f3",
+            "data-dmd-type": "corridor"
+          },
+          "metadata": {
+            "data-dmd-type": "corridor"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "room_a",
+          "source_element_id": "room_a",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 32.0,
+            "max_x": 544.0,
+            "min_y": 124.0,
+            "max_y": 636.0
+          },
+          "area": 262144.0,
+          "group_path": [
+            "Deck_1",
+            "Rooms"
+          ],
+          "style": {
+            "id": "room_a",
+            "x": "32",
+            "y": "64",
+            "width": "512",
+            "height": "512",
+            "fill": "#4caf50",
+            "data-dmd-type": "room",
+            "data-dmd-name": "Room A",
+            "data-dmd-height": "192"
+          },
+          "metadata": {
+            "data-dmd-type": "room",
+            "data-dmd-name": "Room A",
+            "data-dmd-height": "192"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "room_b",
+          "source_element_id": "room_b",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 960.0,
+            "max_x": 1152.0,
+            "min_y": 124.0,
+            "max_y": 636.0
+          },
+          "area": 98304.0,
+          "group_path": [
+            "Deck_1",
+            "Rooms"
+          ],
+          "style": {
+            "id": "room_b",
+            "x": "960",
+            "y": "64",
+            "width": "192",
+            "height": "512",
+            "fill": "#4caf50",
+            "data-dmd-type": "room",
+            "data-dmd-name": "Room B"
+          },
+          "metadata": {
+            "data-dmd-type": "room",
+            "data-dmd-name": "Room B"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "source": "examples\\svg\\dmd_svg_reference.svg",
+      "elements": [
+        {
+          "stable_id": "ambiguous_space",
+          "source_element_id": "ambiguous_space",
+          "element_type": "polygon",
+          "closed": true,
+          "bounds": {
+            "min_x": 32.0,
+            "max_x": 384.0,
+            "min_y": 280.0,
+            "max_y": 568.0
+          },
+          "area": 71168.0,
+          "group_path": [
+            "Deck_3"
+          ],
+          "style": {
+            "id": "ambiguous_space",
+            "points": "32,32 320,32 384,160 160,320 32,192",
+            "fill": "#ffffff"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1200.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "curved_corridor",
+          "source_element_id": "curved_corridor",
+          "element_type": "path",
+          "closed": true,
+          "bounds": {
+            "min_x": 464.0,
+            "max_x": 688.0,
+            "min_y": 880.0,
+            "max_y": 1072.0
+          },
+          "area": 28948.0,
+          "group_path": [
+            "Deck_2",
+            "Corridors"
+          ],
+          "style": {
+            "id": "curved_corridor",
+            "d": "M 464 128 C 560 128 608 192 688 192 L688 320 L464 256 Z",
+            "fill": "#2196f3",
+            "data-dmd-type": "corridor"
+          },
+          "metadata": {
+            "data-dmd-type": "corridor"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            600.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "curved_room",
+          "source_element_id": "curved_room",
+          "element_type": "path",
+          "closed": true,
+          "bounds": {
+            "min_x": 32.0,
+            "max_x": 448.0,
+            "min_y": 880.0,
+            "max_y": 1192.0
+          },
+          "area": 126120.0,
+          "group_path": [
+            "Deck_2",
+            "Rooms"
+          ],
+          "style": {
+            "id": "curved_room",
+            "d": "M 32 32 C 160 0 320 0 448 32 L448 320 L32 320 Z",
+            "fill": "#4caf50",
+            "data-dmd-type": "room"
+          },
+          "metadata": {
+            "data-dmd-type": "room"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            600.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "ignored_guide",
+          "source_element_id": "ignored_guide",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 1000.0,
+            "max_x": 1128.0,
+            "min_y": 440.0,
+            "max_y": 568.0
+          },
+          "area": 16384.0,
+          "group_path": [
+            "Deck_3"
+          ],
+          "style": {
+            "id": "ignored_guide",
+            "x": "1000",
+            "y": "32",
+            "width": "128",
+            "height": "128",
+            "fill": "#9e9e9e",
+            "data-dmd-type": "ignore"
+          },
+          "metadata": {
+            "data-dmd-type": "ignore"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1200.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "irregular_room",
+          "source_element_id": "irregular_room",
+          "element_type": "polygon",
+          "closed": true,
+          "bounds": {
+            "min_x": 640.0,
+            "max_x": 1056.0,
+            "min_y": 1448.0,
+            "max_y": 1768.0
+          },
+          "area": 119808.0,
+          "group_path": [
+            "Deck_1",
+            "Rooms"
+          ],
+          "style": {
+            "id": "irregular_room",
+            "points": "640,32 1056,32 1056,288 896,352 640,288",
+            "fill": "#4caf50",
+            "data-dmd-type": "room",
+            "data-dmd-thickness": "8"
+          },
+          "metadata": {
+            "data-dmd-type": "room",
+            "data-dmd-thickness": "8"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "large_room",
+          "source_element_id": "large_room",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 704.0,
+            "max_x": 1344.0,
+            "min_y": 688.0,
+            "max_y": 1168.0
+          },
+          "area": 307200.0,
+          "group_path": [
+            "Deck_2",
+            "Rooms"
+          ],
+          "style": {
+            "id": "large_room",
+            "x": "704",
+            "y": "32",
+            "width": "640",
+            "height": "480",
+            "fill": "#4caf50",
+            "data-dmd-base-z": "320"
+          },
+          "metadata": {
+            "data-dmd-base-z": "320"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            600.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "rect_room",
+          "source_element_id": "rect_room",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 32.0,
+            "max_x": 416.0,
+            "min_y": 1448.0,
+            "max_y": 1768.0
+          },
+          "area": 122880.0,
+          "group_path": [
+            "Deck_1",
+            "Rooms"
+          ],
+          "style": {
+            "id": "rect_room",
+            "x": "32",
+            "y": "32",
+            "width": "384",
+            "height": "320",
+            "fill": "#4caf50",
+            "data-dmd-height": "192"
+          },
+          "metadata": {
+            "data-dmd-height": "192"
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "straight_corridor",
+          "source_element_id": "straight_corridor",
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 432.0,
+            "max_x": 624.0,
+            "min_y": 1544.0,
+            "max_y": 1672.0
+          },
+          "area": 24576.0,
+          "group_path": [
+            "Deck_1",
+            "Corridors"
+          ],
+          "style": {
+            "id": "straight_corridor",
+            "x": "432",
+            "y": "128",
+            "width": "192",
+            "height": "128",
+            "fill": "#2196f3"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "unknown_shape",
+          "source_element_id": "unknown_shape",
+          "element_type": "polygon",
+          "closed": true,
+          "bounds": {
+            "min_x": 544.0,
+            "max_x": 832.0,
+            "min_y": 280.0,
+            "max_y": 568.0
+          },
+          "area": 29952.0,
+          "group_path": [
+            "Deck_3"
+          ],
+          "style": {
+            "id": "unknown_shape",
+            "points": "640,32 680,192 832,224 704,320 544,224",
+            "fill": "#ffffff"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1200.0
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "source": "tests\\fixtures\\m10_generic.svg",
+      "elements": [
+        {
+          "stable_id": "svg:root:polygon003",
+          "source_element_id": null,
+          "element_type": "polygon",
+          "closed": true,
+          "bounds": {
+            "min_x": 816.0,
+            "max_x": 976.0,
+            "min_y": 344.0,
+            "max_y": 584.0
+          },
+          "area": 30400.0,
+          "group_path": [],
+          "style": {
+            "points": "800,0 960,0 920,120 960,240 800,200",
+            "fill": "#ffffff"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            16.0,
+            16.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "svg:root:rect001",
+          "source_element_id": null,
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 16.0,
+            "max_x": 416.0,
+            "min_y": 184.0,
+            "max_y": 584.0
+          },
+          "area": 160000.0,
+          "group_path": [],
+          "style": {
+            "x": "0",
+            "y": "0",
+            "width": "400",
+            "height": "400",
+            "fill": "#ffffff"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            16.0,
+            16.0
+          ],
+          "diagnostics": []
+        },
+        {
+          "stable_id": "svg:root:rect002",
+          "source_element_id": null,
+          "element_type": "rect",
+          "closed": true,
+          "bounds": {
+            "min_x": 448.0,
+            "max_x": 768.0,
+            "min_y": 320.0,
+            "max_y": 448.0
+          },
+          "area": 40960.0,
+          "group_path": [],
+          "style": {
+            "x": "432",
+            "y": "136",
+            "width": "320",
+            "height": "128",
+            "fill": "#ffffff"
+          },
+          "metadata": {},
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            16.0,
+            16.0
+          ],
+          "diagnostics": []
+        }
+      ]
+    }
+  ]
+}
