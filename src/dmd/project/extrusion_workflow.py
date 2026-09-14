@@ -108,13 +108,13 @@ class ExtrusionWorkflowService:
         item=preset(preset_key);value=custom_height if item.value is None else item.value
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not isfinite(value) or value<=0:raise ValueError("HEIGHT_MUST_BE_POSITIVE")
         return float(value)
-    def express_changes(self,project,deck_id,preset_key=DEFAULT_HEIGHT_PRESET,custom_height=None,thickness=DEFAULT_WALL_THICKNESS,slab_thickness=None):
+    def express_changes(self,project,deck_id,preset_key=DEFAULT_HEIGHT_PRESET,custom_height=None,thickness=DEFAULT_WALL_THICKNESS,slab_thickness=None,connection_finish="ROOM_COVERED_STRAIGHT"):
         height=self.resolve_height(preset_key,custom_height);changes={}
         slab=float(thickness if slab_thickness is None else slab_thickness)
         if not isfinite(slab) or slab<=0:raise ValueError("FLOOR_CEILING_THICKNESS_MUST_BE_POSITIVE")
         target=deck_id or (project.decks[0].id if project.decks else "deck_1")
         for obj in self.eligible(project,deck_id):
-            resolved=inferred_construction(obj);changes[obj.id]={"height":height,"thickness":thickness if resolved=="HOLLOW" else 0 if resolved=="VOID" else obj.thickness or thickness,"floor_thickness":slab,"ceiling_thickness":slab,"construction":"AUTO" if resolved=="VOID" else resolved,"z_offset":z_offset(project,obj),"workflow":"PRESET_WITH_EXACT_OVERRIDES","deck_id":target}
+            resolved=inferred_construction(obj);changes[obj.id]={"height":height,"thickness":thickness if resolved=="HOLLOW" else 0 if resolved=="VOID" else obj.thickness or thickness,"floor_thickness":slab,"ceiling_thickness":slab,"construction":"AUTO" if resolved=="VOID" else resolved,"z_offset":z_offset(project,obj),"workflow":"PRESET_WITH_EXACT_OVERRIDES","deck_id":target,"connection_finish":str(connection_finish)}
         return changes
     def manual_changes(self,project,object_ids,preset_key,custom_height=None,z_value=0,thickness=DEFAULT_WALL_THICKNESS):
         height=self.resolve_height(preset_key,custom_height);changes={};eligible={obj.id:obj for obj in self.eligible(project)}
@@ -135,7 +135,7 @@ class ConfigureExtrusionCommand(QUndoCommand):
         super().__init__(text);self.project=project;self.changes=deepcopy(changes);self.on_change=on_change or (lambda:None);self.old={object_id:deepcopy(project.semantic_world.get(object_id)) for object_id in changes};self.new={}
         target_ids={value["deck_id"] for value in self.changes.values()};self.created_decks={value:Deck(value,"Deck 1",1,0) for value in target_ids if not any(deck.id==value for deck in project.decks)}
         for object_id,values in self.changes.items():
-            obj=deepcopy(project.semantic_world.get(object_id));offset=float(values["z_offset"]);obj.deck_id=values["deck_id"];obj.height=float(values["height"]);obj.thickness=float(values["thickness"]);obj.construction=values["construction"];obj.base_z=(0 if obj.deck_id in self.created_decks else deck_base_z(project,obj.deck_id))+offset;obj.properties=advance_authoring_properties(obj,"CONFIGURE_EXTRUSION",z_offset=offset,extrusion_configured=True,extrusion_workflow=values["workflow"],height_preset=preset_for_height(obj.height).key,floor_thickness=float(values.get("floor_thickness",obj.thickness)),ceiling_thickness=float(values.get("ceiling_thickness",obj.thickness)));self.new[object_id]=obj
+            obj=deepcopy(project.semantic_world.get(object_id));offset=float(values["z_offset"]);obj.deck_id=values["deck_id"];obj.height=float(values["height"]);obj.thickness=float(values["thickness"]);obj.construction=values["construction"];obj.base_z=(0 if obj.deck_id in self.created_decks else deck_base_z(project,obj.deck_id))+offset;obj.properties=advance_authoring_properties(obj,"CONFIGURE_EXTRUSION",z_offset=offset,extrusion_configured=True,extrusion_workflow=values["workflow"],height_preset=preset_for_height(obj.height).key,floor_thickness=float(values.get("floor_thickness",obj.thickness)),ceiling_thickness=float(values.get("ceiling_thickness",obj.thickness)),connection_finish=str(values.get("connection_finish",obj.properties.get("connection_finish","ROOM_COVERED_STRAIGHT"))));self.new[object_id]=obj
     def _apply(self,values):
         for object_id,value in values.items():
             obj=self.project.semantic_world.get(object_id);obj.__dict__.clear();obj.__dict__.update(deepcopy(value.__dict__))

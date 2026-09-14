@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QEvent,QPointF,Qt
 from PySide6.QtGui import QAction,QActionGroup,QKeySequence,QTransform
-from PySide6.QtWidgets import QAbstractSpinBox,QApplication,QComboBox,QDockWidget,QFileDialog,QInputDialog,QLabel,QLineEdit,QMainWindow,QMenu,QMessageBox,QPlainTextEdit,QSizePolicy,QTabWidget,QTextEdit,QToolBar
+from PySide6.QtWidgets import QAbstractSpinBox,QApplication,QComboBox,QDockWidget,QFileDialog,QInputDialog,QLabel,QLineEdit,QMainWindow,QMenu,QMessageBox,QPlainTextEdit,QSizePolicy,QTabWidget,QTextEdit,QToolBar,QWidget
 
 from dmd.exporters.doom3_map_exporter import Doom3MapExporter
 from dmd.gui.documents import DocumentController
@@ -119,13 +119,13 @@ class MainWindow(QMainWindow):
         if ctrl and key==Qt.Key.Key_Y:self.document.undo_stack.redo();event.accept();return True
         if key in {Qt.Key.Key_G,Qt.Key.Key_R,Qt.Key.Key_S,Qt.Key.Key_E,Qt.Key.Key_X,Qt.Key.Key_Y,Qt.Key.Key_Z,Qt.Key.Key_Return,Qt.Key.Key_Enter,Qt.Key.Key_Escape}:
             view=self.workspace.views.get(self.workspace.current)
-            originated_in_view=view is not None and (watched is view or view.isAncestorOf(watched))
+            originated_in_view=view is not None and (watched is view or isinstance(watched,QWidget) and view.isAncestorOf(watched))
             if view is not None and watched is focus and not originated_in_view:
                 view.keyPressEvent(event);return event.isAccepted()
         return super().eventFilter(watched,event)
     def _connect(self):
         self.document.project_changed.connect(self._project_changed);self.document.content_changed.connect(self._content_changed);self.document.title_changed.connect(self.setWindowTitle);self.document.output.connect(self.output_panel.write);self.document.recovery_found.connect(self._offer_recovery);self.grid.changed.connect(lambda value:self.grid_status.setText(f"Grid {value}{' — Fine Grid' if value<=4 else ''}"));self.snap.changed.connect(self._snap_changed);self.selection.changed.connect(lambda _ids:(self._update_workspace_status(),self._sync_transform_panels(),self._sync_brush_operation_ui()));self.workspace.changed.connect(self._workspace_changed);self.problems.diagnostic_activated.connect(lambda object_id:self.selection.select(object_id) if object_id else None);self.material_browser.game_path_requested.connect(self._set_game_path);self.material_browser.scan_completed.connect(self._material_scan_completed);self.workspace.commit_button.clicked.connect(self.commit_current_proposal);self.workspace.assembly_mode.currentTextChanged.connect(lambda value:self.preview_affected_rebuild() if value=="Brush Proposal" else None);self.workspace.extrusion_panel.workspace_requested.connect(lambda name:self.workspace_actions[name].trigger());self.tools_panel.brush_action_requested.connect(self._run_brush_tool);self.tools_panel.technical_quick_create_requested.connect(self._place_technical_in_selection);self.workspace.brush_view_action_requested.connect(self._run_brush_tool);self.workspace.views["BRUSH"].interaction_status.connect(self._brush_modal_status);self.workspace.views["BRUSH"].candidate_accept_requested.connect(lambda:self._run_brush_tool("svg_candidate_accept"));self.workspace.views["BRUSH"].candidate_cancel_requested.connect(lambda:self._run_brush_tool("svg_candidate_clear"));self.workspace.views["BRUSH"].candidate_moved.connect(self._svg_candidate_moved)
-        self.tools_panel.svg_action_requested.connect(self._run_svg_tool);self.tools_panel.svg_create_requested.connect(lambda kind,shape:self.create_semantic_shape(kind,PrimitiveShape(shape)));self.tools_panel.svg_regular_polygon_requested.connect(lambda sides:self.create_semantic_shape("REFERENCE",PrimitiveShape.POLYGON,sides));self.tools_panel.semantic_assign_requested.connect(self.assign_semantic_to_selection);self.tools_panel.deck_action_requested.connect(self._run_deck_action);self.tools_panel.deck_selected.connect(self._select_active_deck);self.workspace.views["SVG"].primitive_dropped.connect(lambda kind,shape,sides,x,y:self.create_semantic_shape_at(kind,shape,x,y,sides or None));self.workspace.views["SVG"].semantic_dropped.connect(self.assign_semantic_to_object);self.workspace.extrusion_panel.operation_log.connect(self.output_panel.write);self.selection.component_changed.connect(lambda _component:self._sync_brush_operation_ui())
+        self.tools_panel.svg_action_requested.connect(self._run_svg_tool);self.tools_panel.svg_radius_requested.connect(self._begin_svg_radius);self.tools_panel.svg_create_requested.connect(lambda kind,shape:self.create_semantic_shape(kind,PrimitiveShape(shape)));self.tools_panel.svg_regular_polygon_requested.connect(lambda sides:self.create_semantic_shape("REFERENCE",PrimitiveShape.POLYGON,sides));self.tools_panel.semantic_assign_requested.connect(self.assign_semantic_to_selection);self.tools_panel.deck_action_requested.connect(self._run_deck_action);self.tools_panel.deck_selected.connect(self._select_active_deck);self.workspace.views["SVG"].primitive_dropped.connect(lambda kind,shape,sides,x,y:self.create_semantic_shape_at(kind,shape,x,y,sides or None));self.workspace.views["SVG"].semantic_dropped.connect(self.assign_semantic_to_object);self.workspace.extrusion_panel.operation_log.connect(self.output_panel.write);self.selection.component_changed.connect(lambda _component:self._sync_brush_operation_ui())
         self.tools_panel.svg_transform.transform_requested.connect(self._numeric_svg_transform);self.tools_panel.brush_transform.transform_requested.connect(self._numeric_brush_transform)
         self.tools_panel.svg_transform.transform_preview_requested.connect(self._preview_numeric_svg_transform);self.tools_panel.brush_transform.transform_preview_requested.connect(self._preview_numeric_brush_transform)
         self.material_browser.material_requested.connect(self.assign_material_to_selection)
@@ -177,9 +177,9 @@ class MainWindow(QMainWindow):
         if self.document.project:self._refresh_diagnostics()
 
     def assign_material_to_selection(self,material):
-        component=self.selection.selected_component
-        if component is not None and component.component_type=="FACE":
-            self.document.push(AssignMaterialCommand(self.document.project,((component.brush_id,component.topology_index),),material,self.document.notify_content_changed));self.output_panel.write(f"Assigned {material} to selected Face");return
+        components=tuple(value for value in self.selection.selected_components if value.component_type=="FACE")
+        if components:
+            targets=tuple((value.brush_id,value.topology_index) for value in components);self.document.push(AssignMaterialCommand(self.document.project,targets,material,self.document.notify_content_changed));self.output_panel.write(f"Assigned {material} to {len(targets)} selected Face(s) · one Undo step");return
         ids=tuple(self._selected_physical_brush_ids())
         if not ids:self.output_panel.write("Material assignment requires a Brush selection");return
         self.document.push(AssignMaterialToBrushCommand(self.document.project,ids,material,self.document.notify_content_changed));self.output_panel.write(f"Assigned {material} to {len(ids)} Brush(es)")
@@ -404,19 +404,19 @@ class MainWindow(QMainWindow):
         elif brush_ids:transform_reason=f"{len(brush_ids)} compatible brush{'es' if len(brush_ids)!=1 else ''} selected."
         else:transform_reason="Select a single brush or physical group."
         self.tools_panel.brush_transform_reason.setText(transform_reason)
-        face_ok=bool(component and component.component_type=="FACE" and len(brush_ids)==1 and not locked);one_ok=len(brush_ids)==1 and not locked;two_ok=len(brush_ids)==2 and not locked
+        faces=tuple(value for value in self.selection.selected_components if value.component_type=="FACE");face_ok=bool(faces and not locked);single_face_ok=len(faces)==1 and not locked;one_ok=len(brush_ids)==1 and not locked;two_ok=len(brush_ids)==2 and not locked
         service=PhysicalEditingService();mapping_targets=[]
         if brush_ids and not locked:
-            if component and component.component_type=="FACE":
-                mapping_targets=[(component.brush_id,component.topology_index)]
+            if faces:
+                mapping_targets=[(value.brush_id,value.topology_index) for value in faces]
             else:
                 for brush_id in brush_ids:
                     obj,index=service.find(project,brush_id);mapping_targets.extend((brush_id,face) for face in range(len(obj.brushes[index].planes)))
         self.material_browser.mapping.set_context(mapping_targets,"Selection is locked. Unlock it to edit textures." if locked else "" if mapping_targets else "Select an unlocked Brush, group or Face.")
-        if component is not None and component.component_type=="FACE":self.material_browser.set_assignment_scope("Assign to Selected Face",face_ok)
+        if faces:self.material_browser.set_assignment_scope("Assign to Selected Face" if len(faces)==1 else f"Assign to {len(faces)} Selected Faces",face_ok)
         elif brush_ids:self.material_browser.set_assignment_scope(f"Assign to {len(brush_ids)} Selected Brush{'es' if len(brush_ids)!=1 else ''}",not locked)
         else:self.material_browser.set_assignment_scope("Assign to Selection",False)
-        self.tools_panel.extrude_face_button.setEnabled(face_ok);self.tools_panel.clip_button.setEnabled(one_ok);self.tools_panel.split_button.setEnabled(one_ok);self.tools_panel.edit_reason.setText("Face selected · Extrude follows its normal." if face_ok else "Select one unlocked Brush for Clip/Split, or enter Face mode for Extrude.")
+        self.tools_panel.extrude_face_button.setEnabled(single_face_ok);self.tools_panel.clip_button.setEnabled(one_ok);self.tools_panel.split_button.setEnabled(one_ok);self.tools_panel.edit_reason.setText("Face selected · Extrude follows its normal." if single_face_ok else "Select exactly one unlocked Face for Extrude, or one Brush for Clip/Split.")
         for button in (self.tools_panel.csgTargetButton,self.tools_panel.csgCutterButton):button.setEnabled(one_ok)
         self.tools_panel.csgIntersectButton.setEnabled(two_ok);self.tools_panel.csgUnionButton.setEnabled(two_ok);self.tools_panel.csgSubtractButton.setEnabled(bool(self._csg_context.target_id and self._csg_context.cutter_id));self.tools_panel.csg_reason.setText("Two compatible individual Brushes selected." if two_ok else "Select exactly two unlocked individual Brushes for Intersect or Union.")
         openings=[item for item in project.physical_world.openings if item.get("id") in raw];opening=openings[0] if len(openings)==1 else None;ready=bool(opening and len(opening.get("bounds",()))==6);self.tools_panel.visportal_opening_button.setEnabled(ready);self.tools_panel.visportal_opening_reason.setText("Resolved Opening selected · ready." if ready else "Select one resolved Opening with physical bounds to enable this contextual action.")
@@ -537,6 +537,12 @@ class MainWindow(QMainWindow):
                 segments,ok=QInputDialog.getInt(self,"Corner Radius","Segments",4,1,32)
                 if ok:self.workspace.views["BRUSH"].begin_corner_radius(radius,segments)
             else:self.workspace.views["SVG"].begin_corner_radius(radius,None)
+        except ValueError as error:self.output_panel.write(f"Corner Radius blocked · {error}")
+    def _begin_svg_radius(self,radius,grid_size):
+        try:
+            grid=float(grid_size) if grid_size>0 else float(self.grid.value)
+            self.workspace.views["SVG"].begin_corner_radius(float(radius),None,grid)
+            self.output_panel.write(f"Corner Radius preview · {radius:g} u · physical bevel Grid {grid:g} · Enter confirms · Esc cancels")
         except ValueError as error:self.output_panel.write(f"Corner Radius blocked · {error}")
     def create_deck_from_selection(self,policy=DeckPlacementPolicy.AUTOMATIC_SAFE,margin=16,manual_base_z=None,height=208):
         try:
@@ -803,6 +809,7 @@ class MainWindow(QMainWindow):
         for path in self.preferences.recent_projects():
             action=self.recent_menu.addAction(path);action.setEnabled(Path(path).exists());action.triggered.connect(lambda checked=False,value=path:self.open_project(value))
     def closeEvent(self,event):
+        if self.document.dirty and not self._confirm_discard_changes():event.ignore();return
         self.preferences.save_layout(self)
         self.document.autosave_timer.stop()
         for view in self.workspace.views.values():
@@ -811,3 +818,11 @@ class MainWindow(QMainWindow):
         app=QApplication.instance()
         if app is not None:app.removeEventFilter(self)
         super().closeEvent(event)
+    def _confirm_discard_changes(self):
+        app=QApplication.instance()
+        # Automated offscreen runs cannot answer a native modal dialog. Tests
+        # that exercise this route explicitly opt in through the application
+        # property and stub the QMessageBox response.
+        if app is not None and app.platformName()=="offscreen" and not app.property("dmd_test_close_prompt"):return True
+        answer=QMessageBox.warning(self,"Unsaved map changes","The latest changes to this map have not been saved.\n\nClose DMD and discard those changes?",QMessageBox.StandardButton.Close|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)
+        return answer == QMessageBox.StandardButton.Close

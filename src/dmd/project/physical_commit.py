@@ -219,12 +219,15 @@ class PhysicalCommitService:
         return tuple(sorted(value for value in values if not project.semantic_world.get(value).properties.get("resolved_construction_suppressed")))
 
     def _propose_unit(self,project,obj,replacing,generated_physical=None,readiness=None):
-        diagnostics=[];readiness=readiness or AuthoringReadinessService().evaluate(project,obj);brush=BrushSafetyService().evaluate(project,obj);seal=SealSafetyService().evaluate(project,obj)
+        diagnostics=[];readiness=readiness or AuthoringReadinessService().evaluate(project,obj)
+        try:safety_object=PhysicalCommitService._derived_object(obj)
+        except ValueError as exc:
+            code=str(exc).split(":",1)[0] or "CURVE_APPROXIMATION_UNSAFE"
+            diagnostic=ProposalDiagnostic(code,"ERROR",obj.id,str(exc));return ProposedPhysicalUnit(obj.id,f"rebuild:{obj.id}",ProposalState.BLOCKED,None,authoring_revision(obj),obj.construction,obj.deck_id,(diagnostic,))
+        brush=BrushSafetyService().evaluate(project,safety_object);seal=SealSafetyService().evaluate(project,safety_object)
         if not readiness.ready:diagnostics.extend(ProposalDiagnostic(item.code,"ERROR",obj.id,item.message) for item in readiness.diagnostics)
         if brush.status is SafetyStatus.BLOCKED:diagnostics.extend(ProposalDiagnostic(item.code,item.severity,obj.id,item.message) for item in brush.diagnostics)
         if seal.status is SafetyStatus.BLOCKED:diagnostics.extend(ProposalDiagnostic(item.code,item.severity,obj.id,item.message) for item in seal.diagnostics)
-        if brush.curves.present and not obj.properties.get("curve_physical_approximation_accepted"):diagnostics.append(ProposalDiagnostic("CURVE_PHYSICAL_APPROXIMATION_UNSUPPORTED","ERROR",obj.id,"Parametric Radius remains authoring-valid but cannot be physically committed without explicit approximation."))
-        if brush.curves.present and obj.properties.get("curve_physical_approximation_accepted") and not obj.properties.get("curve_approximation_profile"):diagnostics.append(ProposalDiagnostic("CURVE_APPROXIMATION_PROFILE_REQUIRED","ERROR",obj.id,"Approved physical curve approximation requires an explicit profile."))
         if diagnostics:return ProposedPhysicalUnit(obj.id,f"rebuild:{obj.id}",ProposalState.BLOCKED,None,authoring_revision(obj),obj.construction,obj.deck_id,tuple(diagnostics))
         try:
             physical=generated_physical or self._generate(obj);self._apply_semantic_identity(project,obj,physical);self._validate_generated_physical(physical);session=import_for_object(project,obj);physical.import_session_id=session.id if session else None;self._run_coprocessor_audit(project,obj,physical)
@@ -265,7 +268,7 @@ class PhysicalCommitService:
 
     @staticmethod
     def _generate(obj):
-        footprint=Footprint2D(points=[Point2D(x,y) for x,y in obj.footprint]);material=obj.properties.get("material","_emptyname");kind=display_kind(obj.kind)
+        derived=PhysicalCommitService._curve_derivation(obj);footprint=Footprint2D(points=[Point2D(x,y) for x,y in derived.footprint]);material=obj.properties.get("material","_emptyname");kind=display_kind(obj.kind)
         if kind=="VOID":
             safe=re.sub(r"[^A-Za-z0-9_.:-]","_",obj.id);physical_id=f"physical:reservation:{safe}"
             return PhysicalObject(physical_id,obj.name,"VOID_RESERVATION",(),obj.id,None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.10.1_SEMANTIC_PHYSICAL","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":"VOID","deck_id":obj.deck_id,"base_z":obj.base_z,"height":obj.height,"footprint":[list(point) for point in obj.footprint],"reservation_behavior":"EXCLUDE_PHYSICAL_OCCUPANCY","brush_ids":[]})
@@ -278,8 +281,24 @@ class PhysicalCommitService:
         physical_id=f"physical:generated:{safe}"
         physical=PhysicalObject(physical_id,obj.name,"BRUSH_GROUP",brushes,obj.id,
             None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":(["FLOOR","CEILING"]+[f"WALL_{index:02d}" for index in range(1,max(1,len(brushes)-1))])[:len(brushes)] if construction=="HOLLOW" else ["SOLID"]*len(brushes),"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT"})
-        if obj.properties.get("curve_physical_approximation_accepted"):physical.properties["curve_approximation"]={"profile":obj.properties.get("curve_approximation_profile"),"source":obj.properties.get("curve_source"),"segments":obj.properties.get("curve_segments"),"accepted":True}
+        if derived.method!="LINEAR_SOURCE":physical.properties["curve_approximation"]=derived.as_metadata()
         return physical
+
+    @staticmethod
+    def _curve_derivation(obj):
+        from dmd.project.map_curve_approximation import MapCurveApproximationService
+        return MapCurveApproximationService().derive(obj)
+
+    @staticmethod
+    def _derived_object(obj):
+        derived=PhysicalCommitService._curve_derivation(obj)
+        if derived.method=="LINEAR_SOURCE":return obj
+        candidate=copy.deepcopy(obj);candidate.footprint=derived.footprint
+        # The candidate is an internal linear representation. It must not be
+        # reclassified as curved by Brush Safety.
+        for key in ("curve_representation","corner_radius_segments","curve_segments","radius","curve_approximation_profile"):
+            candidate.properties.pop(key,None)
+        return candidate
 
     def _generate_scope(self,project,ids):
         from dmd.project.performance import performance_stage
@@ -311,12 +330,26 @@ class PhysicalCommitService:
         # terminations.
         planner=OpeningPlanner(level,corner_clearance=0);records=[];candidates=[];v2_pairs=set();corridor_cuts={}
         objects={obj.id:obj for obj in project.semantic_world.objects}
+        # Authored curves remain untouched. Physical topology must nevertheless
+        # use the same safe derived bevel footprint as runtime validation;
+        # otherwise the resolver reintroduces every sampled curve segment as a
+        # tiny wall and can create hairline seams between adjacent brushes.
+        construction_objects={}
+        for object_id,obj in objects.items():
+            try:construction_objects[object_id]=self._derived_object(obj)
+            except ValueError:
+                # Proposal diagnostics own rejection of unsafe curves. Keep
+                # generation non-throwing so callers receive that structured
+                # diagnostic instead of an implementation exception.
+                construction_objects[object_id]=copy.deepcopy(obj)
+        construction_project=copy.deepcopy(project)
+        construction_project.semantic_world.objects=[construction_objects[obj.id] for obj in project.semantic_world.objects]
         # Resolve semantic relationships before any HOLLOW shell sees raw,
         # overlapping Corridors. Components retain per-source ownership while
         # floors are partitioned and only the union exterior emits walls.
         from dmd.project.semantic_spatial import SemanticSpatialResolver,SharedBoundaryPolicy,SpatialRelationship
         from dmd.project.resolved_construction import build_resolved_corridor_shell,build_resolved_room_shell,resolve_corridor_component,resolve_room_partitions
-        spatial=SemanticSpatialResolver().resolve(project);corridor_ids={obj.id for obj in project.semantic_world.objects if display_kind(obj.kind)=="CORRIDOR"};graph={value:set() for value in corridor_ids}
+        spatial=SemanticSpatialResolver().resolve(construction_project);corridor_ids={obj.id for obj in construction_project.semantic_world.objects if display_kind(obj.kind)=="CORRIDOR"};graph={value:set() for value in corridor_ids}
         preserve_double=project.extensions.get("shared_boundary_policy")==SharedBoundaryPolicy.PRESERVE_DOUBLE_WALL.value
         for relation in spatial.relationships:
             if preserve_double:continue
@@ -332,13 +365,13 @@ class PhysicalCommitService:
         authoritative_rooms={value:[] for value in corridor_ids}
         for relation in spatial.relationships:
             if relation.relationship is not SpatialRelationship.AUTHORITATIVE_BOUNDARY:continue
-            first,second=objects.get(relation.first_id),objects.get(relation.second_id)
+            first,second=construction_objects.get(relation.first_id),construction_objects.get(relation.second_id)
             if not first or not second:continue
             corridor=first if display_kind(first.kind)=="CORRIDOR" else second;room=second if corridor is first else first
             if corridor.id in authoritative_rooms and display_kind(room.kind)=="ROOM":authoritative_rooms[corridor.id].append(tuple(room.footprint))
         resolved_corridors={}
-        for component in components:resolved_corridors.update(resolve_corridor_component([objects[value] for value in sorted(component)],authoritative_rooms))
-        rooms=[obj for obj in project.semantic_world.objects if display_kind(obj.kind)=="ROOM"];resolved_rooms=resolve_room_partitions(rooms,spatial.boundary_intervals) if any(value.relationship is SpatialRelationship.PRESERVE_PARTITIONS for value in spatial.boundary_intervals) else {}
+        for component in components:resolved_corridors.update(resolve_corridor_component([construction_objects[value] for value in sorted(component)],authoritative_rooms))
+        rooms=[obj for obj in construction_project.semantic_world.objects if display_kind(obj.kind)=="ROOM"];resolved_rooms=resolve_room_partitions(rooms,spatial.boundary_intervals) if any(value.relationship is SpatialRelationship.PRESERVE_PARTITIONS for value in spatial.boundary_intervals) else {}
         for relation in project.semantic_world.relationships:
             v2=relation.get("contract")=="SVG_AUTHORING_V2" and relation.get("relationship")=="EXACT" and relation.get("opening_eligible")
             legacy=relation.get("kind")=="OPENING_BOUNDARY" and relation.get("relationship") in {"TOUCHING","EXACT"}
@@ -361,14 +394,14 @@ class PhysicalCommitService:
             source,target=by_name.get(candidate.source_region),by_name.get(candidate.target_region)
             if not source or not target or {display_kind(source.kind),display_kind(target.kind)}!={"ROOM","CORRIDOR"} or not isinstance(by_id.get(source.id),(Room,Corridor)) or not isinstance(by_id.get(target.id),(Room,Corridor)) or not ({source.id,target.id}&set(ids)) or candidate.relationship.value!="TOUCHING" or not candidate.affected_walls:continue
             corridor_thickness=max((semantic.thickness for semantic in (source,target) if display_kind(semantic.kind)=="CORRIDOR"),default=0)
-            opening_width=candidate.available_width
+            finish=next((semantic.properties.get("connection_finish","ROOM_COVERED_STRAIGHT") for semantic in (source,target) if display_kind(semantic.kind)=="CORRIDOR"),"ROOM_COVERED_STRAIGHT");opening_width=candidate.available_width if finish=="DIAGONAL_REVEAL" else candidate.available_width-2*corridor_thickness
             if opening_width<=0:continue
             plan=planner.plan(OpeningIntent(candidate.candidate_id,OpeningIntentMode.EXPLICIT,OpeningType.PASSAGE,candidate.source_region,candidate.target_region,width=opening_width),candidate)
             if not plan.can_commit:continue
             planner.commit(plan)
             for semantic,runtime in ((source,by_id.get(source.id)),(target,by_id.get(target.id))):
                 if isinstance(runtime,Corridor):corridor_cuts.setdefault(semantic.id,[]).append((plan.plan_id,plan.cut_volume,candidate.contact_axis))
-            records.append({"id":plan.plan_id,"candidate_id":candidate.candidate_id,"type":plan.opening_type.value,"source_semantic_id":source.id,"target_semantic_id":target.id,"source":source.name,"target":target.name,"width":plan.width,"height":plan.height,"physical_csg":"RESOLVED_PRE_HOLLOW"})
+            records.append({"id":plan.plan_id,"candidate_id":candidate.candidate_id,"type":plan.opening_type.value,"source_semantic_id":source.id,"target_semantic_id":target.id,"source":source.name,"target":target.name,"width":plan.width,"height":plan.height,"physical_csg":"RESOLVED_PRE_HOLLOW","connection_finish":finish})
         output={}
         for object_id in ids:
             semantic=project.semantic_world.get(object_id);runtime=by_id.get(object_id)
@@ -378,7 +411,8 @@ class PhysicalCommitService:
                 if display_kind(semantic.kind)=="SOLID" and not semantic.properties.get("geometry_closed",True):
                     from dmd.project.boundary_authority import ClosedBoundaryResolver
                     open_resolution=ClosedBoundaryResolver().resolve(semantic,runtime,project.semantic_world.objects)
-                resolved_shell=build_resolved_corridor_shell(semantic,resolved_corridors[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_corridors else build_resolved_room_shell(semantic,resolved_rooms[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_rooms and not runtime.openings else None
+                construction_semantic=construction_objects[object_id]
+                resolved_shell=build_resolved_corridor_shell(construction_semantic,resolved_corridors[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_corridors else build_resolved_room_shell(construction_semantic,resolved_rooms[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_rooms and not runtime.openings else None
                 physical=self._physical_from_runtime(semantic,runtime,corridor_cuts.get(object_id,()),open_resolution,resolved_shell)
                 if object_id in resolved_corridors:
                     resolved=resolved_corridors[object_id];physical.properties["resolved_construction"]={"pipeline":"SEMANTIC_RELATIONSHIPS->RESOLVED_CONSTRUCTION->HOLLOW","source_footprint":[list(point) for point in semantic.footprint],"floor_regions":[[list(point) for point in region] for region in resolved.floor_regions],"boundary_segments":[{"source_edge":value.source_edge,"start":list(value.start),"end":list(value.end),"disposition":value.disposition} for value in resolved.boundary_segments],"opening_candidate_ids":[value["candidate_id"] for value in records if object_id in {value["source_semantic_id"],value["target_semantic_id"]}]}
@@ -392,6 +426,7 @@ class PhysicalCommitService:
 
     @staticmethod
     def _runtime(obj):
+        obj=PhysicalCommitService._derived_object(obj)
         material=obj.properties.get("material","_emptyname");kind=display_kind(obj.kind)
         if kind=="SOLID" and not obj.properties.get("geometry_closed",True):
             from dmd.core.boundary import BoundaryPath,BoundaryPoint,LinearSegment
@@ -433,8 +468,9 @@ class PhysicalCommitService:
         else:brushes=tuple(copy.deepcopy(runtime.generate_brushes()))
         safe=re.sub(r"[^A-Za-z0-9_.:-]","_",obj.id);physical_id=f"physical:generated:{safe}";construction="SOLID" if isinstance(runtime,Solid) else "HOLLOW"
         roles=list(open_resolution.roles) if open_resolution is not None else (["FLOOR","CEILING"]+[f"WALL_{index:02d}" for index in range(1,max(1,len(brushes)-1))])[:len(brushes)] if construction=="HOLLOW" else ["SOLID"]*len(brushes);authority={"authority":"OPEN_CONSTRUCTION_PATH","source_geometry_mutated":False,"records":[{"classification":record.classification.value,"closed_owner_ids":list(record.closed_owner_ids),"z_interval":list(record.z_interval),"source_preserved":record.source_preserved} for record in open_resolution.records]} if open_resolution is not None else {"authority":"CLOSED_SEMANTIC_BOUNDARY" if obj.properties.get("geometry_closed",True) else "NONE","source_geometry_mutated":False,"records":[]}
-        physical=PhysicalObject(physical_id,obj.name,"BRUSH_GROUP",brushes,obj.id,None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.17_NORMALIZED_CONSTRUCTION" if open_resolution is not None else "M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"semantic_owner":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"construction_strategy":construction,"physical_geometry_type":"SOLID_BRUSHES","deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":roles,"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT","boundary_authority":authority})
-        if obj.properties.get("curve_physical_approximation_accepted"):physical.properties["curve_approximation"]={"profile":obj.properties.get("curve_approximation_profile"),"source":obj.properties.get("curve_source"),"segments":obj.properties.get("curve_segments"),"accepted":True}
+        physical=PhysicalObject(physical_id,obj.name,"BRUSH_GROUP",brushes,obj.id,None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.17_NORMALIZED_CONSTRUCTION" if open_resolution is not None else "M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"semantic_owner":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"construction_strategy":construction,"wall_join_policy":"MITER_AUTHORED_CORNERS" if construction=="HOLLOW" else "NOT_APPLICABLE","physical_geometry_type":"SOLID_BRUSHES","deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":roles,"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT","boundary_authority":authority})
+        derived=PhysicalCommitService._curve_derivation(obj)
+        if derived.method!="LINEAR_SOURCE":physical.properties["curve_approximation"]=derived.as_metadata()
         return physical
 
     @staticmethod

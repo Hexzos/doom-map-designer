@@ -12,6 +12,7 @@ from dmd.gui.main_window import MainWindow
 from dmd.gui.preferences import NavigationProfile
 from dmd.gui.preferences.settings import PROFILE_BINDINGS
 from dmd.gui.viewports import SpatialView
+from dmd.gui.viewports.physical2d import _project as project_brush,_screen_delta,_world_delta
 from dmd.gui.viewports.spatial_navigation import SpatialNavigationService
 from dmd.project import CommitScope,ConfigureExtrusionCommand,DMDProject,ExtrusionWorkflowService,PhysicalCommitService,PlaneSolidService,SemanticObject,derive_physical_status,dmd_created_properties,physical_fingerprint
 
@@ -38,6 +39,28 @@ def vertical_bounds(proposal,object_id):
 def test_2_5d_top_is_default_and_full_camera_set_is_available(window):
     assert window.workspace.views["ASSEMBLY"].view_mode is SpatialView.TOP
     assert [item.value for item in SpatialView]==["Free","Perspective","Top","Bottom","Front","Back","Left","Right"]
+
+def test_brush_top_uses_same_world_y_up_orientation_as_2_5d(window):
+    brush=window.workspace.views["BRUSH"];brush.set_view_mode("Top")
+    projected=project_brush(((16,32,0),),SpatialView.TOP,brush.navigation.state,brush.viewport().width(),brush.viewport().height(),brush.free_zoom)
+    assert projected==[(16,-32)]
+    assert _world_delta(SpatialView.TOP,16,-32)==(16,32,0)
+    assert _screen_delta(SpatialView.TOP,(16,32,0))==(16,-32)
+
+def test_2_5d_orthographic_grid_fills_the_entire_viewport(window):
+    view=window.workspace.views["ASSEMBLY"];view.set_view("Top");view.resize(1200,480)
+    class Recorder:
+        def __init__(self):self.lines=[]
+        def setPen(self,_pen):pass
+        def drawLine(self,start,end):self.lines.append((start,end))
+    recorder=Recorder();view._draw_world_grid(recorder)
+    vertical=[line for line in recorder.lines if line[0].x()==line[1].x()]
+    horizontal=[line for line in recorder.lines if line[0].y()==line[1].y()]
+    assert vertical and horizontal
+    assert all(line[0].y()==0 and line[1].y()==view.height() for line in vertical)
+    assert all(line[0].x()==0 and line[1].x()==view.width() for line in horizontal)
+    assert min(line[0].x() for line in vertical)<32 and max(line[0].x() for line in vertical)>view.width()-32
+    assert min(line[0].y() for line in horizontal)<32 and max(line[0].y() for line in horizontal)>view.height()-32
 
 def test_dmd_standard_safe_bindings_and_optional_numpad():
     bindings=PROFILE_BINDINGS[NavigationProfile.DMD_STANDARD];assert bindings["forward"]=="Up" and bindings["up"]=="PageUp" and "W" not in bindings.values()

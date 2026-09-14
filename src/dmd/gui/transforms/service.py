@@ -13,6 +13,10 @@ class TransformValues:
 
 
 class TransformService:
+    @staticmethod
+    def constrained_rotation(degrees_value,precision=False,increment=45.0):
+        value=float(degrees_value)
+        return round(value/float(increment))*float(increment) if precision else value
     def translated_footprint(self,footprint,dx,dy):return tuple((x+dx,y+dy) for x,y in footprint)
     def rotated_footprint(self,footprint,degrees,pivot=(0,0)):
         angle=radians(degrees);c=cos(angle);s=sin(angle);px,py=pivot

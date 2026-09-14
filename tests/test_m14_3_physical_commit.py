@@ -44,9 +44,24 @@ def test_transaction_with_blocked_unit_commits_none():
     assert value.physical_world==before
 
 
-def test_curve_is_preserved_in_authoring_and_blocked_from_silent_physical_loss():
-    value=project();obj=value.semantic_world.get("semantic:room-a");obj.properties["radius"]=8;proposal=PhysicalCommitService().propose(value,(obj.id,),CommitScope.SELECTED)
-    assert not proposal.can_commit and any(item.code=="CURVE_PHYSICAL_APPROXIMATION_UNSUPPORTED" for item in proposal.diagnostics)
+def test_curve_is_preserved_in_authoring_and_derived_as_grid_safe_bevels():
+    value=project();obj=value.semantic_world.get("semantic:room-a")
+    obj.footprint=((0,0),(128,0),(128,96),(124,104),(116,112),(104,124),(96,128),(0,128))
+    obj.properties.update({"curve_representation":"PARAMETRIC_RADIUS","corner_radius_segments":6,"corner_radius_grid_size":16.0})
+    authored=copy.deepcopy(obj.footprint)
+    proposal=PhysicalCommitService().propose(value,(obj.id,),CommitScope.SELECTED)
+    assert proposal.can_commit and obj.footprint==authored
+    physical=proposal.units[0].physical_object;approximation=physical.properties["curve_approximation"]
+    assert approximation["method"]=="GRID_COMPATIBLE_BEVEL_CHAIN"
+    assert approximation["source_geometry_mutated"] is False
+    assert approximation["derived_vertex_count"]<approximation["source_vertex_count"]
+
+
+def test_curve_grid_collapse_blocks_proposal_with_structured_diagnostic():
+    value=project();obj=value.semantic_world.get("semantic:room-a");obj.footprint=((1,1),(6,1),(6,6),(1,6))
+    obj.properties.update({"curve_representation":"PARAMETRIC_RADIUS","corner_radius_segments":4,"corner_radius_grid_size":16.0})
+    proposal=PhysicalCommitService().propose(value,(obj.id,),CommitScope.SELECTED)
+    assert not proposal.can_commit and proposal.units[0].diagnostics[0].code=="CURVE_APPROXIMATION_COLLAPSED"
 
 
 def test_all_commit_scopes_resolve_the_expected_authoritative_units():

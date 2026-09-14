@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from dmd.core.decomposition import decompose_to_convex
 from dmd.core.footprint import Footprint2D,Point2D
 from dmd.core.geometry import create_convex_prism_brush
+from dmd.core.extrusion import mitered_boundary_wall_quad
 from dmd.core.shell import StructuralShell
 from dmd.project.semantic_spatial import EPS,_parts,_subtract
 
@@ -60,13 +61,17 @@ def build_resolved_corridor_shell(obj,resolution,material="_emptyname"):
         fp=Footprint2D(points=[Point2D(*point) for point in region])
         for part in decompose_to_convex(fp):
             points=[(value.x,value.y) for value in part.normalized_vertices()];floor.append(create_convex_prism_brush(points,z0-t,z0,material));ceiling.append(create_convex_prism_brush(points,z1,z1+t,material))
-    polygon=tuple(obj.footprint);signed=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon,polygon[1:]+polygon[:1]));direction=1 if signed>=0 else -1
+    polygon=tuple(obj.footprint);signed=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon,polygon[1:]+polygon[:1]));direction=1 if signed>=0 else -1;finish=obj.properties.get("connection_finish","ROOM_COVERED_STRAIGHT");connection_points=tuple(point for value in resolution.boundary_segments if value.disposition=="MERGED_INTERNAL_BOUNDARY" for point in (value.start,value.end))
     for segment in resolution.boundary_segments:
         if segment.disposition!="EXTERIOR_BOUNDARY":continue
         a,b=segment.start,segment.end;dx,dy=b[0]-a[0],b[1]-a[1];length=(dx*dx+dy*dy)**.5
         if length<=EPS:continue
-        # Interior normal for CCW is left of the directed edge.
-        nx,ny=direction*(-dy/length),direction*(dx/length);quad=(a,b,(b[0]+nx*t,b[1]+ny*t),(a[0]+nx*t,a[1]+ny*t));walls.append(create_convex_prism_brush(quad,z0,z1,material))
+        quad=list(mitered_boundary_wall_quad(polygon,segment.source_edge,a,b,t))
+        if finish=="ROOM_COVERED_STRAIGHT":
+            nx,ny=direction*(-dy/length),direction*(dx/length)
+            if any((a[0]-p[0])**2+(a[1]-p[1])**2<=EPS**2 for p in connection_points):quad[3]=(a[0]+nx*t,a[1]+ny*t)
+            if any((b[0]-p[0])**2+(b[1]-p[1])**2<=EPS**2 for p in connection_points):quad[2]=(b[0]+nx*t,b[1]+ny*t)
+        walls.append(create_convex_prism_brush(tuple(quad),z0,z1,material))
     return StructuralShell(floor_brushes=floor,wall_brushes=walls,ceiling_brushes=ceiling)
 
 def resolve_room_partitions(objects,intervals):
@@ -99,6 +104,6 @@ def build_resolved_room_shell(obj,resolution,material="_emptyname"):
         if length<=EPS:continue
         nx,ny=direction*(-dy/length),direction*(dx/length)
         if segment.disposition=="CANONICAL_SHARED_BOUNDARY":quad=((a[0]-nx*t/2,a[1]-ny*t/2),(b[0]-nx*t/2,b[1]-ny*t/2),(b[0]+nx*t/2,b[1]+ny*t/2),(a[0]+nx*t/2,a[1]+ny*t/2))
-        else:quad=(a,b,(b[0]+nx*t,b[1]+ny*t),(a[0]+nx*t,a[1]+ny*t))
+        else:quad=mitered_boundary_wall_quad(polygon,segment.source_edge,a,b,t)
         walls.append(create_convex_prism_brush(quad,z0,z1,material))
     return StructuralShell(floor_brushes=floor,wall_brushes=walls,ceiling_brushes=ceiling)

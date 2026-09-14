@@ -93,7 +93,13 @@ class GeometryComplexityAnalyzer:
                 valid = False
         part_count = len(parts)
         minimum_angle = self._minimum_internal_angle(footprint) if valid else 0
-        clearance = self._minimum_nonadjacent_edge_distance(footprint) if valid else 0
+        # A chain of short bevel Edges is not a narrow passage. Measuring the
+        # distance between its non-adjacent neighbours makes rounded convex
+        # corners falsely reject otherwise safe Hollow walls. For convex
+        # regions use a conservative minimum projected half-width; retain the
+        # channel-distance test for concave regions where actual necks exist.
+        clearance = (self._minimum_convex_width(footprint) if convex else
+                     self._minimum_nonadjacent_edge_distance(footprint)) if valid else 0
         recommended = clearance / 2 if clearance != float("inf") and clearance > 0 else None
         overlap = bool(valid and recommended is not None and wall_thickness > recommended)
         if overlap:
@@ -166,6 +172,17 @@ class GeometryComplexityAnalyzer:
             cross = first[0] * second[1] - first[1] * second[0]
             angles.append(360 - angle if cross > 0 else angle)
         return min(angles)
+
+    @staticmethod
+    def _minimum_convex_width(footprint: Footprint2D) -> float:
+        vertices=footprint.normalized_vertices();widths=[]
+        for edge in footprint.edges:
+            dx=edge.end_vertex.x-edge.start_vertex.x;dy=edge.end_vertex.y-edge.start_vertex.y
+            length=hypot(dx,dy)
+            if length<=1e-9:continue
+            normal=(dy/length,-dx/length);values=[vertex.x*normal[0]+vertex.y*normal[1] for vertex in vertices]
+            widths.append(max(values)-min(values))
+        return min(widths,default=0)
 
     @staticmethod
     def _minimum_nonadjacent_edge_distance(footprint: Footprint2D) -> float:

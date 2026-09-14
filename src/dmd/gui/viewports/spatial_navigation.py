@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
-from math import cos,radians,sin
+from math import atan2,cos,degrees,hypot,radians,sin
 from time import monotonic
 
 from PySide6.QtCore import Qt
@@ -71,6 +71,15 @@ class SpatialNavigationService:
     def look(self,yaw_delta,pitch_delta):
         if self.mode is not SpatialView.FREE:return False
         self.free.look(yaw_delta,pitch_delta);return True
+    def rotate_perspective_quarter(self,direction=1):
+        """Orbit the persistent Perspective camera through four world quadrants."""
+        if self.mode is not SpatialView.PERSPECTIVE:return False
+        state=self.states[SpatialView.PERSPECTIVE];tx,ty,tz=state.target;px,py,pz=state.position;dx,dy=px-tx,py-ty
+        if int(direction)>=0:dx,dy=dy,-dx
+        else:dx,dy=-dy,dx
+        state.position=(tx+dx,ty+dy,pz);look_x,look_y,look_z=tx-state.position[0],ty-state.position[1],tz-pz;horizontal=hypot(look_x,look_y)
+        state.yaw=degrees(atan2(look_x,look_y))%360;state.pitch=degrees(atan2(look_z,horizontal))
+        return True
     def clear_input(self):self.free.clear_input()
     @staticmethod
     def direction_for_key(key,modifiers=Qt.KeyboardModifier.NoModifier):

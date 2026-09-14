@@ -28,7 +28,7 @@ class SelectionService(QObject):
     component_changed=Signal(object)
 
     def __init__(self,parent=None):
-        super().__init__(parent);self._ids=[];self._mode=SelectionMode.OBJECT;self._component=None
+        super().__init__(parent);self._ids=[];self._mode=SelectionMode.OBJECT;self._component=None;self._components=[]
 
     @property
     def selected_ids(self): return tuple(self._ids)
@@ -38,18 +38,24 @@ class SelectionService(QObject):
     def mode(self): return self._mode
     @property
     def selected_component(self):return self._component
+    @property
+    def selected_components(self):return tuple(self._components)
 
     def set_mode(self,mode):
         mode=SelectionMode(mode)
         if mode is not self._mode:self._mode=mode;self.clear_component();self.mode_changed.emit(mode.value)
 
-    def select_component(self,component):
+    def select_component(self,component,*,toggle=False,additive=False):
         if not isinstance(component,ComponentRef):raise TypeError("INVALID_COMPONENT_REFERENCE")
-        self.select(component.brush_id)
-        if component!=self._component:self._component=component;self.component_changed.emit(component)
+        values=list(self._components)
+        if toggle:values.remove(component) if component in values else values.append(component)
+        elif additive:
+            if component not in values:values.append(component)
+        else:values=[component]
+        self._components=values;self._component=values[-1] if values else None;self._set(list(dict.fromkeys(value.brush_id for value in values)));self.component_changed.emit(self._component)
 
     def clear_component(self):
-        if self._component is not None:self._component=None;self.component_changed.emit(None)
+        if self._component is not None or self._components:self._component=None;self._components=[];self.component_changed.emit(None)
 
     def select(self,object_id,*,toggle=False,additive=False):
         values=list(self._ids)

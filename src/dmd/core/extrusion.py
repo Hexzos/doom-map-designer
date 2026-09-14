@@ -71,6 +71,40 @@ def _offset_convex_polygon(
     return result
 
 
+def mitered_boundary_wall_quad(
+    polygon: list[tuple[float, float]] | tuple[tuple[float, float], ...],
+    edge_index: int,
+    start: tuple[float, float],
+    end: tuple[float, float],
+    thickness: float,
+    epsilon: float = 1e-7,
+) -> tuple[tuple[float, float], ...]:
+    """Return one inward wall strip with miters only at authored corners.
+
+    A segment introduced inside an authored Edge (opening/shared-boundary cut)
+    keeps a square end. This prevents a doorway endpoint from being treated as
+    a polygon corner while preserving diagonal joins at the original vertices.
+    """
+    points=[(float(x),float(y)) for x,y in polygon];count=len(points)
+    if count<3 or not 0<=edge_index<count or thickness<=0:raise ValueError("MITER_WALL_INPUT_INVALID")
+    signed=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(points,points[1:]+points[:1]));direction=1 if signed>=0 else -1
+    def shifted_line(index):
+        a,b=points[index],points[(index+1)%count];dx,dy=b[0]-a[0],b[1]-a[1];length=hypot(dx,dy)
+        if length<=epsilon:raise ValueError("MITER_WALL_ZERO_EDGE")
+        normal=(direction*-dy/length,direction*dx/length)
+        return (a[0]+normal[0]*thickness,a[1]+normal[1]*thickness),(dx,dy),normal
+    def intersection(first,second,fallback):
+        pa,da,_=first;pb,db,_=second;den=da[0]*db[1]-da[1]*db[0]
+        if abs(den)<=epsilon:return fallback
+        delta=(pb[0]-pa[0],pb[1]-pa[1]);scale=(delta[0]*db[1]-delta[1]*db[0])/den
+        return pa[0]+scale*da[0],pa[1]+scale*da[1]
+    current=shifted_line(edge_index);normal=current[2];outer_a,outer_b=points[edge_index],points[(edge_index+1)%count]
+    inset_start=(start[0]+normal[0]*thickness,start[1]+normal[1]*thickness);inset_end=(end[0]+normal[0]*thickness,end[1]+normal[1]*thickness)
+    if hypot(start[0]-outer_a[0],start[1]-outer_a[1])<=epsilon:inset_start=intersection(shifted_line(edge_index-1),current,inset_start)
+    if hypot(end[0]-outer_b[0],end[1]-outer_b[1])<=epsilon:inset_end=intersection(current,shifted_line((edge_index+1)%count),inset_end)
+    return (start,end,inset_end,inset_start)
+
+
 def build_hollow_shell(
     footprint: Footprint2D,
     extrusion: ExtrusionDefinition,

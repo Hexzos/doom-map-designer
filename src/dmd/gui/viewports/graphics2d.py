@@ -35,6 +35,7 @@ class Graphics2DViewport(QGraphicsView):
     paste_requested=Signal()
     semantic_dropped=Signal(str,str)
     draw_candidate_changed=Signal(bool)
+    radius_preview_changed=Signal(bool)
 
     def __init__(self,grid_service,selection_service,parent=None,snap_service=None):
         self.last_move_observation={};self.last_anchor_observation={};self._gesture_sequence=0;self._active_gesture_id=None
@@ -331,26 +332,29 @@ class Graphics2DViewport(QGraphicsView):
         if self._polyline_item is not None and shiboken6.isValid(self._polyline_item):self.scene_model.removeItem(self._polyline_item)
         self._polyline_points=None;self._polyline_item=None;self._clear_snap_marker();self.interaction_status.emit("Polyline cancelled · Project unchanged")
 
-    def begin_corner_radius(self,radius=16,segments=None):
+    def begin_corner_radius(self,radius=16,segments=None,grid_size=None):
         from dmd.project.corner_radius import SVGCornerRadiusService
         selected_nodes=self.edit_mode is VectorEditMode.NODE and len(self.selected_vertices)==1;owners={value[0] for value in self.selected_vertices} if selected_nodes else set()
         if len(owners)!=1:raise ValueError("CORNER_RADIUS_REQUIRES_ONE_SELECTED_NODE")
         object_id=next(iter(owners));obj=self.project.semantic_world.get(object_id)
         if obj is None or len(obj.footprint)<3 or obj.properties.get("geometry_closed") is False:raise ValueError("CORNER_RADIUS_REQUIRES_CLOSED_SVG")
-        indices=tuple(value[1] for value in self.selected_vertices);maximum,_theta=SVGCornerRadiusService().safe_limit(obj.footprint,indices[0]);candidate=SVGCornerRadiusService().propose(obj,indices,radius,segments,self.grid_service.value);self._radius_operation={"object_id":object_id,"indices":indices,"radius":candidate.radius,"requested_radius":float(radius),"max_radius":maximum,"initial":candidate.radius,"segments":candidate.segments,"candidate":candidate,"start_x":self.mapFromGlobal(self.cursor().pos()).x()};self._render_corner_radius();return candidate
+        grid_size=float(self.grid_service.value if grid_size is None else grid_size);indices=tuple(value[1] for value in self.selected_vertices);maximum,_theta=SVGCornerRadiusService().safe_limit(obj.footprint,indices[0],grid_size);candidate=SVGCornerRadiusService().propose(obj,indices,radius,segments,grid_size);self._radius_operation={"object_id":object_id,"indices":indices,"radius":candidate.radius,"requested_radius":float(radius),"max_radius":maximum,"initial":candidate.radius,"segments":candidate.segments,"grid_size":grid_size,"candidate":candidate,"start_x":self.mapFromGlobal(self.cursor().pos()).x()};self._render_corner_radius();self.radius_preview_changed.emit(True);return candidate
     def _update_corner_radius(self,radius):
         from dmd.project.corner_radius import SVGCornerRadiusService
         state=self._radius_operation
-        try:state["candidate"]=SVGCornerRadiusService().propose(self.project.semantic_world.get(state["object_id"]),state["indices"],radius,None,self.grid_service.value);state["radius"]=state["candidate"].radius;state["segments"]=state["candidate"].segments;self._render_corner_radius()
+        try:state["candidate"]=SVGCornerRadiusService().propose(self.project.semantic_world.get(state["object_id"]),state["indices"],radius,None,state["grid_size"]);state["radius"]=state["candidate"].radius;state["segments"]=state["candidate"].segments;self._render_corner_radius()
         except ValueError as error:self.interaction_status.emit(str(error))
     def _render_corner_radius(self):
         if self._radius_item is not None and shiboken6.isValid(self._radius_item):self.scene_model.removeItem(self._radius_item)
         state=self._radius_operation;self._radius_item=QGraphicsPolygonItem(QPolygonF([QPointF(*p) for p in state["candidate"].footprint]));self._radius_item.setPen(QPen(QColor("#80cbc4"),3,Qt.PenStyle.DashLine));self._radius_item.setBrush(QBrush(QColor(38,166,154,35)));self._radius_item.setZValue(1600);self.scene_model.addItem(self._radius_item);self.interaction_status.emit(f"CORNER RADIUS · {state['radius']:.2f}u effective · max {state['max_radius']:.2f}u · {state['segments']} segments · Enter/LMB confirms · Esc/RMB cancels")
     def confirm_corner_radius(self):
-        state=self._radius_operation;self.document.push(RadiusCornerCommand(self.project,state["object_id"],state["indices"],state["radius"],self.document.notify_content_changed,segments=state["segments"]));self._radius_operation=None;self._radius_item=None;self.interaction_status.emit("Corner Radius committed · one Undo step")
+        state=self._radius_operation
+        if state is None:return None
+        self.document.push(RadiusCornerCommand(self.project,state["object_id"],state["indices"],state["radius"],self.document.notify_content_changed,segments=state["segments"],grid_size=state["grid_size"]));self._radius_operation=None;self._radius_item=None;self.radius_preview_changed.emit(False);self.interaction_status.emit("Corner Radius committed · one Undo step")
     def cancel_corner_radius(self):
+        if self._radius_operation is None:return None
         if self._radius_item is not None and shiboken6.isValid(self._radius_item):self.scene_model.removeItem(self._radius_item)
-        self._radius_operation=None;self._radius_item=None;self.interaction_status.emit("Corner Radius cancelled · Project unchanged")
+        self._radius_operation=None;self._radius_item=None;self.radius_preview_changed.emit(False);self.interaction_status.emit("Corner Radius cancelled · Project unchanged")
     def drawBackground(self,painter,rect):
         painter.fillRect(rect,QColor("#202428"));zoom=abs(self.transform().m11())
         if not self.grid_service.visible:return
@@ -433,7 +437,7 @@ class Graphics2DViewport(QGraphicsView):
         margin=8/max(abs(self.transform().m11()),1e-9);positions={"nw":QPointF(rect.left()-margin,rect.top()-margin),"n":QPointF(rect.center().x(),rect.top()-margin),"ne":QPointF(rect.right()+margin,rect.top()-margin),"e":QPointF(rect.right()+margin,rect.center().y()),"se":QPointF(rect.right()+margin,rect.bottom()+margin),"s":QPointF(rect.center().x(),rect.bottom()+margin),"sw":QPointF(rect.left()-margin,rect.bottom()+margin),"w":QPointF(rect.left()-margin,rect.center().y())};cursors={"n":Qt.CursorShape.SizeVerCursor,"s":Qt.CursorShape.SizeVerCursor,"e":Qt.CursorShape.SizeHorCursor,"w":Qt.CursorShape.SizeHorCursor,"nw":Qt.CursorShape.SizeFDiagCursor,"se":Qt.CursorShape.SizeFDiagCursor,"ne":Qt.CursorShape.SizeBDiagCursor,"sw":Qt.CursorShape.SizeBDiagCursor}
         for name,position in positions.items():
             handle=QGraphicsRectItem(-5,-5,10,10);handle.setPos(position);handle.setData(10,"resize:"+name);handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#fff176")));handle.setCursor(cursors[name]);handle.setToolTip("Resize"+(" proportionally (Shift)" if len(name)==2 else ""));self.scene_model.addItem(handle);self._transform_items.append(handle)
-        offset=28/max(abs(self.transform().m11()),1e-9);top=QPointF(rect.center().x(),rect.top());rotation=QPointF(top.x(),top.y()-offset);line=self.scene_model.addLine(top.x(),top.y(),rotation.x(),rotation.y(),pen);line.setZValue(195);self._transform_items.append(line);handle=QGraphicsEllipseItem(-6,-6,12,12);handle.setPos(rotation);handle.setData(10,"rotate");handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#80cbc4")));handle.setCursor(Qt.CursorShape.CrossCursor);handle.setToolTip("Rotate · 15° angle snap");self.scene_model.addItem(handle);self._transform_items.append(handle)
+        offset=28/max(abs(self.transform().m11()),1e-9);top=QPointF(rect.center().x(),rect.top());rotation=QPointF(top.x(),top.y()-offset);line=self.scene_model.addLine(top.x(),top.y(),rotation.x(),rotation.y(),pen);line.setZValue(195);self._transform_items.append(line);handle=QGraphicsEllipseItem(-6,-6,12,12);handle.setPos(rotation);handle.setData(10,"rotate");handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#80cbc4")));handle.setCursor(Qt.CursorShape.CrossCursor);handle.setToolTip("Rotate · hold Shift for 45° increments");self.scene_model.addItem(handle);self._transform_items.append(handle)
     def _begin_visual_transform(self,kind,point):
         ids=self.selection_service.selected_ids;originals={value:tuple(self.project.semantic_world.get(value).footprint) for value in ids};rect=self._selected_bounds();pivot=rect.center();start_angle=degrees(atan2(point.y()-pivot.y(),point.x()-pivot.x()));self._transform={"kind":kind,"axis":None,"start":point,"bounds":rect,"pivot":pivot,"start_angle":start_angle,"originals":originals,"preview":originals};self._clear_transform_handles();self.interaction_status.emit("Rotate" if kind=="rotate" else "Resize"+kind.split(":",1)[1].upper())
     def _preview_visual_transform(self,point,modifiers):
@@ -462,7 +466,9 @@ class Graphics2DViewport(QGraphicsView):
             if grid:preview={value:tuple(self.snap_service.snap_point(x,y) for x,y in points) for value,points in preview.items()}
             label=f"SCALE · {state.get('axis') or 'FREE'} · {sx:g}, {sy:g}"
         else:
-            pivot=state["pivot"];raw=degrees(atan2(point.y()-pivot.y(),point.x()-pivot.x()))-state["start_angle"];angle=self.snap_service.snap_angle(raw) if SnapMode.ANGLE in self.snap_service.enabled and not modifiers & Qt.KeyboardModifier.AltModifier else raw;preview={value:TransformService().rotated_footprint(points,angle,(pivot.x(),pivot.y())) for value,points in state["originals"].items()};state["angle"]=angle;label=f"Rotation: {angle:g}°";candidate=None
+            pivot=state["pivot"];raw=degrees(atan2(point.y()-pivot.y(),point.x()-pivot.x()))-state["start_angle"]
+            angle=TransformService.constrained_rotation(raw,True) if modifiers & Qt.KeyboardModifier.ShiftModifier else self.snap_service.snap_angle(raw) if SnapMode.ANGLE in self.snap_service.enabled and not modifiers & Qt.KeyboardModifier.AltModifier else raw
+            preview={value:TransformService().rotated_footprint(points,angle,(pivot.x(),pivot.y())) for value,points in state["originals"].items()};state["angle"]=angle;label=f"Rotation: {angle:g}°"+(" · Shift 45°" if modifiers & Qt.KeyboardModifier.ShiftModifier else "");candidate=None
         for object_id,points in preview.items():self.items_by_id[object_id].setPolygon(QPolygonF([QPointF(*value) for value in points]))
         state["preview"]=preview;self.interaction_status.emit(label+(f" · Snap: {candidate.mode.value.title()}" if candidate else ""));self.viewport().update()
     def _restore_preview(self):

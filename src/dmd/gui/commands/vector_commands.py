@@ -156,7 +156,7 @@ class ChamferCornerCommand(ReplaceFootprintCommand):
 
 
 class RadiusCornerCommand(ReplaceFootprintCommand):
-    def __init__(self,project,object_id,vertex_index,radius,on_change=None,segments=4):
+    def __init__(self,project,object_id,vertex_index,radius,on_change=None,segments=4,grid_size=16):
         from dmd.project.corner_radius import SVGCornerRadiusService
         indices=(vertex_index,) if isinstance(vertex_index,int) else tuple(vertex_index);obj=_object(project,object_id)
         try:candidate=SVGCornerRadiusService().propose(obj,indices,radius,segments)
@@ -165,7 +165,7 @@ class RadiusCornerCommand(ReplaceFootprintCommand):
             raise
         radii=dict(obj.properties.get("corner_radii",{}))
         for index in indices:radii[str(index)]=float(candidate.radius)
-        super().__init__(project,object_id,candidate.footprint,"RADIUS",on_change,None,f"Radius {len(indices)} Corner(s) of {obj.name}",{"corner_radii":radii,"corner_radius_requested":float(radius),"corner_radius_effective":float(candidate.radius),"curve_representation":"PARAMETRIC_RADIUS","corner_radius_approximation":"SEGMENTED_CIRCULAR_ARC","corner_radius_segments":candidate.segments})
+        super().__init__(project,object_id,candidate.footprint,"RADIUS",on_change,None,f"Radius {len(indices)} Corner(s) of {obj.name}",{"corner_radii":radii,"corner_radius_requested":float(radius),"corner_radius_effective":float(candidate.radius),"curve_representation":"PARAMETRIC_RADIUS","corner_radius_approximation":"SEGMENTED_CIRCULAR_ARC","corner_radius_segments":candidate.segments,"corner_radius_grid_size":float(grid_size)})
 
 
 class DuplicateSemanticObjectCommand(VectorCommand):

@@ -69,19 +69,32 @@ class BrushAuthoringService:
         physical_id=physical_id or new_id("physical");roles=proposal.metadata.get("brush_roles",[proposal.operation]*len(proposal.brushes));return PhysicalObject(physical_id,name,"BRUSH_GROUP",proposal.brushes,properties={"provenance":provenance,"physical_override_state":"MANUALLY_ADDED","brush_ids":[f"brush:{physical_id}:{i}" for i in range(len(proposal.brushes))],"brush_roles":list(roles),"internal_edit_locked":False,"m14_16":{"operation":proposal.operation,"source_ids":list(proposal.source_ids),**proposal.metadata}})
 
 class PhysicalCSGService:
-    """Exact deterministic CSG for axis-aligned convex plane solids."""
+    """Deterministic convex CSG; AABBs are broad-phase rejection only."""
     def subtract(self,target,cutter):
         a,b=_bounds(target),_bounds(cutter);hit=_intersection(a,b)
         if hit is None:return BrushAuthoringProposal(CSGOperation.SUBTRACT.value,AuthoringStatus.ACCEPTED,(target,),metadata={"m14_15_services":["BrushCandidate validation"]})
-        x0,y0,z0,x1,y1,z1=a;hx0,hy0,hz0,hx1,hy1,hz1=hit;boxes=[]
-        for value in ((x0,y0,z0,hx0,y1,z1),(hx1,y0,z0,x1,y1,z1),(hx0,y0,z0,hx1,hy0,z1),(hx0,hy1,z0,hx1,y1,z1),(hx0,hy0,z0,hx1,hy1,hz0),(hx0,hy0,hz1,hx1,hy1,z1)):
-            if _volume(value)>1e-6:boxes.append(value)
-        if not boxes:return BrushAuthoringProposal(CSGOperation.SUBTRACT.value,AuthoringStatus.EMPTY,(),diagnostics=(AuthoringDiagnostic("CSG_TARGET_REMOVED","Cutter completely removes target.","INFO"),))
-        return self._result(CSGOperation.SUBTRACT,boxes,target.material,{"removed_volume":_volume(hit),"material_policy":"surviving target faces preserved; new cut faces inherit cutter","m14_15_services":["BrushCandidate validation","complexity/fidelity policy"]},(target,),cutter.surfaces[0])
+        exact=self._solid_from_planes([*target.planes,*cutter.planes],[*target.surfaces,*cutter.surfaces],target.material)
+        if exact is None:return BrushAuthoringProposal(CSGOperation.SUBTRACT.value,AuthoringStatus.ACCEPTED,(target,),metadata={"exact_intersection":False,"aabb_overlap":True})
+        remaining=target;fragments=[]
+        for index,plane in enumerate(cutter.planes):
+            surface=cutter.surfaces[index] if index<len(cutter.surfaces) else SurfaceState(material=cutter.material,provenance="CSG_CUT_FACE")
+            outside,inside=self._split_equation_parts(remaining,plane,surface)
+            if outside is not None:fragments.append(outside)
+            if inside is None:
+                # This cutter half-space misses the remainder, so there is no
+                # true solid intersection despite the broad-phase AABB hit.
+                remaining=None;break
+            remaining=inside
+        if remaining is target:return BrushAuthoringProposal(CSGOperation.SUBTRACT.value,AuthoringStatus.ACCEPTED,(target,))
+        if not fragments:return BrushAuthoringProposal(CSGOperation.SUBTRACT.value,AuthoringStatus.EMPTY,(),diagnostics=(AuthoringDiagnostic("CSG_TARGET_REMOVED","Cutter completely removes target.","INFO"),))
+        return self._brush_result(CSGOperation.SUBTRACT,fragments,{"removed_volume":_volume(hit),"exact_halfspace_csg":True,"material_policy":"surviving target faces preserved; new cut faces inherit cutter","m14_15_services":["BrushCandidate validation","complexity/fidelity policy"]})
     def intersect(self,first,second):
         hit=_intersection(_bounds(first),_bounds(second))
         if hit is None:return BrushAuthoringProposal(CSGOperation.INTERSECT.value,AuthoringStatus.EMPTY,(),diagnostics=(AuthoringDiagnostic("CSG_EMPTY_INTERSECTION","Brushes do not overlap.","INFO"),))
-        return self._result(CSGOperation.INTERSECT,(hit,),first.material,{"material_policy":"matching source faces preserved; new faces inherit first"},(first,second),first.surfaces[0])
+        planes=[*first.planes,*second.planes];surfaces=[*first.surfaces,*second.surfaces]
+        candidate=self._solid_from_planes(planes,surfaces,first.material)
+        if candidate is None:return BrushAuthoringProposal(CSGOperation.INTERSECT.value,AuthoringStatus.EMPTY,(),diagnostics=(AuthoringDiagnostic("CSG_EMPTY_INTERSECTION","AABBs overlap but convex solids do not.","INFO"),),metadata={"aabb_overlap":True,"exact_intersection":False})
+        return self._brush_result(CSGOperation.INTERSECT,(candidate,),{"exact_halfspace_csg":True,"material_policy":"matching source faces preserved"})
     def merge(self,first,second):
         a,b=_bounds(first),_bounds(second);union=(min(a[0],b[0]),min(a[1],b[1]),min(a[2],b[2]),max(a[3],b[3]),max(a[4],b[4]),max(a[5],b[5]));overlap=_intersection(a,b);expected=_volume(a)+_volume(b)-(_volume(overlap) if overlap else 0)
         if abs(_volume(union)-expected)>1e-6:return BrushAuthoringProposal(CSGOperation.MERGE.value,AuthoringStatus.REJECTED,(),diagnostics=(AuthoringDiagnostic("CSG_NON_CONVEX_UNION","Selection cannot become one convex Brush."),))
@@ -109,17 +122,31 @@ class PhysicalCSGService:
         return BrushAuthoringProposal(CSGOperation.CLIP.value,AuthoringStatus.ACCEPTED,tuple(values),metadata={"clip_plane":clip_plane,"keep":keep,"material_policy":"inherited faces preserved; cap inherits source face material"})
     @staticmethod
     def _clip_plane_parts(solid,clip_plane):
-        plane=clip_plane.equation();surface=solid.surfaces[0] if solid.surfaces else SurfaceState(material=solid.material,provenance="CLIP_CAP");service=PlaneSolidService();values=[]
+        plane=clip_plane.equation();surface=solid.surfaces[0] if solid.surfaces else SurfaceState(material=solid.material,provenance="CLIP_CAP")
+        return PhysicalCSGService._split_equation_parts(solid,plane,surface)
+    @staticmethod
+    def _split_equation_parts(solid,plane,surface):
+        values=[]
         for cap in (Plane(-plane.a,-plane.b,-plane.c,-plane.d),plane):
-            planes=[*solid.planes,cap];surfaces=[*solid.surfaces,surface];vertices=[]
-            for indices in combinations(range(len(planes)),3):
-                point=_plane_intersection(*(planes[index] for index in indices))
-                if point is not None and all(item.a*point[0]+item.b*point[1]+item.c*point[2]+item.d<=1e-6 for item in planes) and not any(sum((point[i]-other[i])**2 for i in range(3))<=1e-12 for other in vertices):vertices.append(point)
-            active=[index for index,item in enumerate(planes) if sum(abs(item.a*point[0]+item.b*point[1]+item.c*point[2]+item.d)<=1e-5 for point in vertices)>=3]
-            candidate=Brush([planes[index] for index in active],solid.material,[surfaces[index] for index in active])
-            try:values.append(service._validated(candidate))
-            except ValueError:values.append(None)
+            values.append(PhysicalCSGService._solid_from_planes([*solid.planes,cap],[*solid.surfaces,surface],solid.material))
         return tuple(values)
+    @staticmethod
+    def _solid_from_planes(planes,surfaces,material):
+        vertices=[]
+        for indices in combinations(range(len(planes)),3):
+            point=_plane_intersection(*(planes[index] for index in indices))
+            if point is not None and all(item.a*point[0]+item.b*point[1]+item.c*point[2]+item.d<=1e-6 for item in planes) and not any(sum((point[i]-other[i])**2 for i in range(3))<=1e-12 for other in vertices):vertices.append(point)
+        active=[index for index,item in enumerate(planes) if sum(abs(item.a*point[0]+item.b*point[1]+item.c*point[2]+item.d)<=1e-5 for point in vertices)>=3]
+        if len(vertices)<4 or len(active)<4:return None
+        candidate=Brush([planes[index] for index in active],material,[surfaces[index] for index in active])
+        try:return PlaneSolidService()._validated(candidate)
+        except ValueError:return None
+    @staticmethod
+    def _brush_result(operation,brushes,metadata=None):
+        values=tuple(brushes)
+        if not values or any(PlaneSolidService().analyze(value).status is PhysicalSafetyStatus.BLOCKED for value in values):return BrushAuthoringProposal(operation.value if isinstance(operation,Enum) else str(operation),AuthoringStatus.REJECTED,(),diagnostics=(AuthoringDiagnostic("CSG_INVALID_RESULT","Result failed Brush Safety."),))
+        name=operation.value if isinstance(operation,Enum) else str(operation)
+        return BrushAuthoringProposal(name,AuthoringStatus.ACCEPTED,values,metadata=metadata or {})
     def extrude_face(self,solid,face_index,distance):
         if distance<=0:raise ValueError("EXTRUSION_DISTANCE_INVALID")
         report=PlaneSolidService().analyze(solid);face=solid.planes[face_index];axis=max(range(3),key=lambda i:abs((face.a,face.b,face.c)[i]));normal=(face.a,face.b,face.c)[axis];bounds=list(report.metrics.bounds);lo,hi=((0,3),(1,4),(2,5))[axis];adj=list(bounds)

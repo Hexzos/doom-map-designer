@@ -48,7 +48,9 @@ def test_square_and_wide_l_are_not_corridor_false_positives():
 def test_rounded_l_curve_provenance_survives_project_round_trip_and_blocks_wrong_physical(tmp_path):
     project=DMDProject.new("Rounded L");session=SvgProjectImportService().import_svg(project,SVG/"dmd_m14_7_rounded_l_corridor.svg");obj=project.semantic_world.get(session.semantic_object_ids[0]);assert obj.kind=="REFERENCE" and obj.properties["curve_segments"]>0;SvgAuthoringPropertyCommand(project,obj.id,"kind","CORRIDOR").redo();SvgAuthoringPropertyCommand(project,obj.id,"height",128).redo();SvgAuthoringPropertyCommand(project,obj.id,"thickness",8).redo()
     path=tmp_path/"rounded-l.dmd";DmdProjectStore().save_as(project,path);restored=DmdProjectStore().open(path).semantic_world.get(obj.id);assert restored.properties["curve_source"]=="SVG_PARAMETRIC_PRESERVED"
-    proposal=PhysicalCommitService().propose(project,(obj.id,),CommitScope.AFFECTED);assert not proposal.can_commit and any(d.code=="CURVE_PHYSICAL_APPROXIMATION_UNSUPPORTED" for unit in proposal.units for d in unit.diagnostics)
+    source_footprint=tuple(obj.footprint);proposal=PhysicalCommitService().propose(project,(obj.id,),CommitScope.AFFECTED);assert proposal.can_commit and obj.footprint==source_footprint
+    approximation=proposal.units[0].physical_object.properties["curve_approximation"]
+    assert approximation["method"]=="GRID_COMPATIBLE_BEVEL_CHAIN" and approximation["source_geometry_mutated"] is False
 
 
 def test_diagonal_exact_segment_and_true_gap_distance():

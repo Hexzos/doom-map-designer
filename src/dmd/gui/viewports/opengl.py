@@ -100,7 +100,19 @@ class OpenGLViewport(QOpenGLWidget):
         painter.end()
     def _draw_world_grid(self,painter):
         if self.grid is None or not self.grid.visible:return
-        step=float(self.grid.value);tx,ty,tz=self.camera.target;cx,cy,cz=round(tx/step),round(ty/step),round(tz/step);radius=32;segments=[]
+        step=float(self.grid.value)
+        if self.view_mode not in {SpatialView.FREE,SpatialView.PERSPECTIVE}:
+            scale=max(.03,min(4,420/self.camera.distance));pixel_step=step*scale
+            if pixel_step<=0:return
+            origin=self._project((0,0,0));lines=[]
+            x=origin.x()%pixel_step
+            while x<=self.width():lines.append((QPointF(x,0),QPointF(x,self.height())));x+=pixel_step
+            y=origin.y()%pixel_step
+            while y<=self.height():lines.append((QPointF(0,y),QPointF(self.width(),y)));y+=pixel_step
+            painter.setPen(QPen(QColor("#30363c"),1));
+            for start,end in lines:painter.drawLine(start,end)
+            return
+        tx,ty,tz=self.camera.target;cx,cy,cz=round(tx/step),round(ty/step),round(tz/step);scale=max(.03,min(4,420/self.camera.distance));radius=max(32,int(max(self.width(),self.height())/(max(scale*step,1e-9)))+4);segments=[]
         for offset in range(-radius,radius+1):
             if self.view_mode in {SpatialView.FRONT,SpatialView.BACK}:segments.extend(((((cx-radius)*step,0,(cz+offset)*step),((cx+radius)*step,0,(cz+offset)*step)),(((cx+offset)*step,0,(cz-radius)*step),((cx+offset)*step,0,(cz+radius)*step))))
             elif self.view_mode in {SpatialView.LEFT,SpatialView.RIGHT}:segments.extend((((0,(cy-radius)*step,(cz+offset)*step),(0,(cy+radius)*step,(cz+offset)*step)),((0,(cy+offset)*step,(cz-radius)*step),(0,(cy+offset)*step,(cz+radius)*step))))
@@ -143,6 +155,8 @@ class OpenGLViewport(QOpenGLWidget):
         self.update();event.accept()
     def keyPressEvent(self,event):
         if event.isAutoRepeat():event.accept();return
+        if self.view_mode is SpatialView.PERSPECTIVE and event.modifiers()&Qt.KeyboardModifier.AltModifier and event.key() in {Qt.Key.Key_Left,Qt.Key.Key_Right}:
+            self.navigation.rotate_perspective_quarter(1 if event.key()==Qt.Key.Key_Right else -1);self.update();event.accept();return
         if event.key() in {Qt.Key.Key_Delete,Qt.Key.Key_Backspace}:self.delete_requested.emit();event.accept();return
         direction=SpatialNavigationService.direction_for_key(event.key(),event.modifiers())
         if direction and self.navigation.press(direction,SpatialNavigationService.speed_multiplier(event.modifiers())):self.navigation_timer.start();self.update();event.accept();return

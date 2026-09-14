@@ -19,7 +19,7 @@ class SVGCornerRadiusService:
         points=tuple(tuple(map(float,p)) for p in obj.footprint);n=len(points)
         if n<3 or not indices or any(i<0 or i>=n for i in indices):raise ValueError("CORNER_RADIUS_DEGENERATE")
         if len(indices)!=1:raise ValueError("CORNER_RADIUS_REQUIRES_ONE_SELECTED_NODE")
-        maximum,theta=self.safe_limit(points,indices[0]);effective=min(radius,maximum)
+        maximum,theta=self.safe_limit(points,indices[0],grid_size);effective=min(radius,maximum)
         segments=self.adaptive_segments(effective,theta,grid_size) if segments is None else int(segments)
         if segments<1 or segments>64:raise ValueError("CORNER_RADIUS_INVALID_SEGMENTS")
         if radius==0:return RoundedFootprintCandidate(points,radius,segments,indices)
@@ -29,12 +29,22 @@ class SVGCornerRadiusService:
         if not EditableGeometryService().validate(copy).valid:raise ValueError("CORNER_RADIUS_SELF_INTERSECTION")
         return RoundedFootprintCandidate(candidate,effective,segments,indices)
     @staticmethod
-    def safe_limit(points,index):
+    def safe_limit(points,index,grid_size=0):
         corner=points[index];previous=points[index-1];following=points[(index+1)%len(points)];a=hypot(previous[0]-corner[0],previous[1]-corner[1]);b=hypot(following[0]-corner[0],following[1]-corner[1])
         if min(a,b)<=1e-8:raise ValueError("CORNER_RADIUS_DEGENERATE")
         u=((previous[0]-corner[0])/a,(previous[1]-corner[1])/a);v=((following[0]-corner[0])/b,(following[1]-corner[1])/b);theta=acos(max(-1.,min(1.,u[0]*v[0]+u[1]*v[1])))
         if theta<=1e-6 or abs(pi-theta)<=1e-6:raise ValueError("CORNER_RADIUS_DEGENERATE")
-        return min(a,b)*sin(theta/2)/max(cos(theta/2),1e-9)*.95,theta
+        # Leave one physical-grid interval on both incident authored edges.
+        # Without this reserve, a large SVG radius can be valid as floating
+        # point vector geometry but its tangent points quantize onto adjacent
+        # vertices during MAP derivation, collapsing the 2.5D shell.
+        reserve=max(0.0,float(grid_size));shortest=min(a,b)
+        # A node next to an already-authored bevel/arc can legitimately have
+        # an incident segment no longer than one grid unit. Preserve the
+        # historical 5% tangent clearance there; use the stronger one-cell
+        # reserve for normal Polyline/Polygon edges where collapse was seen.
+        available=shortest-reserve if reserve and shortest>reserve*2 else shortest*.95
+        return available*sin(theta/2)/max(cos(theta/2),1e-9),theta
     @staticmethod
     def adaptive_segments(radius,theta,grid_size=16):
         if radius<=0:return 1

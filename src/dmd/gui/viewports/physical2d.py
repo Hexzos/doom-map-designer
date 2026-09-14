@@ -39,6 +39,8 @@ class Physical2DViewport(QGraphicsView):
         self.creation_construction="SOLID";self.creation_thickness=16;self.draw_state=ProvisionalDrawController("BRUSH")
         self.scene_model=QGraphicsScene();super().__init__(self.scene_model,parent);self.grid=grid;self.snap=snap;self.selection=selection;self.visibility=visibility;self.project=None;self.document=None;self.view_mode=SpatialView.FREE;self.navigation=SpatialNavigationService();self.edit_mode=BrushEditMode.OBJECT;self.items_by_id={};self.labels_by_id={};self.label_mode="OFF";self.selected_component=None;self._component_items=[];self.wireframe=False;self._pan=None;self._look=None;self._pick_signature=();self._pick_index=-1;self.navigation_timer=QTimer(self);self.navigation_timer.setInterval(CAMERA_TICK_MS);self.navigation_timer.timeout.connect(self._navigation_tick);self.setFocusPolicy(Qt.FocusPolicy.StrongFocus);self.setMouseTracking(True);self.setAcceptDrops(True);self.setRenderHint(QPainter.RenderHint.Antialiasing);self.setDragMode(QGraphicsView.DragMode.RubberBandDrag);self.scene_model.selectionChanged.connect(self._scene_selection);selection.changed.connect(self._selection_changed);selection.component_changed.connect(self._component_selection_changed)
         self.free_zoom=1.0;self.material_registry=None;self._material_pixmaps={};self.show_semantic_overlay=True;self._object_drag=None;self._gesture_sequence=0;self._active_gesture_id=None;self._authored_path=None;self._authored_path_item=None;self._transform_items=[];self._handle_drag=None;self._keyboard_transform=None;self.authoring_tool="SELECT";self.creation_base_z=0;self.creation_height=128;self._create_drag=None;self._ghost_items=[];self._draw_proposal=None;self._draw_items=[];self._technical_drop_ghost=None;self._svg_candidate=None;self._candidate_items=[];self._candidate_drag=None;self._candidate_external_drag_origin=None;self._clip_operation=None;self._clip_items=[];self.show_dimensions=True;self.show_semantic_profiles=False;self._profile_extrude=None;self._radius_operation=None;self._radius_items=[];self.drop_router=DmdDropRouter(self);self.drop_router.register(CallbackDropHandler(MIME_SVG_CANDIDATE,accept=self._accept_candidate_drop,enter=self._enter_candidate_drop,move=self._move_candidate_drop,leave=self._leave_candidate_drop,drop=self._drop_candidate));self.drop_router.register(CallbackDropHandler(MIME_TECHNICAL,accept=self._accept_technical_drop,move=self._move_technical_drop,leave=lambda p,c:self._clear_technical_drop_ghost(),drop=self._drop_technical))
+        self.texture_display_mode="FULL"
+        self._refreshing_texture_selection=False
         self._create_grid_step=None;self._create_grid_snap=False
     def set_document(self,document):self.document=document
     def set_view_mode(self,mode):
@@ -113,6 +115,11 @@ class Physical2DViewport(QGraphicsView):
     def set_svg_candidate(self,candidate):self._svg_candidate=candidate;self.regenerate()
     def set_semantic_overlay(self,value):self.show_semantic_overlay=bool(value);self.regenerate()
     def set_material_registry(self,registry):self.material_registry=registry;self._material_pixmaps.clear();self.regenerate()
+    def set_texture_display_mode(self,mode):
+        value=str(mode).upper().replace(" ","_")
+        value={"FULL_TEXTURES":"FULL","NO_TEXTURES":"NONE","SELECTED_TEXTURES":"SELECTED","VISIBLE_TEXTURES":"VISIBLE"}.get(value,value)
+        if value not in {"FULL","NONE","SELECTED","VISIBLE"}:raise ValueError("INVALID_TEXTURE_DISPLAY_MODE")
+        if value!=self.texture_display_mode:self.texture_display_mode=value;self.regenerate()
     def drawBackground(self,painter,rect):
         painter.fillRect(rect,QColor("#202428"))
         if not self.grid.visible or self.view_mode in {SpatialView.FREE,SpatialView.PERSPECTIVE}:return
@@ -128,11 +135,18 @@ class Physical2DViewport(QGraphicsView):
             pixmap=decode_texture_pixmap(data,entry.preview_image if entry else "")
             self._material_pixmaps[material]=pixmap if not pixmap.isNull() else None
         return self._material_pixmaps[material]
-    def _material_brush(self,brush,fallback):
+    def _material_brush(self,brush,fallback,show_textures=True):
+        if not show_textures:return QBrush(fallback)
         pixmap=next((p for surface in brush.surfaces if (p:=self._texture_pixmap(surface.material)) is not None),None)
         return QBrush(pixmap) if pixmap is not None else QBrush(fallback)
-    def _project_brush_faces(self,brush,vertices):
-        if self.wireframe or not any(self._texture_pixmap(surface.material) is not None for surface in brush.surfaces):return []
+    def _show_textures_for(self,ref,obj,hull):
+        if self.texture_display_mode=="NONE":return False
+        if self.texture_display_mode=="FULL":return True
+        if self.texture_display_mode=="SELECTED":return ref.id in self.selection.selected_ids or obj.id in self.selection.selected_ids
+        rect=QPolygonF([QPointF(*point) for point in hull]).boundingRect();visible=self.mapToScene(self.viewport().rect()).boundingRect()
+        return rect.intersects(visible)
+    def _project_brush_faces(self,brush,vertices,show_textures=True):
+        if self.wireframe or not show_textures or not any(self._texture_pixmap(surface.material) is not None for surface in brush.surfaces):return []
         camera=self.navigation.state if self.view_mode is SpatialView.FREE else None
         def project(point,unclipped=False):
             if camera:
@@ -173,7 +187,7 @@ class Physical2DViewport(QGraphicsView):
     def _accept_candidate_drop(self,payload,context):return self._svg_candidate is not None and payload.source_id==self._svg_candidate.candidate_id and self.view_mode is SpatialView.TOP
     def _enter_candidate_drop(self,payload,context):self._candidate_external_drag_origin=self._svg_candidate.offset;return True
     def _move_candidate_drop(self,payload,context):
-        point=self.mapToScene(context.event.position().toPoint());points=[value for footprint in self._svg_candidate.transformed() for value in footprint];cx=(min(x for x,_ in points)+max(x for x,_ in points))/2;cy=(min(y for _,y in points)+max(y for _,y in points))/2;self._svg_candidate.offset=(self._svg_candidate.offset[0]+point.x()-cx,self._svg_candidate.offset[1]+point.y()-cy);self.candidate_moved.emit(*self._svg_candidate.offset);self.regenerate();self.interaction_status.emit("SVG Candidate placement ghost · release keeps provisional position");return True
+        point=self._technical_world_point(self.mapToScene(context.event.position().toPoint()));points=[value for footprint in self._svg_candidate.transformed() for value in footprint];cx=(min(x for x,_ in points)+max(x for x,_ in points))/2;cy=(min(y for _,y in points)+max(y for _,y in points))/2;self._svg_candidate.offset=(self._svg_candidate.offset[0]+point[0]-cx,self._svg_candidate.offset[1]+point[1]-cy);self.candidate_moved.emit(*self._svg_candidate.offset);self.regenerate();self.interaction_status.emit("SVG Candidate placement ghost · release keeps provisional position");return True
     def _leave_candidate_drop(self,payload,context):
         if self._candidate_external_drag_origin is not None and self._svg_candidate is not None:self._svg_candidate.offset=self._candidate_external_drag_origin;self.candidate_moved.emit(*self._svg_candidate.offset);self._candidate_external_drag_origin=None;self.regenerate()
     def _drop_candidate(self,payload,context):self._candidate_external_drag_origin=None;self.candidate_moved.emit(*self._svg_candidate.offset);self.interaction_status.emit("SVG Candidate placed provisionally · Brushes unchanged · Enter accepts · Esc cancels");return True
@@ -200,7 +214,7 @@ class Physical2DViewport(QGraphicsView):
                 if not report.metrics:continue
                 points=_project(report.metrics.vertices,self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom);hull=_hull(points)
                 if not hull:continue
-                item=BrushSurfaceItem(QPolygonF([QPointF(*p) for p in hull]),obj.brushes[index],self._project_brush_faces(obj.brushes[index],report.metrics.vertices),self._texture_pixmap,self._physical_color(obj,ref));item.setData(0,ref.id);item.setData(1,obj.id);item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable);role=service.role(obj,ref.id);material=next((surface.material for surface in obj.brushes[index].surfaces if surface.material),obj.brushes[index].material);item.setToolTip(f"{ref.name}\n{role} · {ref.provenance.value}\n{report.metrics.plane_count} planes\n{material}");color=self._physical_color(obj,ref);color.setAlpha(28 if self.wireframe else 48);item.setData(31,color.lighter().name());is_selected=ref.id in selected or obj.id in selected;item.setBrush(QBrush(Qt.BrushStyle.NoBrush) if self.wireframe else self._material_brush(obj.brushes[index],color));item.setPen(QPen(QColor("#ffca28") if is_selected else color.lighter(),3 if is_selected else 1));self.scene_model.addItem(item);self.items_by_id[ref.id]=item
+                show_textures=self._show_textures_for(ref,obj,hull);item=BrushSurfaceItem(QPolygonF([QPointF(*p) for p in hull]),obj.brushes[index],self._project_brush_faces(obj.brushes[index],report.metrics.vertices,show_textures),self._texture_pixmap,self._physical_color(obj,ref));item.setData(0,ref.id);item.setData(1,obj.id);item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable);role=service.role(obj,ref.id);material=next((surface.material for surface in obj.brushes[index].surfaces if surface.material),obj.brushes[index].material);item.setToolTip(f"{ref.name}\n{role} · {ref.provenance.value}\n{report.metrics.plane_count} planes\n{material}");color=self._physical_color(obj,ref);color.setAlpha(28 if self.wireframe else 48);item.setData(31,color.lighter().name());is_selected=ref.id in selected or obj.id in selected;item.setBrush(QBrush(Qt.BrushStyle.NoBrush) if self.wireframe else self._material_brush(obj.brushes[index],color,show_textures));item.setPen(QPen(QColor("#ffca28") if is_selected else color.lighter(),3 if is_selected else 1));self.scene_model.addItem(item);self.items_by_id[ref.id]=item
                 label=QGraphicsSimpleTextItem(ref.name);label.setData(0,ref.id);label.setAcceptedMouseButtons(Qt.MouseButton.NoButton);label.setBrush(QBrush(QColor("#eceff1")));label.setPos(item.boundingRect().topLeft());label.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);label.setVisible(self.label_mode=="ALL" or ref.id in selected);self.scene_model.addItem(label);self.labels_by_id[ref.id]=label
             if self.show_semantic_profiles:
                 for semantic in self.project.semantic_world.objects:
@@ -248,6 +262,11 @@ class Physical2DViewport(QGraphicsView):
         key=1 if self.edit_mode is BrushEditMode.OBJECT else 0;self.selection.set_selection(tuple(sorted(set(item.data(key) for item in self.scene_model.selectedItems() if item.data(key)))))
     def _selection_changed(self,ids):
         if not shiboken6.isValid(self.scene_model):return
+        if self.texture_display_mode=="SELECTED" and not self._refreshing_texture_selection:
+            self._refreshing_texture_selection=True
+            try:self.regenerate()
+            finally:self._refreshing_texture_selection=False
+            return
         self.scene_model.blockSignals(True)
         for value,item in self.items_by_id.items():active=value in ids or item.data(1) in ids;item.setSelected(active);pen=item.pen();pen.setColor(QColor("#ffca28") if active else QColor(item.data(31) or "#90caf9"));pen.setWidth(3 if active else 1);item.setPen(pen);self.labels_by_id[value].setVisible(self.label_mode=="ALL" or (self.label_mode=="SELECTED_ONLY" and active))
         self._refresh_transform_handles();self.scene_model.blockSignals(False);self.viewport().update()
@@ -256,7 +275,11 @@ class Physical2DViewport(QGraphicsView):
         for item in self._component_items:
             if shiboken6.isValid(item):self.scene_model.removeItem(item)
         self._component_items=[]
-        if component is None or self.project is None:return
+        components=self.selection.selected_components
+        if not components or self.project is None:return
+        for value in components:self._add_component_highlight(value)
+        self.viewport().update()
+    def _add_component_highlight(self,component):
         try:
             obj,brush_index=PhysicalEditingService().find(self.project,component.brush_id);metrics=PlaneSolidService().analyze(obj.brushes[brush_index]).metrics
         except ValueError:return
@@ -269,7 +292,7 @@ class Physical2DViewport(QGraphicsView):
         elif kind=="FACE" and 0<=index<len(obj.brushes[brush_index].planes):
             plane=obj.brushes[brush_index].planes[index];indices=[i for i,point in enumerate(metrics.vertices) if abs(plane.a*point[0]+plane.b*point[1]+plane.c*point[2]+plane.d)<=1e-5];hull=_hull([points[i] for i in indices]);item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in hull]));item.setBrush(QBrush(QColor(255,82,82,90)));item.setPen(QPen(QColor("#ff8a80"),3))
         else:return
-        item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);item.setZValue(1500);self.scene_model.addItem(item);self._component_items.append(item);self.viewport().update()
+        item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);item.setZValue(1500);self.scene_model.addItem(item);self._component_items.append(item)
     def _component_ref(self,obj,brush_id,kind,index):
         brush_index=PhysicalEditingService().brush_ids(obj).index(brush_id);brush=obj.brushes[brush_index];metrics=PlaneSolidService().analyze(brush).metrics
         if not metrics:raise ValueError("INVALID_COMPONENT_REFERENCE")
@@ -372,16 +395,17 @@ class Physical2DViewport(QGraphicsView):
         if self._context_menu is not None and event.button()==Qt.MouseButton.LeftButton and not (event.modifiers() & Qt.KeyboardModifier.ShiftModifier):self._context_menu.close();self._context_menu=None
         self.setFocus();item=self.itemAt(event.position().toPoint());handle=item.data(20) if item else None;shift=bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)
         if event.button()==Qt.MouseButton.LeftButton and self._svg_candidate is not None and self.view_mode is SpatialView.TOP and item in self._candidate_items:
-            self._candidate_drag=(self.mapToScene(event.position().toPoint()),self._svg_candidate.offset);self.interaction_status.emit("SVG Candidate placement ghost · release keeps provisional position · Enter accepts · Esc cancels");event.accept();return
+            self._candidate_drag=(self._technical_world_point(self.mapToScene(event.position().toPoint())),self._svg_candidate.offset);self.interaction_status.emit("SVG Candidate placement ghost · release keeps provisional position · Enter accepts · Esc cancels");event.accept();return
         if event.button()==Qt.MouseButton.LeftButton and self.edit_mode in {BrushEditMode.FACE,BrushEditMode.EDGE,BrushEditMode.VERTEX}:
             component=self._pick_component(event.position().toPoint())
             if component:
-                self.selection.select_component(component)
+                self.selection.select_component(component,toggle=shift and self.edit_mode is BrushEditMode.FACE)
                 if isinstance(self._keyboard_transform,dict) and self._keyboard_transform["operation"]=="MOVE":self._active_gesture_id=self._new_gesture_id("brush-component-drag");self._object_drag=(event.position(),component.brush_id)
                 event.accept();return
-            self.selection.clear();self.interaction_status.emit("COMPONENT_PICK_FAILED");event.accept();return
+            if self.view_mode is not SpatialView.FREE:self.selection.clear()
+            self.interaction_status.emit("COMPONENT_PICK_FAILED · selection preserved in Free View" if self.view_mode is SpatialView.FREE else "COMPONENT_PICK_FAILED");event.accept();return
         if event.button()==Qt.MouseButton.LeftButton and self.authoring_tool=="BRUSH" and self.view_mode is SpatialView.TOP:
-            point=self.mapToScene(event.position().toPoint());self._create_grid_step=float(self.grid.value);self._create_grid_snap=self._grid_snap_active();coords=tuple(self.grid.quantize(value,self._create_grid_step) for value in (point.x(),point.y())) if self._create_grid_snap else (point.x(),point.y());point=QPointF(*coords);self.draw_state.begin(coords,"XY");self._create_drag=point;ghost=QGraphicsRectItem();ghost.setPen(QPen(QColor("#80cbc4"),2,Qt.PenStyle.DashLine));ghost.setBrush(QBrush(QColor(38,166,154,50)));ghost.setZValue(2000);label=QGraphicsSimpleTextItem();label.setBrush(QBrush(QColor("#e0f2f1")));label.setZValue(2001);self.scene_model.addItem(ghost);self.scene_model.addItem(label);self._ghost_items=[ghost,label];event.accept();return
+            point=self.mapToScene(event.position().toPoint());world=self._technical_world_point(point);self._create_grid_step=float(self.grid.value);self._create_grid_snap=self._grid_snap_active();coords=tuple(self.grid.quantize(value,self._create_grid_step) for value in world[:2]) if self._create_grid_snap else world[:2];scene_coords=_project(((coords[0],coords[1],0.0),),self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom)[0];self.draw_state.begin(coords,"XY");self._create_drag=QPointF(*scene_coords);ghost=QGraphicsRectItem();ghost.setPen(QPen(QColor("#80cbc4"),2,Qt.PenStyle.DashLine));ghost.setBrush(QBrush(QColor(38,166,154,50)));ghost.setZValue(2000);label=QGraphicsSimpleTextItem();label.setBrush(QBrush(QColor("#e0f2f1")));label.setZValue(2001);self.scene_model.addItem(ghost);self.scene_model.addItem(label);self._ghost_items=[ghost,label];event.accept();return
         if event.button()==Qt.MouseButton.LeftButton and self.authoring_tool.startswith("TECHNICAL:"):
             point=self.mapToScene(event.position().toPoint());world=self._technical_world_point(point);step=self.grid.value if self._grid_snap_active() else None
             if step:world=tuple(round(value/step)*step for value in world)
@@ -401,7 +425,7 @@ class Physical2DViewport(QGraphicsView):
             if item.data(30)=="BRUSH_AUTHORED_PATH":self.interaction_status.emit("Authored path selected · physical Brush commands are not applied to source geometry")
             elif not shift and self.view_mode is not SpatialView.FREE:self._active_gesture_id=self._new_gesture_id("brush-object-drag");self._object_drag=(event.position(),object_id)
             event.accept();return
-        if event.button()==Qt.MouseButton.LeftButton and not object_id and not shift:self.selection.clear()
+        if event.button()==Qt.MouseButton.LeftButton and not object_id and not shift and self.view_mode is not SpatialView.FREE:self.selection.clear()
         if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is not SpatialView.FREE:self._pan=event.position();self.setCursor(Qt.CursorShape.ClosedHandCursor);event.accept();return
         if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is SpatialView.FREE:self._look=event.position();event.accept();return
         super().mousePressEvent(event)
@@ -415,13 +439,13 @@ class Physical2DViewport(QGraphicsView):
     def mouseMoveEvent(self,event):
         if self._keyboard_transform is not None and self._keyboard_transform["operation"]=="TECHNICAL_ROTATE":
             state=self._keyboard_transform;amount=event.position().x()-state["start_x"]
-            if event.modifiers()&Qt.KeyboardModifier.ShiftModifier:amount=round(amount/15)*15
+            amount=TransformService.constrained_rotation(amount,bool(event.modifiers()&Qt.KeyboardModifier.ShiftModifier))
             state["amount"]=amount;state["values"]=(amount,"Z");self._preview_technical_rotation(amount)
             self.interaction_status.emit(f"ROTATE · Z · {amount:+g}° · Enter/LMB confirms · Esc/RMB cancels");event.accept();return
         if self._authored_path is not None:
             hover=None if self._authored_path["provisional"] else self._authored_world_point(self.mapToScene(event.position().toPoint()));self._render_authored_path(hover);event.accept();return
         if self._candidate_drag is not None:
-            start,origin=self._candidate_drag;current=self.mapToScene(event.position().toPoint());self._svg_candidate.offset=(origin[0]+current.x()-start.x(),origin[1]+current.y()-start.y());self.candidate_moved.emit(*self._svg_candidate.offset);self.regenerate();self.interaction_status.emit(f"SVG Candidate · X {self._svg_candidate.offset[0]:+g}u · Y {self._svg_candidate.offset[1]:+g}u · provisional");event.accept();return
+            start,origin=self._candidate_drag;current=self._technical_world_point(self.mapToScene(event.position().toPoint()));self._svg_candidate.offset=(origin[0]+current[0]-start[0],origin[1]+current[1]-start[1]);self.candidate_moved.emit(*self._svg_candidate.offset);self.regenerate();self.interaction_status.emit(f"SVG Candidate · X {self._svg_candidate.offset[0]:+g}u · Y {self._svg_candidate.offset[1]:+g}u · provisional");event.accept();return
         if self._radius_operation is not None:
             state=self._radius_operation;self._update_corner_radius(max(.01,state["initial"]+(event.position().x()-state["start_x"])/max(self.free_zoom,.01)));event.accept();return
         if self._profile_extrude is not None:
@@ -430,14 +454,14 @@ class Physical2DViewport(QGraphicsView):
             if amount:state["amount"]=float(amount)
             self.interaction_status.emit(f"EXTRUDE · {state['axis']} · {state['amount']:+g}u"+(" · STRAIGHT" if event.modifiers()&Qt.KeyboardModifier.ShiftModifier else ""));event.accept();return
         if self._create_drag is not None:
-            current=self.mapToScene(event.position().toPoint());coords=tuple(self.grid.quantize(value,self._create_grid_step) for value in (current.x(),current.y())) if self._create_grid_snap else (current.x(),current.y());self.draw_state.update(coords);g=self._create_grid_step or self.grid.value;rect=QRectF(self._create_drag,QPointF(*coords)).normalized();self._ghost_items[0].setRect(rect);self._ghost_items[1].setPos(rect.topLeft());self._ghost_items[1].setText(f"{rect.width():g} × {rect.height():g} u · Z {self.creation_base_z:g} → {self.creation_base_z+self.creation_height:g} · Grid {g:g}");self.interaction_status.emit("Ghost Brush preview · XY working plane");event.accept();return
+            current=self.mapToScene(event.position().toPoint());world=self._technical_world_point(current);coords=tuple(self.grid.quantize(value,self._create_grid_step) for value in world[:2]) if self._create_grid_snap else world[:2];self.draw_state.update(coords);scene_coords=_project(((coords[0],coords[1],0.0),),self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom)[0];g=self._create_grid_step or self.grid.value;rect=QRectF(self._create_drag,QPointF(*scene_coords)).normalized();self._ghost_items[0].setRect(rect);self._ghost_items[1].setPos(rect.topLeft());self._ghost_items[1].setText(f"{abs(coords[0]-self.draw_state.start[0]):g} × {abs(coords[1]-self.draw_state.start[1]):g} u · Z {self.creation_base_z:g} → {self.creation_base_z+self.creation_height:g} · Grid {g:g}");self.interaction_status.emit("Ghost Brush preview · XY working plane");event.accept();return
         if self._pan is not None:
             old=self._pan;self._pan=event.position();old_scene=self.mapToScene(old.toPoint());new_scene=self.mapToScene(event.position().toPoint());center=self.mapToScene(self.viewport().rect().center());self.centerOn(center+(old_scene-new_scene));event.accept();return
         if self._look is not None:delta=event.position()-self._look;self._look=event.position();self.navigation.look(delta.x()*.35,-delta.y()*.35);self._apply_free_camera();event.accept();return
         if self._handle_drag is not None:
             current=self.mapToScene(event.position().toPoint());kind=self._handle_drag["kind"];rect=QRectF(self._handle_drag["rect"])
             if kind=="rotate":
-                center=rect.center();a=degrees(atan2(self._handle_drag["start"].y()-center.y(),self._handle_drag["start"].x()-center.x()));b=degrees(atan2(current.y()-center.y(),current.x()-center.x()));self._preview_selected_transform(QTransform().translate(center.x(),center.y()).rotate(b-a).translate(-center.x(),-center.y()))
+                center=rect.center();a=degrees(atan2(self._handle_drag["start"].y()-center.y(),self._handle_drag["start"].x()-center.x()));b=degrees(atan2(current.y()-center.y(),current.x()-center.x()));raw=b-a;angle=TransformService.constrained_rotation(raw,bool(event.modifiers()&Qt.KeyboardModifier.ShiftModifier));self._handle_drag["angle"]=angle;self._preview_selected_transform(QTransform().translate(center.x(),center.y()).rotate(angle).translate(-center.x(),-center.y()))
             else:
                 normalized,pivot=_resize_rect(self._handle_drag["rect"],kind,current,event.modifiers());sx=normalized.width()/self._handle_drag["rect"].width() if self._handle_drag["rect"].width() else 1;sy=normalized.height()/self._handle_drag["rect"].height() if self._handle_drag["rect"].height() else 1;self._handle_drag["preview"]=(normalized,pivot,sx,sy);self._preview_selected_transform(QTransform().translate(pivot.x(),pivot.y()).scale(sx,sy).translate(-pivot.x(),-pivot.y()));self._refresh_transform_handles(normalized)
             self.interaction_status.emit("Physical transform preview · Shift proportional · Alt from center · Esc cancels");event.accept();return
@@ -453,16 +477,16 @@ class Physical2DViewport(QGraphicsView):
     def mouseReleaseEvent(self,event):
         if event.button()==Qt.MouseButton.LeftButton and self._candidate_drag is not None:self._candidate_drag=None;self.interaction_status.emit("SVG Candidate placed provisionally · Physical World unchanged · Enter accepts · Esc cancels");event.accept();return
         if event.button()==Qt.MouseButton.LeftButton and self._create_drag is not None:
-            start=self._create_drag;end=QPointF(*self.draw_state.current);self._create_drag=None
+            start=tuple(self.draw_state.start);end=tuple(self.draw_state.current);self._create_drag=None
             for item in self._ghost_items:
                 if shiboken6.isValid(item):self.scene_model.removeItem(item)
             self._ghost_items=[]
             try:
-                spacing=self._create_grid_step or self.grid.value;proposal=BrushAuthoringService().create((start.x(),start.y()),(end.x(),end.y()),self.creation_base_z,self.creation_height,spacing,snap=False)
+                spacing=self._create_grid_step or self.grid.value;proposal=BrushAuthoringService().create(start,end,self.creation_base_z,self.creation_height,spacing,snap=False)
                 if not proposal.can_commit:raise ValueError(proposal.diagnostics[0].code if proposal.diagnostics else "DRAW_BRUSH_INVALID")
                 if self.creation_construction=="HOLLOW":proposal=PhysicalCSGService().shell(proposal.brushes[0],self.creation_thickness)
                 if not proposal.can_commit:raise ValueError(proposal.diagnostics[0].code if proposal.diagnostics else "DRAW_BRUSH_INVALID")
-                self.draw_state.make_provisional((end.x(),end.y()));self._draw_proposal=proposal;self.authoring_tool="SELECT";self.setDragMode(QGraphicsView.DragMode.RubberBandDrag);self.draw_candidate_changed.emit(True);self.regenerate();self.interaction_status.emit(f"Draw Brush provisional · {self.creation_construction.title()} · Enter accepts · Esc cancels")
+                self.draw_state.make_provisional(end);self._draw_proposal=proposal;self.authoring_tool="SELECT";self.setDragMode(QGraphicsView.DragMode.RubberBandDrag);self.draw_candidate_changed.emit(True);self.regenerate();self.interaction_status.emit(f"Draw Brush provisional · {self.creation_construction.title()} · Enter accepts · Esc cancels")
             except ValueError as error:self.draw_state.clear();self.interaction_status.emit(f"Brush creation cancelled · {error}")
             event.accept();return
         if event.button()==Qt.MouseButton.MiddleButton and self._pan is not None:self._pan=None;self.unsetCursor();event.accept();return
@@ -471,7 +495,7 @@ class Physical2DViewport(QGraphicsView):
             drag=self._handle_drag;self._handle_drag=None;current=self.mapToScene(event.position().toPoint());old=drag["rect"];self._preview_selected_transform(QTransform())
             try:
                 if drag["kind"]=="rotate":
-                    center=old.center();a=degrees(atan2(drag["start"].y()-center.y(),drag["start"].x()-center.x()));b=degrees(atan2(current.y()-center.y(),current.x()-center.x()));angle=round((b-a)/15)*15
+                    center=old.center();a=degrees(atan2(drag["start"].y()-center.y(),drag["start"].x()-center.x()));b=degrees(atan2(current.y()-center.y(),current.x()-center.x()));angle=drag.get("angle",b-a)
                     if angle:self._commit_visual_transform("ROTATE",(angle,))
                 else:
                     new,pivot,sx,sy=drag.get("preview",(*_resize_rect(old,drag["kind"],current,event.modifiers()),None,None));sx=new.width()/old.width() if sx is None and old.width() else sx or 1;sy=new.height()/old.height() if sy is None and old.height() else sy or 1;world_pivot=self._world_scale_pivot(pivot);self._commit_visual_transform("SCALE",(*_world_scale(self.view_mode,sx,sy),world_pivot))
@@ -647,8 +671,8 @@ class Physical2DViewport(QGraphicsView):
                 obj=next((item for item in self.project.physical_world.objects if item.id==value),None)
                 if obj:reports.extend(solid.analyze(brush) for brush in obj.brushes)
         vertices=[vertex for report in reports if report.metrics for vertex in report.metrics.vertices];center=tuple((min(point[i] for point in vertices)+max(point[i] for point in vertices))/2 for i in range(3))
-        if self.view_mode is SpatialView.TOP:return point.x(),point.y(),center[2]
-        if self.view_mode is SpatialView.BOTTOM:return point.x(),-point.y(),center[2]
+        if self.view_mode is SpatialView.TOP:return point.x(),-point.y(),center[2]
+        if self.view_mode is SpatialView.BOTTOM:return point.x(),point.y(),center[2]
         if self.view_mode is SpatialView.FRONT:return point.x(),center[1],-point.y()
         if self.view_mode is SpatialView.BACK:return -point.x(),center[1],-point.y()
         if self.view_mode is SpatialView.LEFT:return center[0],point.x(),-point.y()
@@ -674,6 +698,8 @@ class Physical2DViewport(QGraphicsView):
             if event.key()==Qt.Key.Key_Escape:self.cancel_corner_radius();event.accept();return
             if event.key() in {Qt.Key.Key_Return,Qt.Key.Key_Enter}:self.confirm_corner_radius();event.accept();return
         if event.isAutoRepeat():event.accept();return
+        if self.view_mode is SpatialView.PERSPECTIVE and event.modifiers()&Qt.KeyboardModifier.AltModifier and event.key() in {Qt.Key.Key_Left,Qt.Key.Key_Right}:
+            self.navigation.rotate_perspective_quarter(1 if event.key()==Qt.Key.Key_Right else -1);self.regenerate();self.interaction_status.emit("Perspective orbit · "+("right" if event.key()==Qt.Key.Key_Right else "left")+" · 90°");event.accept();return
         technical=next((item for item in self.project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",()) if item.get("id")==self.selection.primary_id),None) if self.project else None
         if technical and event.key()==Qt.Key.Key_S:self.interaction_status.emit("PLAYER_SPAWN_SCALE_NOT_SUPPORTED" if technical.get("kind")=="PLAYER_SPAWN" else "TECHNICAL_OPERATION_NOT_SUPPORTED");event.accept();return
         if self._clip_operation is not None:
@@ -737,6 +763,7 @@ class Physical2DViewport(QGraphicsView):
             self._ghost_items=[];self.interaction_status.emit("Brush creation cancelled");event.accept();return
         if event.key()==Qt.Key.Key_Escape and self.authoring_tool.startswith("TECHNICAL:"):self.authoring_tool="SELECT";self.setDragMode(QGraphicsView.DragMode.RubberBandDrag);self.interaction_status.emit("Technical placement cancelled · Project unchanged");event.accept();return
         if event.key()==Qt.Key.Key_Escape and self._handle_drag is not None:self._handle_drag=None;self._preview_selected_transform(QTransform());self._refresh_transform_handles();self.interaction_status.emit("Physical transform cancelled");event.accept();return
+        if event.key()==Qt.Key.Key_Escape and (self.selection.selected_components or self.selection.selected_ids):self.selection.clear();self.interaction_status.emit("Selection cleared");event.accept();return
         if event.key() in {Qt.Key.Key_Delete,Qt.Key.Key_Backspace}:self.delete_requested.emit();event.accept();return
         arrows={Qt.Key.Key_Left:(-1,0),Qt.Key.Key_Right:(1,0),Qt.Key.Key_Up:(0,-1),Qt.Key.Key_Down:(0,1)}
         if event.key() in arrows and self.document is not None and self.selection.selected_ids and self.view_mode is not SpatialView.FREE:
@@ -757,8 +784,8 @@ class Physical2DViewport(QGraphicsView):
         if direction and self.navigation.press(direction,SpatialNavigationService.speed_multiplier(event.modifiers())):self.navigation_timer.start();self._apply_free_camera();event.accept();return
         super().keyPressEvent(event)
     def _technical_world_point(self,point):
-        if self.view_mode is SpatialView.TOP:return point.x(),point.y(),0.0
-        if self.view_mode is SpatialView.BOTTOM:return point.x(),-point.y(),0.0
+        if self.view_mode is SpatialView.TOP:return point.x(),-point.y(),0.0
+        if self.view_mode is SpatialView.BOTTOM:return point.x(),point.y(),0.0
         if self.view_mode is SpatialView.FRONT:return point.x(),0.0,-point.y()
         if self.view_mode is SpatialView.BACK:return -point.x(),0.0,-point.y()
         if self.view_mode is SpatialView.LEFT:return 0.0,point.x(),-point.y()
@@ -813,8 +840,8 @@ class Physical2DViewport(QGraphicsView):
 
 def _project(vertices,mode,camera=None,width=1,height=1,zoom=1):
     if mode is SpatialView.FREE:return [(value[0],value[1]) for value in (project_point(point,camera,width,height) for point in vertices) if value is not None]
-    if mode is SpatialView.TOP:return [(x,y) for x,y,z in vertices]
-    if mode is SpatialView.BOTTOM:return [(x,-y) for x,y,z in vertices]
+    if mode is SpatialView.TOP:return [(x,-y) for x,y,z in vertices]
+    if mode is SpatialView.BOTTOM:return [(x,y) for x,y,z in vertices]
     if mode is SpatialView.FRONT:return [(x,-z) for x,y,z in vertices]
     if mode is SpatialView.BACK:return [(-x,-z) for x,y,z in vertices]
     if mode is SpatialView.LEFT:return [(y,-z) for x,y,z in vertices]
@@ -834,8 +861,8 @@ def _hull(points):
         upper.append(p)
     return lower[:-1]+upper[:-1]
 def _world_delta(mode,dx,dy):
-    if mode is SpatialView.TOP:return dx,dy,0
-    if mode is SpatialView.BOTTOM:return dx,-dy,0
+    if mode is SpatialView.TOP:return dx,-dy,0
+    if mode is SpatialView.BOTTOM:return dx,dy,0
     if mode is SpatialView.FRONT:return dx,0,-dy
     if mode is SpatialView.BACK:return -dx,0,-dy
     if mode is SpatialView.LEFT:return 0,dx,-dy
@@ -852,8 +879,8 @@ def _constrained_world_delta(mode,dx,dy,axis):
     index={"X":0,"Y":1,"Z":2}[str(axis).upper()];values=[0,0,0];values[index]=-dy;return tuple(values)
 def _screen_delta(mode,delta):
     x,y,z=delta
-    if mode is SpatialView.TOP:return x,y
-    if mode is SpatialView.BOTTOM:return x,-y
+    if mode is SpatialView.TOP:return x,-y
+    if mode is SpatialView.BOTTOM:return x,y
     if mode is SpatialView.FRONT:return x,-z
     if mode is SpatialView.BACK:return -x,-z
     if mode is SpatialView.LEFT:return y,-z

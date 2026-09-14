@@ -32,7 +32,12 @@ class Doom3MapExporter:
         if float(value).is_integer():
             return str(int(value))
 
-        return f"{value:.6f}".rstrip("0").rstrip(".")
+        # Plane normals commonly contain irrational values (45° bevels and
+        # radial sectors). Six decimals move their intersection away from the
+        # authored grid point by sub-millimetric Doom units, which can expose
+        # hairline seams after DoomEdit normalizes the plane. Ten decimals
+        # retains stable shared boundaries while remaining deterministic.
+        return f"{value:.10f}".rstrip("0").rstrip(".")
 
     def _write_plane(self, plane: Plane, material: str | SurfaceState) -> str:
         a = self._format_number(plane.a)
