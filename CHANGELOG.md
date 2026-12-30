@@ -2,7 +2,7 @@
 
 ## Beta 0.3.0 · Modular Construction & Procedural Foundations
 
-Candidato para revisión privada. Consolida construcción modular, edición de conexiones, generación experimental de plantas SVG y documentación de extensibilidad. Conserva los formatos de proyecto existentes.
+Beta pública con lanzador de Windows para ejecución y compilación. Consolida construcción modular, edición de conexiones, generación experimental de plantas SVG y documentación de extensibilidad. Conserva los formatos de proyecto existentes.
 
 ## Beta 0.2.5 · Base de desarrollo
 

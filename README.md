@@ -8,7 +8,7 @@ Draw a floor plan, preview its volumes and refine the resulting convex brushes i
 
 ## Project status
 
-**Beta 0.3.0** · M20 functional baseline approved. Private review candidate. Public release pending. This development beta has [known test failures](docs/development/testing.md).
+**Beta 0.3.0** · M20 functional baseline approved. This development beta has [known test failures](docs/development/testing.md).
 
 ## Supported targets
 
@@ -37,42 +37,56 @@ Draw a floor plan, preview its volumes and refine the resulting convex brushes i
 3. Click **Extrude** in the inspector. Preview and generate brushes. In Build, select a room group, right-click **Edit Connection** and try Move room.
 4. Review the proposal and accept or cancel. Save a .dmd project before exporting MAP. Verify the map in your own compatible editor and engine.
 
-## Requirements
+## Quick start on Windows
 
-Python 3.11 or later and PySide6. Reference environment: Windows x64, CPython 3.12.10, PySide6 6.11.2. A desktop and OpenGL driver are required. Game data is optional for the examples.
+1. Install [Python 3.12 for Windows](https://www.python.org/downloads/windows/) (64-bit, full installer with pip and the Python launcher). A desktop and an OpenGL driver are required.
+2. Choose **Code → Download ZIP** on GitHub and extract the whole archive into a writable folder, or clone the repository. Open the folder containing `main.py`.
+3. Double-click **dmd.cmd**. The first run creates a local `.venv` and downloads PySide6. Keep the console open until the editor starts. Later launches reuse the environment.
 
-## Installation
+Try the [examples](examples/README.md) without installing Doom 3. Compiling an executable is optional.
 
-From the repository root in PowerShell with Python 3.12:
+## Installation and running from source
+
+From PowerShell in the project root, choose the command you need. No activation or system-wide Python packages are required.
+
+| Command | Result |
+|---|---|
+| `.\dmd.cmd setup` | Prepare and check the runtime without opening the editor |
+| `.\dmd.cmd run` | Prepare if needed and start DMD |
+| `.\dmd.cmd test` | Install developer dependencies and run focused project, license and packaging tests |
+| `.\dmd.cmd build` | Install build dependencies, compile and run the packaged smoke test |
+
+For a manual setup with Python 3.12, run these commands instead of the launcher.
 
 ~~~powershell
-python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r packaging/requirements-build.txt
-$env:PYTHONPATH="$PWD/src;$PWD"
-~~~
-
-## Running from source
-
-~~~powershell
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install PySide6==6.11.2
 .venv/Scripts/python.exe main.py
 ~~~
 
 ## Building
 
-Install a compatible Windows C/C++ toolchain for Nuitka. Activate the environment first.
+Use Windows x64 and Python 3.12. The builder uses PySide6 Deploy and Nuitka. Install Visual Studio Build Tools with Desktop development with C++ and a Windows SDK, or allow Nuitka to fetch its supported compiler. The build configuration permits automatic tool downloads. The first build can take several minutes with little console output.
 
 ~~~powershell
-.venv/Scripts/Activate.ps1
-python scripts/build_windows.py
+.\dmd.cmd build
 ~~~
 
-Keep the entire dist/windows/DMD.dist directory. Review binary redistribution requirements before sharing a build.
+Run `dist/windows/DMD.dist/DMD.exe` and keep the entire DMD.dist folder together. The builder checks project opening, saving and reloading. Review [third-party terms](THIRD_PARTY_NOTICES.md) before distributing binaries.
+
+## Troubleshooting
+
+- If Python is missing, try `py -3.12 --version` or `python --version` in a new terminal. An embedded Python distribution can lack venv support.
+- If the source folder moved or .venv was built with another interpreter, use a fresh extraction and run setup again. Keep your projects separately.
+- If installation fails, check access to PyPI. For a build failure, check compiler availability and use a short writable path. Run the batch command from PowerShell to keep the diagnostic visible.
+- To report a startup issue, include the first error and Python version. Remove personal paths and any private project data.
 
 ## Testing
 
-Use a disposable checkout. Some integration tests generate local files.
+Run `.\dmd.cmd test` first to install the test dependencies. Use a disposable checkout. Some integration tests generate local files.
 
 ~~~powershell
+$env:PYTHONPATH="$PWD/src;$PWD"
 $env:QT_QPA_PLATFORM="windows"
 .venv/Scripts/python.exe -m pytest tests/test_h1.py tests/test_m20_4_h.py -q -p no:cacheprovider
 ~~~

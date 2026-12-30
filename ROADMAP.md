@@ -1,6 +1,6 @@
 # Doom Map Designer · Roadmap oficial M20–M24
 
-M20.1, M20.2 y M20.3.1 aprobados. M20 funcionalmente completo. Preparación local de M20.4.D. Publicación pendiente de autorización. M21–M24 pendientes.
+M20.1, M20.2 y M20.3.1 aprobados. M20 funcionalmente completo. M20.4.D publica el código fuente de la Beta 0.3.0. M21–M24 pendientes.
 
 ## Correspondencia histórica
 
