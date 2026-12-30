@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900"
+     data-dmd-authoring-mode="DMD_TEMPLATE">
+  <path id="corridor-straight" data-dmd-type="corridor" data-dmd-corridor-mode="centerline"
+        data-dmd-width="96" d="M80 100 L400 100" fill="none" stroke="#00a050"/>
+  <path id="corridor-l-miter" data-dmd-type="corridor" data-dmd-corridor-mode="centerline"
+        data-dmd-width="96" data-dmd-join="MITER" d="M560 80 L800 80 L800 300" fill="none" stroke="#00a050"/>
+  <path id="corridor-arc" data-dmd-type="corridor" data-dmd-corridor-mode="centerline"
+        data-dmd-width="80" d="M300 410 A190 190 0 0 1 110 600" fill="none" stroke="#00a050"/>
+  <path id="corridor-s-curve" data-dmd-type="corridor" data-dmd-corridor-mode="centerline"
+        data-dmd-width="96" d="M540 500 C680 400 820 600 980 500" fill="none" stroke="#00a050"/>
+  <path id="corridor-angle" data-dmd-type="corridor" data-dmd-corridor-mode="centerline"
+        data-dmd-width="88" data-dmd-join="BEVEL" d="M1080 180 L1280 270 L1390 500" fill="none" stroke="#00a050"/>
+</svg>

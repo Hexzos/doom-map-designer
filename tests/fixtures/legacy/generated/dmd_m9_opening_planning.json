@@ -1,0 +1,938 @@
+{
+  "milestone": "M9",
+  "pipeline": [
+    "OpeningIntent",
+    "OpeningCandidate",
+    "OpeningPlan",
+    "VALIDATE",
+    "COMMIT"
+  ],
+  "csg_mode": "STRUCTURAL_CSG",
+  "svg_overlap_automatically_performs_csg": false,
+  "gui_dependency": false,
+  "cases": [
+    {
+      "scenario": "room_corridor",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:room_corridor",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 128.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 192.0,
+            "max_y": 320.0,
+            "min_z": 0.0,
+            "max_z": 128.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 192.0,
+          "max_y": 320.0,
+          "min_z": 0.0,
+          "max_z": 128.0
+        }
+      },
+      "replacement_pieces": [
+        [
+          "LEFT",
+          "RIGHT",
+          "TOP"
+        ]
+      ],
+      "csg_status": [
+        "VALID"
+      ],
+      "status": "VALID",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "scenario": "door_space",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:door_space",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "DOOR_SPACE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 128.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 192.0,
+            "max_y": 320.0,
+            "min_z": 0.0,
+            "max_z": 128.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 192.0,
+          "max_y": 320.0,
+          "min_z": 0.0,
+          "max_z": 128.0
+        }
+      },
+      "replacement_pieces": [
+        [
+          "LEFT",
+          "RIGHT",
+          "TOP"
+        ]
+      ],
+      "csg_status": [
+        "VALID"
+      ],
+      "status": "VALID",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "scenario": "window_space",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:window_space",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "WINDOW_SPACE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 128.0,
+        "height": 64.0,
+        "sill_height": 32.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 192.0,
+            "max_y": 320.0,
+            "min_z": 32.0,
+            "max_z": 96.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 192.0,
+          "max_y": 320.0,
+          "min_z": 32.0,
+          "max_z": 96.0
+        }
+      },
+      "replacement_pieces": [
+        [
+          "LEFT",
+          "RIGHT",
+          "TOP",
+          "BOTTOM"
+        ]
+      ],
+      "csg_status": [
+        "VALID"
+      ],
+      "status": "VALID",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "scenario": "blocked",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:blocked",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 256.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 128.0,
+            "max_y": 384.0,
+            "min_z": 0.0,
+            "max_z": 128.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "BLOCKED",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          },
+          {
+            "code": "OPENING_TOO_WIDE",
+            "message": "Opening exceeds shared wall width",
+            "severity": "ERROR"
+          },
+          {
+            "code": "OPENING_OUTSIDE_WALL",
+            "message": "Opening lies outside shared boundary",
+            "severity": "ERROR"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 128.0,
+          "max_y": 384.0,
+          "min_z": 0.0,
+          "max_z": 128.0
+        }
+      },
+      "replacement_pieces": [],
+      "csg_status": [],
+      "status": "BLOCKED",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        },
+        {
+          "code": "OPENING_TOO_WIDE",
+          "message": "Opening exceeds shared wall width",
+          "severity": "ERROR"
+        },
+        {
+          "code": "OPENING_OUTSIDE_WALL",
+          "message": "Opening lies outside shared boundary",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "scenario": "ambiguous_overlap",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "OVERLAPPING",
+        "contact_axis": null,
+        "contact_coordinate": null,
+        "contact_min_u": null,
+        "contact_max_u": null,
+        "candidate_position": null,
+        "orientation": null,
+        "available_width": 0,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [],
+        "confidence": "REVIEW",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_AMBIGUOUS",
+            "message": "Overlap is evidence requiring review",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:ambiguous_overlap",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": null,
+        "orientation": null,
+        "width": 0.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [],
+        "cut_volume": null,
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "AMBIGUOUS",
+        "diagnostics": [
+          {
+            "code": "OPENING_AMBIGUOUS",
+            "message": "Overlap is evidence requiring review",
+            "severity": "WARNING"
+          }
+        ],
+        "requires_user_review": true
+      },
+      "affected_wall": [],
+      "cut_volume": null,
+      "replacement_pieces": [],
+      "csg_status": [],
+      "status": "AMBIGUOUS",
+      "diagnostics": [
+        {
+          "code": "OPENING_AMBIGUOUS",
+          "message": "Overlap is evidence requiring review",
+          "severity": "WARNING"
+        }
+      ]
+    },
+    {
+      "scenario": "different_heights",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          96.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:different_heights",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 128.0,
+        "height": 96.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 192.0,
+            "max_y": 320.0,
+            "min_z": 0.0,
+            "max_z": 96.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "VALID",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 192.0,
+          "max_y": 320.0,
+          "min_z": 0.0,
+          "max_z": 96.0
+        }
+      },
+      "replacement_pieces": [
+        [
+          "LEFT",
+          "RIGHT",
+          "TOP"
+        ]
+      ],
+      "csg_status": [
+        "VALID"
+      ],
+      "status": "VALID",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "scenario": "different_deck_overlap",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          128.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:different_deck_overlap",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 128.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 192.0,
+            "max_y": 320.0,
+            "min_z": 0.0,
+            "max_z": 128.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "BLOCKED",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          },
+          {
+            "code": "OPENING_DECK_ISOLATION",
+            "message": "Opening cannot cut a different Deck",
+            "severity": "ERROR"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 192.0,
+          "max_y": 320.0,
+          "min_z": 0.0,
+          "max_z": 128.0
+        }
+      },
+      "replacement_pieces": [],
+      "csg_status": [],
+      "status": "BLOCKED",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        },
+        {
+          "code": "OPENING_DECK_ISOLATION",
+          "message": "Opening cannot cut a different Deck",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "scenario": "transaction_abort",
+      "candidate": {
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "relationship": "TOUCHING",
+        "contact_axis": "x",
+        "contact_coordinate": 528,
+        "contact_min_u": 160,
+        "contact_max_u": 352,
+        "candidate_position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "available_width": 192,
+        "available_vertical_interval": [
+          0,
+          192.0
+        ],
+        "supported_opening_types": [
+          "PASSAGE",
+          "DOOR_SPACE",
+          "WINDOW_SPACE",
+          "CUSTOM"
+        ],
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "confidence": "HIGH",
+        "provenance": "USER",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          }
+        ]
+      },
+      "plan": {
+        "plan_id": "plan:transaction_abort",
+        "candidate_id": "candidate:room->corridor",
+        "source_region": "room",
+        "target_region": "corridor",
+        "opening_type": "PASSAGE",
+        "position": [
+          528,
+          256.0
+        ],
+        "orientation": "east",
+        "width": 64.0,
+        "height": 128.0,
+        "sill_height": 0.0,
+        "affected_walls": [
+          {
+            "region": "room",
+            "side": "east"
+          }
+        ],
+        "cut_volume": {
+          "bounds": {
+            "min_x": 512,
+            "max_x": 544,
+            "min_y": 224.0,
+            "max_y": 288.0,
+            "min_z": 0.0,
+            "max_z": 128.0
+          }
+        },
+        "reconstruction_strategy": "RECTANGULAR_CONVEX_RECONSTRUCTION",
+        "status": "BLOCKED",
+        "diagnostics": [
+          {
+            "code": "OPENING_CANDIDATE_FOUND",
+            "message": "Shared boundary found",
+            "severity": "INFO"
+          },
+          {
+            "code": "OPENING_CONFLICT",
+            "message": "Opening conflicts with: existing",
+            "severity": "ERROR"
+          }
+        ],
+        "requires_user_review": false
+      },
+      "affected_wall": [
+        {
+          "region": "room",
+          "side": "east"
+        }
+      ],
+      "cut_volume": {
+        "bounds": {
+          "min_x": 512,
+          "max_x": 544,
+          "min_y": 224.0,
+          "max_y": 288.0,
+          "min_z": 0.0,
+          "max_z": 128.0
+        }
+      },
+      "replacement_pieces": [],
+      "csg_status": [],
+      "status": "BLOCKED",
+      "diagnostics": [
+        {
+          "code": "OPENING_CANDIDATE_FOUND",
+          "message": "Shared boundary found",
+          "severity": "INFO"
+        },
+        {
+          "code": "OPENING_CONFLICT",
+          "message": "Opening conflicts with: existing",
+          "severity": "ERROR"
+        }
+      ],
+      "original_geometry_preserved": true
+    }
+  ]
+}

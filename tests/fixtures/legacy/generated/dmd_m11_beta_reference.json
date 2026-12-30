@@ -1,0 +1,128 @@
+{
+  "milestone": "M11.3",
+  "source_svg": "examples\\svg\\dmd_beta_reference.svg",
+  "source_sha256": "4cfedc8e70080440cedb444c4fc42e4849e9a67b31f571c38c5d8560c94c4991",
+  "parsed_elements": 4,
+  "semantic_interpretations": [
+    {
+      "id": "beta_corridor",
+      "type": "CORRIDOR",
+      "source": "METADATA",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "beta_room_a",
+      "type": "ROOM",
+      "source": "METADATA",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "beta_room_b",
+      "type": "ROOM",
+      "source": "METADATA",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "beta_solid",
+      "type": "STRUCTURAL_SOLID",
+      "source": "METADATA",
+      "confidence": "HIGH"
+    }
+  ],
+  "deck_plans": [
+    {
+      "layout": "beta_corridor",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "status": "RESOLVED"
+    },
+    {
+      "layout": "beta_room_a",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "status": "RESOLVED"
+    },
+    {
+      "layout": "beta_room_b",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "status": "RESOLVED"
+    },
+    {
+      "layout": "beta_solid",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "status": "RESOLVED"
+    }
+  ],
+  "physical_objects": [
+    {
+      "source_id": "beta_room_a",
+      "object": "Beta Room A",
+      "semantic_type": "ROOM",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "SEMANTIC_DEFAULT",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 160.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 6,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_room_b",
+      "object": "Beta Room B",
+      "semantic_type": "ROOM",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "METADATA",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 192.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 6,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_corridor",
+      "object": "Beta Corridor",
+      "semantic_type": "CORRIDOR",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "SEMANTIC_DEFAULT",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 160.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 4,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_solid",
+      "object": "Beta Structural Solid",
+      "semantic_type": "STRUCTURAL_SOLID",
+      "construction_mode": "SOLID",
+      "construction_provenance": "METADATA",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 64.0,
+      "thickness": 16,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_SOLID_EXTRUSION",
+      "brush_count": 1,
+      "status": "VALID",
+      "diagnostics": []
+    }
+  ],
+  "brush_count": 21,
+  "opening_results": 2,
+  "deterministic": true,
+  "diagnostics": []
+}

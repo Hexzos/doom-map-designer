@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" transform="translate(10 20)">
+  <g id="deck" transform="scale(2)"><rect id="room" width="10" height="10" transform="translate(5 3)"/></g>
+</svg>

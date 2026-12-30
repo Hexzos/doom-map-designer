@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1024" viewBox="0 0 640 1024">
+  <title>DMD M14.5 Generic Hollow Validation Floor Plan</title>
+  <g id="floor_plan" transform="translate(32 32)">
+    <rect id="room_a" x="0" y="0" width="320" height="240" fill="#ffffff"/>
+    <rect id="connector" x="80" y="256" width="160" height="400" fill="#ffffff"/>
+    <polygon id="room_b" points="0,672 320,672 320,912 0,912" fill="#ffffff"/>
+  </g>
+</svg>

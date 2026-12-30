@@ -1,0 +1,228 @@
+{
+  "milestone": "M10.2",
+  "precedence": [
+    "METADATA",
+    "LAYER",
+    "COLOR",
+    "GEOMETRY",
+    "USER",
+    "AUTO_FALLBACK"
+  ],
+  "palette": {
+    "ROOM": "#4caf50",
+    "CORRIDOR": "#2196f3",
+    "IGNORE": "#9e9e9e"
+  },
+  "documents": [
+    {
+      "source": "examples\\svg\\dmd_svg_quickstart.svg",
+      "interpretations": [
+        {
+          "stable_id": "corridor_a_b",
+          "display_name": "corridor_a_b",
+          "semantic_type": "CORRIDOR",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "room_a",
+          "display_name": "Room A",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": 192.0,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "room_b",
+          "display_name": "Room B",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "source": "examples\\svg\\dmd_svg_reference.svg",
+      "interpretations": [
+        {
+          "stable_id": "ambiguous_space",
+          "display_name": "ambiguous_space",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "confidence": "HIGH",
+          "deck_hint": "deck_3",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "curved_corridor",
+          "display_name": "curved_corridor",
+          "semantic_type": "CORRIDOR",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_2",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "curved_room",
+          "display_name": "curved_room",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_2",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "ignored_guide",
+          "display_name": "ignored_guide",
+          "semantic_type": "IGNORE",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_3",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "irregular_room",
+          "display_name": "irregular_room",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "METADATA",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": null,
+          "thickness": 8.0,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "large_room",
+          "display_name": "large_room",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "LAYER",
+          "confidence": "HIGH",
+          "deck_hint": "deck_2",
+          "height": null,
+          "thickness": null,
+          "base_z": 320.0,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "rect_room",
+          "display_name": "rect_room",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "LAYER",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": 192.0,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "straight_corridor",
+          "display_name": "straight_corridor",
+          "semantic_type": "CORRIDOR",
+          "state": "RESOLVED",
+          "semantic_source": "LAYER",
+          "confidence": "HIGH",
+          "deck_hint": "deck_1",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "unknown_shape",
+          "display_name": "unknown_shape",
+          "semantic_type": "AMBIGUOUS_SPACE",
+          "state": "AMBIGUOUS",
+          "semantic_source": "GEOMETRY_LOW_CONFIDENCE",
+          "confidence": "LOW",
+          "deck_hint": "deck_3",
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "source": "tests\\fixtures\\m10_generic.svg",
+      "interpretations": [
+        {
+          "stable_id": "svg:root:polygon003",
+          "display_name": "Room 001",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "confidence": "HIGH",
+          "deck_hint": null,
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "svg:root:rect001",
+          "display_name": "Room 002",
+          "semantic_type": "ROOM",
+          "state": "RESOLVED",
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "confidence": "HIGH",
+          "deck_hint": null,
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        },
+        {
+          "stable_id": "svg:root:rect002",
+          "display_name": "Corridor 003",
+          "semantic_type": "CORRIDOR",
+          "state": "RESOLVED",
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE",
+          "confidence": "HIGH",
+          "deck_hint": null,
+          "height": null,
+          "thickness": null,
+          "base_z": null,
+          "diagnostics": []
+        }
+      ]
+    }
+  ]
+}

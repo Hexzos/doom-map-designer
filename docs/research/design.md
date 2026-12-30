@@ -1,0 +1,11 @@
+# Arquitectura y circulación · síntesis de fase 4
+
+Objetivo de M21. Separar intención y materialización. El grafo de misión y el espacial de [Dormans](https://www.pcgworkshop.com/archive/dormans2010adventures.pdf) y las plantillas de [Edgar](https://ondrejnepozitek.github.io/Edgar-DotNet/) inspiran una búsqueda acotada local. OBLIGE y OBSIDIAN sirven como precedentes de generación. Evitar un motor externo o IA obligatoria. Orden estable, parámetros, versión y semilla deben reproducir el mismo intento, incluidas alternativas rechazadas.
+
+Doom y Doom II sugieren rutas con retorno, Doom 64 cambios de escala y Doom 3 separación de servicio y circulación. Final Doom, expansiones y SnapMap son referencias complementarias. El inventario M18.6 cotejado en fase 4 suma 2783 Brushes y 2575 patches en tres MAP locales. No se infieren recorridos, número de habitaciones o función estructural desde esos totales. Un sector, linedef, clip o Visportal no identifica por sí solo un recinto o un paso.
+
+Primera planta editable. Instanciar grafo lineal, ramificado, hub, bucle, rutas alternativas, varios hubs, cluster, retícula, perímetro, radial, espina o atajo. Ejemplo A→B→C con A→D→C. Distribuir plantillas rectangulares asimétricas, biseladas, trapecios, hexágonos, octágonos y núcleos perimetrales sobre Grid. Certificar L, T, U y extensiones mediante descomposición convexa. Validar por separado compatibilidad SVG y Build, extrusión, apoyos, ancho y altura de rutas. Al agotar intentos destacar el bloqueo y conservar el diseño previo.
+
+Propuesta futura Design → Generate Layout con estilo, patrón, tamaño, complejidad Simple/Balanced/Advanced y semilla. Balanced es una hipótesis. Randomize cambia semilla, Regenerate repite entradas. Build → Generate Walls distinguirá muros lógicos, divisiones, puertas, ventanas, regiones y Brushes resultantes. Preview y Cancel transitorios, Accept atómico. Revalidar circulación mediante volumen del actor, distinguir ventana visual y paso navegable.
+
+Interacción. Tomar de SnapMap y SnapMap+ la construcción contextual, de SketchUp y TrenchBroom la edición precisa, y de los editores de parques la colocación directa. Conservar controles numéricos y evitar copiar interfaces o recursos. Pendientes de pruebas con usuarios. Ver también [superficies](phase5/research-summary.md).

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1800" viewBox="0 0 2200 1800">
+  <g id="Deck_1" data-dmd-deck="1"><g id="Rooms">
+    <rect id="rect_room" x="32" y="32" width="384" height="320" fill="#4caf50" data-dmd-height="192"/>
+    <polygon id="irregular_room" points="640,32 1056,32 1056,288 896,352 640,288" fill="#4caf50" data-dmd-type="room" data-dmd-thickness="8"/>
+  </g><g id="Corridors"><rect id="straight_corridor" x="432" y="128" width="192" height="128" fill="#2196f3"/></g></g>
+  <g id="Deck_2" data-dmd-deck="2" transform="translate(0 600)"><g id="Rooms">
+    <path id="curved_room" d="M 32 32 C 160 0 320 0 448 32 L448 320 L32 320 Z" fill="#4caf50" data-dmd-type="room"/>
+    <rect id="large_room" x="704" y="32" width="640" height="480" fill="#4caf50" data-dmd-base-z="320"/>
+  </g><g id="Corridors"><path id="curved_corridor" d="M 464 128 C 560 128 608 192 688 192 L688 320 L464 256 Z" fill="#2196f3" data-dmd-type="corridor"/></g></g>
+  <g id="Deck_3" data-dmd-deck="3" transform="translate(0 1200)">
+    <polygon id="ambiguous_space" points="32,32 320,32 384,160 160,320 32,192" fill="#ffffff"/>
+    <polygon id="unknown_shape" points="640,32 680,192 832,224 704,320 544,224" fill="#ffffff"/>
+    <rect id="solid_example" x="1000" y="32" width="128" height="128" fill="#ffffff" data-dmd-type="solid" data-dmd-construction="solid" data-dmd-height="64"/>
+    <rect id="ignored_guide" x="1200" y="32" width="128" height="128" fill="#9e9e9e" data-dmd-type="ignore"/>
+  </g>
+</svg>

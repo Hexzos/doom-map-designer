@@ -1,0 +1,68 @@
+{
+ "status": "PROPOSED / analytical, not measured",
+ "profiles": [
+  {
+   "sides": 3,
+   "planes": 5,
+   "step_degrees": 120.0,
+   "apothem_over_R": 0.5,
+   "radial_error_over_R": 0.5
+  },
+  {
+   "sides": 4,
+   "planes": 6,
+   "step_degrees": 90.0,
+   "apothem_over_R": 0.707107,
+   "radial_error_over_R": 0.292893
+  },
+  {
+   "sides": 5,
+   "planes": 7,
+   "step_degrees": 72.0,
+   "apothem_over_R": 0.809017,
+   "radial_error_over_R": 0.190983
+  },
+  {
+   "sides": 6,
+   "planes": 8,
+   "step_degrees": 60.0,
+   "apothem_over_R": 0.866025,
+   "radial_error_over_R": 0.133975
+  },
+  {
+   "sides": 8,
+   "planes": 10,
+   "step_degrees": 45.0,
+   "apothem_over_R": 0.92388,
+   "radial_error_over_R": 0.07612
+  },
+  {
+   "sides": 10,
+   "planes": 12,
+   "step_degrees": 36.0,
+   "apothem_over_R": 0.951057,
+   "radial_error_over_R": 0.048943
+  },
+  {
+   "sides": 12,
+   "planes": 14,
+   "step_degrees": 30.0,
+   "apothem_over_R": 0.965926,
+   "radial_error_over_R": 0.034074
+  },
+  {
+   "sides": 16,
+   "planes": 18,
+   "step_degrees": 22.5,
+   "apothem_over_R": 0.980785,
+   "radial_error_over_R": 0.019215
+  }
+ ],
+ "rules": [
+  "Regular circunscrito por diámetro nominal 2R. Diámetro inscrito 2r. Para n impar indicar también ancho real entre extremos proyectados.",
+  "Rectángulos y convexos irregulares requieren medir soportes, simetría, ángulos, borde mínimo y espesor reales tras orientar.",
+  "Auto escoge el menor n dentro del error radial y presupuesto. Low Detail prioriza pocas caras, Balanced limita error y coste, High Detail exige menor error, Custom fija contorno.",
+  "Probar vértices en Grid mundial, dimensiones efectivas, convexidad, planos no redundantes, PlaneSolidService, CSG y roundtrip MAP. Sin redondeo silencioso. Si falla ofrecer menos lados, mayor diámetro, otro perfil o Grid explícito.",
+  "Un prisma recto convexo tiene n+2 planos y un Brush. Contar aparte Brushes tras partición, caras visibles, objetos y triángulos del renderer."
+ ]
+}

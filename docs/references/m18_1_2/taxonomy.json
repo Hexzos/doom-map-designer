@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "categories": {
+    "architecture": [
+      "Room",
+      "Corridor",
+      "Junction",
+      "Transition",
+      "Stair",
+      "Platform",
+      "Floor",
+      "Wall",
+      "Ceiling",
+      "Opening",
+      "Doorway"
+    ],
+    "structure": [
+      "Pillar",
+      "Beam",
+      "Support",
+      "Reinforcement",
+      "Wall Recess",
+      "Ceiling Recess",
+      "Structural Frame",
+      "Modular Structure"
+    ],
+    "infrastructure": [
+      "Pipe",
+      "Cable",
+      "Ventilation",
+      "Conduit",
+      "Lighting Mount",
+      "Machinery Connection",
+      "Maintenance Access"
+    ],
+    "decoration": [
+      "Wall Panel",
+      "Floor Panel",
+      "Ceiling Panel",
+      "Trim",
+      "Prop",
+      "Signage",
+      "Machinery",
+      "Decorative Assembly"
+    ]
+  },
+  "visual_styles": [
+    "Industrial",
+    "Laboratory",
+    "Military",
+    "Maintenance",
+    "Technical",
+    "Damaged",
+    "Corrupted",
+    "Organic"
+  ]
+}

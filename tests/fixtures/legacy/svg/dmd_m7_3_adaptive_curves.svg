@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1600" viewBox="0 0 2600 1600">
+  <rect id="rounded_room" x="0" y="0" width="512" height="512" rx="64" ry="64" />
+  <circle id="circle_room" cx="1024" cy="256" r="256" />
+  <path id="mixed_room" d="M 1536 0 L 1984 0 A 64 64 0 0 1 2048 64 L 2048 512 Q 1792 576 1536 512 Z" />
+  <path id="bezier_room" d="M 0 1024 C 0 896 512 896 512 1024 L 512 1344 C 512 1472 0 1472 0 1344 Z" />
+  <ellipse id="ellipse_solid" cx="1152" cy="1152" rx="256" ry="160" />
+</svg>

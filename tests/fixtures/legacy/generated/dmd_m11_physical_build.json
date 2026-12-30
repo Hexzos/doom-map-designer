@@ -1,0 +1,104 @@
+{
+  "milestone": "M11.2",
+  "source_svg": "examples\\svg\\dmd_beta_reference.svg",
+  "resolved_objects": [
+    {
+      "source_id": "beta_room_a",
+      "object": "Beta Room A",
+      "semantic_type": "ROOM",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "SEMANTIC_DEFAULT",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 160.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 6,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_room_b",
+      "object": "Beta Room B",
+      "semantic_type": "ROOM",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "METADATA",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 192.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 6,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_corridor",
+      "object": "Beta Corridor",
+      "semantic_type": "CORRIDOR",
+      "construction_mode": "HOLLOW",
+      "construction_provenance": "SEMANTIC_DEFAULT",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 160.0,
+      "thickness": 16.0,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_HOLLOW",
+      "brush_count": 4,
+      "status": "VALID",
+      "diagnostics": []
+    },
+    {
+      "source_id": "beta_solid",
+      "object": "Beta Structural Solid",
+      "semantic_type": "STRUCTURAL_SOLID",
+      "construction_mode": "SOLID",
+      "construction_provenance": "METADATA",
+      "deck": "deck_1",
+      "base_z": 0.0,
+      "height": 64.0,
+      "thickness": 16,
+      "grid_guidance": 16,
+      "physical_operation": "EXISTING_SOLID_EXTRUSION",
+      "brush_count": 1,
+      "status": "VALID",
+      "diagnostics": []
+    }
+  ],
+  "opening_plans": [
+    {
+      "plan_id": "plan:candidate:Beta Corridor->Beta Room A",
+      "candidate_id": "candidate:Beta Corridor->Beta Room A",
+      "status": "VALID",
+      "width": 128.0,
+      "height": 128.0,
+      "affected_walls": [
+        {
+          "region": "Beta Room A",
+          "side": "east"
+        }
+      ]
+    },
+    {
+      "plan_id": "plan:candidate:Beta Corridor->Beta Room B",
+      "candidate_id": "candidate:Beta Corridor->Beta Room B",
+      "status": "VALID",
+      "width": 128.0,
+      "height": 128.0,
+      "affected_walls": [
+        {
+          "region": "Beta Room B",
+          "side": "west"
+        }
+      ]
+    }
+  ],
+  "opening_results": 2,
+  "brush_count": 21,
+  "connector_reservations_exported": false,
+  "stacked_column_stairs": false,
+  "runtime_movers": false,
+  "blocking_issues": []
+}

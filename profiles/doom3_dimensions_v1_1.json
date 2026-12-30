@@ -1,0 +1,951 @@
+{
+  "metadata": {
+    "profile_id": "doom3_dimensions",
+    "stage": "D5",
+    "profile_kind": "EVIDENCE_BACKED_RESEARCH_PROFILE",
+    "runtime_integrated": false,
+    "generated_from": [
+      "D1",
+      "D2",
+      "D3",
+      "D3.1",
+      "D4",
+      "D4.1"
+    ],
+    "units": "doom_units",
+    "canonical_standard_claim": false,
+    "profile_version": "1.1.0",
+    "schema_version": "1.0.0",
+    "review_stage": "D5.1",
+    "production_integration": false,
+    "historical_profile": "profiles/doom3_dimensions.json"
+  },
+  "confidence_policy": {
+    "HIGH": "strong stable research guidance",
+    "MEDIUM": "contextual profile choice with retained variability",
+    "LOW": "experimental only",
+    "INSUFFICIENT": "no stable value",
+    "REQUIRES_REVIEW": "blocked pending corrected/canonical evidence"
+  },
+  "recommendations": [
+    {
+      "id": "GRID_SNAP_DISCIPLINE",
+      "category": "GRID",
+      "value": true,
+      "intended_use": "All generated architectural primitives",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "finding": "F1"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Snap discipline is supported; this does not imply one universal grid.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "STRUCTURAL_GRID",
+      "category": "GRID",
+      "value": {
+        "recommended_grid": {
+          "general_resolution": 8,
+          "coarse_modular": 16
+        },
+        "allowed_grid": [
+          64,
+          32,
+          16,
+          8,
+          4,
+          2,
+          1,
+          0.5,
+          0.25,
+          0.125
+        ],
+        "diagnostic_states": [
+          "NORMAL",
+          "FINE",
+          "VERY_FINE",
+          "MICRO_GEOMETRY_RISK",
+          "OFF_GRID_REVIEW"
+        ],
+        "warning_policy": "context-sensitive; no invented fixed thresholds"
+      },
+      "intended_use": "World-sealing and major structural brush anchors",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "structural_alignment_8": 0.93,
+        "structural_alignment_16": 0.78
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "8/16 are a safe task-aware center, not engine requirements.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "DETAIL_GRID_GUIDANCE",
+      "category": "GRID",
+      "value": null,
+      "intended_use": "Detail, trim, fine and corrective authoring",
+      "confidence": "MEDIUM",
+      "status": "CONTEXTUAL_GUIDANCE",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "grid_annex": "PARTIAL"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Use the largest grid that represents intent; no numeric default is assigned.",
+      "dimension_class": "EXPERIMENTAL_GUIDANCE"
+    },
+    {
+      "id": "CONVEX_PHYSICAL_BRUSHES",
+      "category": "BRUSH_CONSTRUCTION",
+      "value": true,
+      "intended_use": "Every exported physical brush",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "finding": "F8"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "ENGINE_REQUIREMENT"
+    },
+    {
+      "id": "CONTROLLED_HOLLOW_SHELL",
+      "category": "HOLLOW",
+      "value": "CLEAN_TOUCHING_CONVEX_LOW_FRAGMENTATION_SHELL",
+      "intended_use": "Generated Hollow structural shells",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "findings": [
+          "F9",
+          "F10"
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Prefer clean touching boundaries over unnecessary legacy Hollow corner overlaps.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "OPAQUE_BRUSH_SEALING",
+      "category": "SEALING",
+      "value": true,
+      "intended_use": "World-boundary structural shells",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "findings": [
+          "F10",
+          "F12"
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "ENGINE_REQUIREMENT"
+    },
+    {
+      "id": "MICRO_GAP_DIAGNOSTICS",
+      "category": "SEALING",
+      "value": {
+        "required": true,
+        "states": [
+          "NORMAL",
+          "FINE",
+          "VERY_FINE",
+          "MICRO_GEOMETRY_RISK",
+          "OFF_GRID_REVIEW"
+        ],
+        "thresholds": "UNRESOLVED_PROFILE_POLICY"
+      },
+      "intended_use": "Pre-export structural validation",
+      "confidence": "HIGH",
+      "status": "FUTURE_REQUIREMENT",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "finding": "F10"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "FUTURE_DMD_REQUIREMENT"
+    },
+    {
+      "id": "WALL_THICKNESS",
+      "category": "STRUCTURAL_THICKNESS",
+      "value": {
+        "recommended_range": [
+          8,
+          16,
+          32
+        ],
+        "default": null
+      },
+      "intended_use": "General structural wall shell starting values",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "measured_modes": [
+          8,
+          16,
+          32
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Measured recurring values, not canonical standards.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "FLOOR_THICKNESS",
+      "category": "STRUCTURAL_THICKNESS",
+      "value": {
+        "recommended_range": [
+          8,
+          16,
+          32
+        ],
+        "default": null
+      },
+      "intended_use": "General structural floor shell starting values",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "measured_modes": [
+          8,
+          16,
+          32
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "CEILING_THICKNESS",
+      "category": "STRUCTURAL_THICKNESS",
+      "value": {
+        "recommended_range": [
+          8,
+          16,
+          32
+        ],
+        "default": null
+      },
+      "intended_use": "General structural ceiling shell starting values",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "measured_modes": [
+          8,
+          16,
+          32
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "PATCH_CONTROL_GRID",
+      "category": "PATCH",
+      "value": {
+        "default_start": [
+          3,
+          3
+        ],
+        "advanced_valid": [
+          [
+            9,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "universal_requirement": false,
+        "render_subdivision_separate": true,
+        "editor_grid_separate": true
+      },
+      "intended_use": "Initial curved visual patch construction",
+      "confidence": "HIGH",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "campaign_frequency": [
+          {
+            "width": 3,
+            "height": 3,
+            "frequency": 34561,
+            "map_count": 27
+          },
+          {
+            "width": 9,
+            "height": 3,
+            "frequency": 3162,
+            "map_count": 25
+          },
+          {
+            "width": 5,
+            "height": 3,
+            "frequency": 471,
+            "map_count": 21
+          },
+          {
+            "width": 3,
+            "height": 5,
+            "frequency": 141,
+            "map_count": 14
+          },
+          {
+            "width": 5,
+            "height": 7,
+            "frequency": 78,
+            "map_count": 3
+          }
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Editor grid, control grid and render subdivision remain separate.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "HYBRID_CURVED_ARCHITECTURE",
+      "category": "PATCH",
+      "value": {
+        "structural": "BRUSH_PROXY",
+        "visual": "PATCH"
+      },
+      "intended_use": "Curved architecture requiring sealing",
+      "confidence": "HIGH",
+      "status": "FUTURE_REQUIREMENT",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "findings": [
+          "F12",
+          "F13"
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Supports existing M7.7 architecture; D5 does not modify it.",
+      "dimension_class": "FUTURE_DMD_REQUIREMENT"
+    },
+    {
+      "id": "ROOM_CLEAR_HEIGHT_FAMILIES",
+      "category": "ROOM",
+      "value": {
+        "authoring_presets": [
+          160,
+          128,
+          192,
+          256,
+          144
+        ],
+        "canonical_requirement": false
+      },
+      "intended_use": "Initial Doom 3-style Room profile choices",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "D4_modes": [
+          160,
+          128,
+          192,
+          256,
+          144
+        ],
+        "map_coverage": 27
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Confidence derives mainly from original campaign evidence; values are choices, not a universal standard.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "CORRIDOR_CLEAR_WIDTH_FAMILIES",
+      "category": "CORRIDOR",
+      "value": {
+        "measured_width_modes": [
+          128,
+          64,
+          96,
+          144
+        ],
+        "questionable_special_case": [
+          32
+        ],
+        "use_cooccurrence_profiles": true
+      },
+      "intended_use": "Initial Doom 3-style Corridor width choices",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "D4_modes": [
+          128,
+          64,
+          96,
+          32,
+          80,
+          144,
+          160,
+          56
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "32 DU remains a special case/artifact risk.",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "CORRIDOR_CLEAR_HEIGHT_FAMILIES",
+      "category": "CORRIDOR",
+      "value": {
+        "measured_height_modes": [
+          192,
+          256,
+          160,
+          128,
+          168
+        ],
+        "use_cooccurrence_profiles": true
+      },
+      "intended_use": "Initial Doom 3-style Corridor height choices",
+      "confidence": "MEDIUM",
+      "status": "STABLE_RESEARCH_RECOMMENDATION",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "D4_modes": [
+          192,
+          256,
+          160,
+          128,
+          176,
+          168,
+          144,
+          512
+        ]
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "AUTHORING_RECOMMENDATION"
+    },
+    {
+      "id": "DOOR_CLEAR_OPENING",
+      "category": "DOOR",
+      "value": null,
+      "intended_use": "Stable Doom 3 DoorOpening profile",
+      "confidence": "INSUFFICIENT",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "finding": "F4"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Measured geometry may be retained separately; do not invent standard opening dimensions.",
+      "dimension_class": "MEASURED_CONVENTION"
+    },
+    {
+      "id": "STEP_STAIR_PROFILE",
+      "category": "VERTICAL_CONNECTOR",
+      "value": null,
+      "intended_use": "Stable Step/Stair profile",
+      "confidence": "REQUIRES_REVIEW",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "issue": "I1"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Canonical gameplay evidence and corrected adjacency are required.",
+      "dimension_class": "EXPERIMENTAL_GUIDANCE"
+    },
+    {
+      "id": "GAMEPLAY_CLEARANCE",
+      "category": "GAMEPLAY",
+      "value": null,
+      "intended_use": "Player collision, clearance and movement constraints",
+      "confidence": "INSUFFICIENT",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "finding": "F17"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "",
+      "dimension_class": "GAMEPLAY_REQUIREMENT"
+    },
+    {
+      "id": "STACKED_ARCHITECTURE_REQUIREMENTS",
+      "category": "VERTICAL_ARCHITECTURE",
+      "value": {
+        "different_xy_footprints": true,
+        "nested_spanning_regions": true,
+        "local_stacks": true,
+        "observed_8_du_gap_interpretation": "SLAB_OR_GAP_AMBIGUOUS",
+        "maximum_depth_limit": null,
+        "doom3_deck_semantics": false
+      },
+      "intended_use": "Future DMD vertical architecture representation",
+      "confidence": "MEDIUM",
+      "status": "FUTURE_REQUIREMENT",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "candidate_count": 293,
+        "issue": "I2"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Do not interpret every 8-DU gap as separation and do not assign Doom 3 Deck semantics.",
+      "dimension_class": "FUTURE_DMD_REQUIREMENT"
+    },
+    {
+      "id": "SVG_HOLLOW_PIPELINE",
+      "category": "SVG_EXTRUSION",
+      "value": [
+        "SVG_BOUNDARY",
+        "SCALE_NORMALIZATION",
+        "BOUNDARY_INTERPRETATION",
+        "ADAPTIVE_GRID_AWARE_SHELL",
+        "CONVEX_DECOMPOSITION",
+        "STRUCTURAL_VALIDATION",
+        "LEAK_SAFE_MAP"
+      ],
+      "intended_use": "Future SVG-to-Hollow generation",
+      "confidence": "HIGH",
+      "status": "FUTURE_REQUIREMENT",
+      "evidence": {
+        "original_game": "ORIGINAL_GAME_MEASURED",
+        "external": "COMMUNITY_DOCUMENTED_PRACTICE",
+        "d4": "analysis/doom3_dimensions/d4",
+        "d4_1": "analysis/doom3_dimensions/d4_1",
+        "overrides": "SVG_TO_HOLLOW"
+      },
+      "authority": "DMD_RECOMMENDATION",
+      "notes": "Anchor simple orthogonal structure to the structural profile; preserve curves without destructive point-by-point snapping.",
+      "dimension_class": "FUTURE_DMD_REQUIREMENT"
+    }
+  ],
+  "category_readiness": {
+    "INSUFFICIENT_FOR_D5": [
+      "DOORS",
+      "GAMEPLAY_CLEARANCE"
+    ],
+    "REQUIRES_REVIEW": [
+      "STEPS_STAIRS"
+    ],
+    "SAFE_TO_INFORM_D5": [
+      "GRID",
+      "ROOMS",
+      "CORRIDORS",
+      "STRUCTURAL_THICKNESS",
+      "BRUSH_CONSTRUCTION",
+      "CONVEXITY",
+      "CSG_HOLLOW",
+      "LEAKS_SEALING",
+      "PATCHES",
+      "PATCH_SEALING",
+      "CURVED_ARCHITECTURE",
+      "VERTICAL_ARCHITECTURE"
+    ],
+    "USE_WITH_CAUTION": [
+      "STACKED_ARCHITECTURE",
+      "UNITS_TEXTURES"
+    ],
+    "ready_for_d5": true,
+    "policy": "No HIGH-severity contradiction undermines a major D4 conclusion."
+  },
+  "safety": {
+    "stable_door_opening_presets": 0,
+    "stable_step_stair_presets": 0,
+    "gameplay_clearance_presets": 0,
+    "doom3_deck_semantics": 0,
+    "production_geometry_modified": false,
+    "m7_7_modified": false,
+    "runtime_profile_modified": false,
+    "production_doors_implemented": false,
+    "visportals_implemented": false,
+    "current_svg_extrusion_modified": false,
+    "map_format_modified": false,
+    "deck_system_implemented": false,
+    "gui_implemented": false,
+    "dmd_project_format_implemented": false,
+    "decorator_implemented": false
+  },
+  "corridor_authoring_profiles": [
+    {
+      "clear_width": 128,
+      "clear_height": 160,
+      "frequency": 10,
+      "map_count": 7,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 128,
+      "frequency": 9,
+      "map_count": 5,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 192,
+      "frequency": 8,
+      "map_count": 4,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 256,
+      "frequency": 6,
+      "map_count": 6,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 144,
+      "frequency": 4,
+      "map_count": 3,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 184,
+      "frequency": 3,
+      "map_count": 3,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 192,
+      "frequency": 3,
+      "map_count": 3,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 168,
+      "frequency": 3,
+      "map_count": 2,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 128,
+      "clear_height": 176,
+      "frequency": 3,
+      "map_count": 2,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    },
+    {
+      "clear_width": 64,
+      "clear_height": 96,
+      "frequency": 2,
+      "map_count": 2,
+      "authority": "ORIGINAL_GAME_MEASURED"
+    }
+  ],
+  "door_authoring_profile": {
+    "profile_status": "EXPERIMENTAL_AUTHORING_PROFILE",
+    "authority": "DMD_RECOMMENDATION",
+    "presets": [
+      {
+        "id": "COMPACT",
+        "clear_width": 64,
+        "clear_height": 96,
+        "authority": "DMD_RECOMMENDATION",
+        "confidence": "MEDIUM",
+        "profile_status": "EXPERIMENTAL",
+        "intended_use": "technical / narrow / compact human-scale opening",
+        "dimension_class": "AUTHORING_RECOMMENDATION",
+        "gameplay_minimum": false,
+        "provenance": {
+          "D4": "measured Door geometry/opening families 64/96/128",
+          "D4_1": "clear-opening standards insufficient; authoring context only",
+          "D5_1": "explicit conservative override"
+        }
+      },
+      {
+        "id": "STANDARD",
+        "clear_width": 96,
+        "clear_height": 128,
+        "authority": "DMD_RECOMMENDATION",
+        "confidence": "MEDIUM",
+        "profile_status": "AUTHORING_BASELINE",
+        "intended_use": "general-purpose DMD Doom 3 authoring baseline",
+        "dimension_class": "AUTHORING_RECOMMENDATION",
+        "gameplay_minimum": false,
+        "provenance": {
+          "D4": "measured Door geometry/opening families 64/96/128",
+          "D4_1": "clear-opening standards insufficient; authoring context only",
+          "D5_1": "explicit conservative override"
+        }
+      },
+      {
+        "id": "WIDE",
+        "clear_width": 128,
+        "clear_height": 128,
+        "authority": "DMD_RECOMMENDATION",
+        "confidence": "MEDIUM",
+        "profile_status": "EXPERIMENTAL",
+        "intended_use": "comfortable circulation / wider industrial opening",
+        "dimension_class": "AUTHORING_RECOMMENDATION",
+        "gameplay_minimum": false,
+        "provenance": {
+          "D4": "measured Door geometry/opening families 64/96/128",
+          "D4_1": "clear-opening standards insufficient; authoring context only",
+          "D5_1": "explicit conservative override"
+        }
+      },
+      {
+        "id": "LARGE",
+        "clear_width": {
+          "minimum": 128,
+          "recommended_start": 128
+        },
+        "clear_height": {
+          "minimum": 160,
+          "recommended_start": 160
+        },
+        "authority": "DMD_RECOMMENDATION",
+        "confidence": "LOW",
+        "profile_status": "EXPERIMENTAL_RANGE",
+        "intended_use": "large industrial architectural opening",
+        "dimension_class": "AUTHORING_RECOMMENDATION",
+        "gameplay_minimum": false,
+        "provenance": {
+          "D4": "measured Door geometry/opening families 64/96/128",
+          "D4_1": "clear-opening standards insufficient; authoring context only",
+          "D5_1": "explicit conservative override"
+        }
+      }
+    ],
+    "clear_opening_semantics": {
+      "distinct_from": [
+        "DoorLeaf",
+        "DoorFrame",
+        "DoorTrack",
+        "DoorModel",
+        "DoorMover"
+      ],
+      "fields": [
+        "clear_width",
+        "clear_height",
+        "wall_depth",
+        "frame_reservation",
+        "threshold",
+        "header"
+      ]
+    },
+    "architectural_reservation": {
+      "status": "FUTURE_DMD_REQUIREMENT",
+      "universal_dimension": null
+    },
+    "grid_relationship": {
+      "opening": "STRUCTURAL_GRID_PREFERRED",
+      "frame": "STRUCTURAL_OR_DETAIL",
+      "model_alignment": "FINE_WHEN_NEEDED",
+      "engine_limit": false
+    },
+    "svg_relationship": {
+      "status": "FUTURE_DMD_REQUIREMENT",
+      "semantic_line_means": "opening position on host boundary",
+      "line_thickness_is_height": false,
+      "host_required": true
+    },
+    "z_resolution": {
+      "status": "FUTURE_DMD_REQUIREMENT",
+      "bottom": "host_floor_z + threshold_offset",
+      "top": "door_bottom_z + clear_height"
+    },
+    "hollow_relationship": {
+      "status": "FUTURE_DMD_REQUIREMENT",
+      "method": "topology-aware shell generation",
+      "blind_csg_subtraction": false
+    },
+    "visportal_relationship": {
+      "status": "FUTURE_DMD_REQUIREMENT",
+      "optional_assistance": true,
+      "automatic_creation": false
+    },
+    "gameplay_clearance_status": "INSUFFICIENT_EVIDENCE",
+    "gameplay_minimum_claimed": false,
+    "future_study": "DOOM_3_COLLISION_AAS_CLEARANCE_STUDY",
+    "provenance": {
+      "D4": "64/96/128 measured Door-related families; only 33 openings resolved",
+      "D4_1": "broad clear-opening standards insufficient",
+      "D5_1": "explicit authoring-profile override"
+    }
+  },
+  "hollow_profile": {
+    "profile_status": "REVIEWED_NON_PRODUCTION",
+    "production_integration": false,
+    "physical_brush_convexity": "REQUIRED",
+    "concave_source_policy": "CONVEX_DECOMPOSITION",
+    "wall_thickness_independent": true,
+    "floor_thickness_independent": true,
+    "ceiling_thickness_independent": true,
+    "editor_grid_independent": true,
+    "svg_tolerance_independent": true,
+    "curve_resolution_independent": true,
+    "patch_subdivision_independent": true,
+    "corner_policy": "CLEAN_TOUCHING_BOUNDARIES; MINIMIZE_UNNECESSARY_OVERLAP",
+    "sealing_policy": "OPAQUE_STRUCTURAL_BRUSH_SHELL",
+    "snap_policy": "ADAPTIVE_FUTURE_REQUIREMENT",
+    "orthogonal_policy": "strong structural-grid compatibility",
+    "curved_policy": "grid-aware anchors; preserve evaluated curve precision",
+    "patch_relationship": "STRUCTURAL_BRUSH_PROXY + VISUAL_PATCH",
+    "micro_gap_diagnostics": "FUTURE_DMD_REQUIREMENT"
+  },
+  "grid_profile": {
+    "profile_status": "REVIEWED_NON_PRODUCTION",
+    "structural_alignment": {
+      "8_du": 92.97981721249047,
+      "16_du": 77.94173648134044
+    },
+    "structural": {
+      "recommended_grid": {
+        "general_resolution": 8,
+        "coarse_modular": 16
+      },
+      "allowed_grid": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1,
+        0.5,
+        0.25,
+        0.125
+      ]
+    },
+    "universal_grid": false,
+    "grid_equals_thickness": false,
+    "task_hierarchy": "FLEXIBLE_AUTHORING_CATEGORIES",
+    "warning_states": [
+      "NORMAL",
+      "FINE",
+      "VERY_FINE",
+      "MICRO_GEOMETRY_RISK",
+      "OFF_GRID_REVIEW"
+    ]
+  },
+  "future_requirements": {
+    "svg_hollow": "adaptive grid-aware topology-safe shell generation",
+    "door_semantics": "host-boundary opening intent distinct from leaf/frame/model",
+    "door_z_resolution": "derive from host floor and semantic height",
+    "visportal_assistance": "optional; never automatic by D5.1",
+    "vertical_architecture": "different footprints, local/nested/spanning stacks; no observed-depth limit",
+    "native_project": "SVG source \u2192 future .dmd editable project \u2192 .map interchange",
+    "decorator_families": [
+      "UAC_INDUSTRIAL",
+      "MARS_EXTERIOR",
+      "ANCIENT_MARTIAN",
+      "HELL",
+      "ORGANIC",
+      "CAVERN",
+      "PIPES",
+      "PANELS",
+      "PLATFORMS",
+      "STAIRS",
+      "ROCKS",
+      "ARCHITECTURAL_MODULES"
+    ],
+    "destroyed_decoration": [
+      "FAKE_HOLES",
+      "BROKEN_PANELS",
+      "BROKEN_PIPES",
+      "BROKEN_ROCKS",
+      "DAMAGED_TRIMS",
+      "DEBRIS",
+      "DAMAGED_INDUSTRIAL",
+      "DAMAGED_MARTIAN",
+      "DAMAGED_HELL_ORGANIC"
+    ],
+    "damage_safety": {
+      "VISUAL_DAMAGE": "sealing intact by default",
+      "STRUCTURAL_DAMAGE": "requires navigation/sealing validation"
+    },
+    "irregular_surfaces": [
+      "MARS_TERRAIN",
+      "HELL_TERRAIN",
+      "CAVERNS",
+      "ANCIENT_MARTIAN",
+      "UNEVEN_FLOORS",
+      "BOSS_ARENAS",
+      "SKY_SEALING_SHELLS"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# Redes físicas
+
+La autoridad es PhysicalWorld. Network deriva adyacencia desde objetos y conectores físicos, con identificadores de grupo, enlace, propietarios y cortes. Lee room_pair_edit.rooms, supports y ediciones anteriores. No persiste un grafo adicional. Cada conector puede aparecer como nodo. El grado cuenta vecinos y el rango de ciclos cuenta rutas independientes. Ambigüedades, duplicados, referencias rotas y cortes inconsistentes deben revisarse antes de editar. La topología no prueba la transitabilidad de un volumen ni recupera relaciones semánticas perdidas en archivos antiguos.
+
+Build → Attach module → Existing room. Elegir habitación y puerto inicial y luego el destino con puerto opuesto. Las posiciones se conservan. Para X/Y se requiere alineación compatible con la sección. La diagonal usa 45 grados con desplazamiento lateral igual al recorrido menos 64 unidades. Para Z se calcula desnivel y recorrido de los puertos fijos. Se admiten eje directo, escalera recta, rampa o corredor inclinado según compatibilidad. Sin búsqueda libre de rutas ni tramos verticales compuestos entre módulos ya colocados.
+
+Build → Networks & prefabs → Inspect / save. Seleccionar habitación para consultar la red. Replace section y Disconnect requieren seleccionar un paso recto con restore_v1 y huellas compatibles. El registro recupera las piezas y propiedades originales de los soportes. Sólo se incorpora a nuevas operaciones horizontales compatibles. Cambios posteriores, ramificaciones dependientes, ediciones manuales o registros antiguos pueden impedir restaurar con seguridad. No se redimensiona una habitación conectada ni se reconstruyen enlaces arbitrariamente.
+
+Preview prepara el resultado sin instalarlo. Cancel descarta la propuesta. Accept usa comandos del documento y Undo/Redo. Guardar y volver a abrir reconstruye la consulta desde los datos existentes. Las operaciones físicas no prometen sincronización bidireccional con SVG.

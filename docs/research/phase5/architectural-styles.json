@@ -1,0 +1,51 @@
+{
+ "status": "PROPOSED",
+ "styles": {
+  "ARC01 Industrial": [
+   "retícula",
+   "conductos paralelos",
+   "marcos y refuerzos"
+  ],
+  "ARC02 Archaeological": [
+   "cámara poligonal",
+   "columnas monumentales",
+   "escalinatas y nichos"
+  ],
+  "ARC03 Gothic Fortress": [
+   "contrafuertes simétricos",
+   "arcos facetados",
+   "nervaduras"
+  ],
+  "ARC04 Civil": {
+   "earth": [
+    "plaza",
+    "calle longitudinal",
+    "fachadas accesibles"
+   ],
+   "mars": [
+    "galerías",
+    "ventanales",
+    "enlaces técnicos elevados"
+   ]
+  },
+  "ARC05 Classic Infernal": [
+   "ejes rituales",
+   "diagonales",
+   "plataformas"
+  ],
+  "ARC06 Lab Warehouse": [
+   "paneles",
+   "control acristalado",
+   "almacenamiento modular"
+  ],
+  "ARC07 Utilities": [
+   "canales",
+   "tubos grandes",
+   "andamios y pasarelas elevadas"
+  ]
+ },
+ "rules": [
+  "Ponderar ritmo, simetría y ocupación según estilo. La seguridad espacial tiene prioridad.",
+  "Sin rocas orgánicas, fluidos, oxígeno, gameplay, maquinaria compleja o recursos comerciales."
+ ]
+}

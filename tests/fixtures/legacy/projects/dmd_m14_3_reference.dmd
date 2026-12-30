@@ -1,0 +1,331 @@
+{
+  "authoring_profile": {
+    "name": "doom3_default"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "project_xy": "X_RIGHT_Y_FORWARD",
+    "source_xy": "SVG_X_RIGHT_Y_DOWN",
+    "units_per_doom_unit": 1.0,
+    "up_axis": "Z"
+  },
+  "decks": [
+    {
+      "base_z": 0,
+      "id": "deck_1",
+      "index": 0,
+      "kind": "DECK",
+      "name": "Deck 1"
+    },
+    {
+      "base_z": 256,
+      "id": "deck_2",
+      "index": 1,
+      "kind": "DECK",
+      "name": "Deck 2"
+    }
+  ],
+  "editor_state": {},
+  "extensions": {},
+  "format": {
+    "format_version": 1,
+    "name": "doom-map-designer"
+  },
+  "imports": [
+    {
+      "decisions": {
+        "deck_assignment": "reviewed"
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-3",
+      "provenance": {
+        "source_identity": "m14-3-reference"
+      },
+      "semantic_object_ids": [
+        "semantic:corridor-a",
+        "semantic:room-a",
+        "semantic:room-b",
+        "semantic:room-c",
+        "semantic:solid-a"
+      ],
+      "source_id": "source:m14-3",
+      "state": "RESOLVED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "materials": {
+    "libraries": [],
+    "references": {}
+  },
+  "physical_world": {
+    "extensions": {},
+    "objects": [],
+    "openings": []
+  },
+  "project": {
+    "created_with": "0.1.0",
+    "id": "project:m14-3-reference",
+    "name": "DMD M14.3 Selective Physical Rebuild",
+    "target_engine": "idTech4/Doom3",
+    "units": "doom_units"
+  },
+  "semantic_world": {
+    "objects": [
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            192,
+            48
+          ],
+          [
+            352,
+            48
+          ],
+          [
+            352,
+            112
+          ],
+          [
+            192,
+            112
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:corridor-a",
+        "kind": "CORRIDOR",
+        "name": "Corridor_A",
+        "properties": {
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:corridor-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Corridor_A",
+        "thickness": 8
+      },
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:room-a",
+        "kind": "ROOM",
+        "name": "Room_A",
+        "properties": {
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_A",
+        "thickness": 16
+      },
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            352,
+            0
+          ],
+          [
+            544,
+            0
+          ],
+          [
+            560,
+            16
+          ],
+          [
+            560,
+            160
+          ],
+          [
+            352,
+            160
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:room-b",
+        "kind": "ROOM",
+        "name": "Room_B",
+        "properties": {
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-b"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_B",
+        "thickness": 4
+      },
+      {
+        "base_z": 256,
+        "construction": "HOLLOW",
+        "deck_id": "deck_2",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:room-c",
+        "kind": "ROOM",
+        "name": "Room_C",
+        "properties": {
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:room-c"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Room_C",
+        "thickness": 16
+      },
+      {
+        "base_z": 0,
+        "construction": "SOLID",
+        "deck_id": "deck_1",
+        "footprint": [
+          [
+            64,
+            208
+          ],
+          [
+            128,
+            208
+          ],
+          [
+            128,
+            272
+          ],
+          [
+            64,
+            272
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 128,
+        "id": "semantic:solid-a",
+        "kind": "STRUCTURAL_SOLID",
+        "name": "Solid_A",
+        "properties": {
+          "authoring_revision": 1,
+          "brush_safe": "NOT_EVALUATED",
+          "confidence": "HIGH",
+          "deck_resolved": true,
+          "geometry_last_operation": "REFERENCE",
+          "geometry_modified_in_dmd": false,
+          "geometry_origin": "DMD",
+          "geometry_revision": 1,
+          "semantic_resolved": true,
+          "semantic_source": "USER_REVIEW",
+          "source_geometry_identity": "m14-3:semantic:solid-a"
+        },
+        "source_id": "source:m14-3",
+        "source_object_id": "Solid_A",
+        "thickness": 8
+      }
+    ],
+    "relationships": [
+      {
+        "id": "relationship:room-b-corridor",
+        "kind": "OPENING_BOUNDARY",
+        "source_id": "semantic:room-b",
+        "target_id": "semantic:corridor-a"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "content_hash": "sha256:m14-3",
+      "filename": "m14_3_reference.svg",
+      "id": "source:m14-3",
+      "metadata": {
+        "source_identity": "m14-3-reference"
+      },
+      "path": "../sources/m14_3_reference.svg",
+      "source_type": "SVG"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640mm" height="448mm" viewBox="0 0 640 448">
+  <g id="architecture" fill="none" stroke-width="2">
+    <rect id="room_a" data-dmd-type="room" x="0" y="0" width="240" height="160" stroke="#4caf50"/>
+    <path id="bent_corridor" d="M 80 160 H 144 V 320 H 400 V 384 H 80 Z" stroke="#2196f3"/>
+    <rect id="room_b" data-dmd-type="room" x="400" y="256" width="240" height="192" stroke="#4caf50"/>
+  </g>
+</svg>

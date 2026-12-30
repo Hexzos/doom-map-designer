@@ -1,0 +1,22 @@
+{
+  "assembly_preview": {
+    "deck_count": 3,
+    "status": "PASS",
+    "volume_count": 5
+  },
+  "blocked_count": 1,
+  "deck_count": 3,
+  "multiple_import_status": "PASS",
+  "one_svg_multiple_decks": "PASS",
+  "persistence_round_trip": "PASS",
+  "physical_mutation": false,
+  "ready_for_assembly_count": 6,
+  "regressions": "PASS",
+  "semantic_counts": {
+    "CORRIDOR": 1,
+    "ROOM": 3,
+    "SOLID": 1
+  },
+  "semantic_object_count": 7,
+  "unresolved_count": 1
+}

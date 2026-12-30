@@ -1,0 +1,429 @@
+{
+  "authoring_profile": {
+    "name": "doom3_default"
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "project_xy": "X_RIGHT_Y_FORWARD",
+    "source_xy": "SVG_X_RIGHT_Y_DOWN",
+    "units_per_doom_unit": 1.0,
+    "up_axis": "Z"
+  },
+  "decks": [
+    {
+      "base_z": 0,
+      "id": "deck_ground",
+      "index": 1,
+      "kind": "DECK",
+      "name": "Ground"
+    },
+    {
+      "base_z": 448,
+      "id": "deck_service",
+      "index": 3,
+      "kind": "DECK",
+      "name": "Service"
+    },
+    {
+      "base_z": 192,
+      "id": "deck_upper",
+      "index": 2,
+      "kind": "DECK",
+      "name": "Upper"
+    }
+  ],
+  "editor_state": {},
+  "extensions": {
+    "org.doom-map-designer.m14-reference": {
+      "purpose": "svg-assembly-foundation"
+    }
+  },
+  "format": {
+    "format_version": 1,
+    "name": "doom-map-designer"
+  },
+  "imports": [
+    {
+      "decisions": {},
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-a",
+      "provenance": {
+        "authority": "METADATA"
+      },
+      "semantic_object_ids": [
+        "semantic:m14-committed"
+      ],
+      "source_id": "source:m14-a",
+      "state": "COMMITTED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "decisions": {
+        "authoring": "ACTIVE"
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-b",
+      "provenance": {
+        "authority": "MIXED"
+      },
+      "semantic_object_ids": [
+        "semantic:m14-corridor",
+        "semantic:m14-reference",
+        "semantic:m14-room",
+        "semantic:m14-solid",
+        "semantic:m14-upper"
+      ],
+      "source_id": "source:m14-b",
+      "state": "PREVIEW",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "decisions": {
+        "review": "REQUIRED"
+      },
+      "explicit_instance": false,
+      "generated_object_ids": [],
+      "id": "import:m14-c",
+      "provenance": {
+        "authority": "USER_REVIEW"
+      },
+      "semantic_object_ids": [
+        "semantic:m14-unresolved"
+      ],
+      "source_id": "source:m14-c",
+      "state": "IMPORTED",
+      "transform": {
+        "rotation_degrees": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "materials": {
+    "libraries": [],
+    "references": {}
+  },
+  "physical_world": {
+    "extensions": {},
+    "objects": [],
+    "openings": []
+  },
+  "project": {
+    "created_with": "0.1.0",
+    "id": "project:m14-reference",
+    "name": "DMD M14 SVG Assembly Reference",
+    "target_engine": "idTech4/Doom3",
+    "units": "doom_units"
+  },
+  "semantic_world": {
+    "objects": [
+      {
+        "base_z": 0,
+        "construction": "HOLLOW",
+        "deck_id": "deck_ground",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            128,
+            0
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            0,
+            128
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:m14-committed",
+        "kind": "ROOM",
+        "name": "Base Room",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m14-a",
+        "source_object_id": "base_room",
+        "thickness": 16
+      },
+      {
+        "base_z": 448,
+        "construction": "AUTO",
+        "deck_id": "deck_service",
+        "footprint": [
+          [
+            0,
+            176
+          ],
+          [
+            384,
+            176
+          ],
+          [
+            384,
+            240
+          ],
+          [
+            0,
+            240
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 128,
+        "id": "semantic:m14-corridor",
+        "kind": "CORRIDOR",
+        "name": "Service Corridor",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "GEOMETRY_HIGH_CONFIDENCE"
+        },
+        "source_id": "source:m14-b",
+        "source_object_id": "service_corridor",
+        "thickness": 12
+      },
+      {
+        "base_z": 0,
+        "construction": "AUTO",
+        "deck_id": "deck_ground",
+        "footprint": [
+          [
+            544,
+            0
+          ],
+          [
+            576,
+            0
+          ],
+          [
+            576,
+            72
+          ],
+          [
+            544,
+            72
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 0,
+        "id": "semantic:m14-reference",
+        "kind": "REFERENCE",
+        "name": "Player Scale Guide",
+        "properties": {
+          "confidence": "Not provided",
+          "semantic_source": "USER"
+        },
+        "source_id": "source:m14-b",
+        "source_object_id": "player_guide",
+        "thickness": 0
+      },
+      {
+        "base_z": 0,
+        "construction": "AUTO",
+        "deck_id": "deck_ground",
+        "footprint": [
+          [
+            192,
+            0
+          ],
+          [
+            384,
+            0
+          ],
+          [
+            384,
+            128
+          ],
+          [
+            192,
+            128
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 176,
+        "id": "semantic:m14-room",
+        "kind": "ROOM",
+        "name": "Extension Room",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "LAYER"
+        },
+        "source_id": "source:m14-b",
+        "source_object_id": "extension_room",
+        "thickness": 16
+      },
+      {
+        "base_z": 0,
+        "construction": "SOLID",
+        "deck_id": "deck_ground",
+        "footprint": [
+          [
+            416,
+            0
+          ],
+          [
+            512,
+            0
+          ],
+          [
+            512,
+            96
+          ],
+          [
+            416,
+            96
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 192,
+        "id": "semantic:m14-solid",
+        "kind": "STRUCTURAL_SOLID",
+        "name": "Structural Core",
+        "properties": {
+          "confidence": "HIGH",
+          "semantic_source": "METADATA"
+        },
+        "source_id": "source:m14-b",
+        "source_object_id": "core",
+        "thickness": 8
+      },
+      {
+        "base_z": 448,
+        "construction": "AUTO",
+        "deck_id": "deck_service",
+        "footprint": [
+          [
+            416,
+            176
+          ],
+          [
+            512,
+            176
+          ],
+          [
+            512,
+            240
+          ],
+          [
+            416,
+            240
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:m14-unresolved",
+        "kind": "UNKNOWN",
+        "name": "Ambiguous Space",
+        "properties": {
+          "confidence": "LOW",
+          "semantic_resolved": false,
+          "semantic_source": "GEOMETRY_LOW_CONFIDENCE"
+        },
+        "source_id": "source:m14-c",
+        "source_object_id": "ambiguous_space",
+        "thickness": 16
+      },
+      {
+        "base_z": 192,
+        "construction": "HOLLOW",
+        "deck_id": "deck_upper",
+        "footprint": [
+          [
+            0,
+            0
+          ],
+          [
+            128,
+            0
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            0,
+            128
+          ]
+        ],
+        "generated_object_ids": [],
+        "height": 160,
+        "id": "semantic:m14-upper",
+        "kind": "ROOM",
+        "name": "Upper Room",
+        "properties": {
+          "confidence": "MEDIUM",
+          "semantic_source": "COLOR"
+        },
+        "source_id": "source:m14-b",
+        "source_object_id": "upper_room",
+        "thickness": 12
+      }
+    ],
+    "relationships": []
+  },
+  "sources": [
+    {
+      "content_hash": "sha256:m14-a",
+      "filename": "base_layout.svg",
+      "id": "source:m14-a",
+      "metadata": {
+        "source_identity": "m14:base"
+      },
+      "path": "../svg/dmd_svg_reference.svg",
+      "source_type": "SVG"
+    },
+    {
+      "content_hash": "sha256:m14-b",
+      "filename": "extension.svg",
+      "id": "source:m14-b",
+      "metadata": {
+        "source_identity": "m14:extension"
+      },
+      "path": "../svg/dmd_svg_quickstart.svg",
+      "source_type": "SVG"
+    },
+    {
+      "content_hash": "sha256:m14-c",
+      "filename": "maintenance.svg",
+      "id": "source:m14-c",
+      "metadata": {
+        "source_identity": "m14:maintenance"
+      },
+      "path": "../svg/dmd_svg_reference.svg",
+      "source_type": "SVG"
+    }
+  ]
+}

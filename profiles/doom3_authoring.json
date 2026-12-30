@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "profile_version": "1.0.0",
+  "id": "doom3_authoring",
+  "vertical": {
+    "height_guidance": [128, 144, 160, 192, 256],
+    "custom_height_allowed": true,
+    "evidence": "DOOM3_MEASURED_GUIDANCE"
+  },
+  "grid": {
+    "primary_structural": 16,
+    "complex_structural": 8,
+    "adaptive_fallback": true,
+    "fine_precision_threshold": 4,
+    "evidence": "DMD_AUTHORING_POLICY"
+  },
+  "thickness": {
+    "guidance": [8, 16, 32],
+    "independent_from_grid": true,
+    "evidence": "DOOM3_MEASURED_GUIDANCE"
+  },
+  "requirements": {
+    "engine": false,
+    "gameplay": false
+  }
+}

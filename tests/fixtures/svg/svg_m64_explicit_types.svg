@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <rect id="room_a" x="0" width="100" height="80" data-dmd-type="ROOM" data-dmd-name="Reactor Room" data-dmd-height="192" data-dmd-z="16" data-dmd-deck="1"/>
+  <rect id="corridor_a" x="180" width="240" height="48" data-dmd-type="Corridor"/>
+  <polygon id="solid_a" points="500,0 560,0 560,60 500,60" data-dmd-type="solid" data-dmd-material="stone"/>
+</svg>

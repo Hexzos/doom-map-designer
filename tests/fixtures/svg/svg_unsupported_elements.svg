@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <text>ignored</text><image href="https://example.invalid/a.png"/><rect width="10" height="10"/>
+</svg>

@@ -1,0 +1,755 @@
+[
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.room-a",
+    "title": "Room_A authored source",
+    "source": {
+      "path": "tests/fixtures/legacy/projects/dmd_m14_3_reference.dmd",
+      "sha256": "349b3949e55ea3361a90a0469f871cb339e541fa08a487fc45973e74f62dc168"
+    },
+    "source_type": "DMD",
+    "provenance": "Existing DMD historical reference fixture; not a shipped Doom 3 level.",
+    "license_status": "UNKNOWN",
+    "architectural_category": "Room",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [
+      {
+        "status": "OBSERVED",
+        "value": "ROOM",
+        "evidence": [
+          "kind"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "evidence": [
+          "footprint"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": 160,
+        "evidence": [
+          "height"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 0,
+        "evidence": [
+          "base_z"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": "HOLLOW",
+        "evidence": [
+          "construction"
+        ]
+      }
+    ],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [],
+    "dmd_mapping": {
+      "kind": "SEMANTIC_ENTITY",
+      "pointer": "/semantic_world/objects/1",
+      "semantic_kind": "ROOM",
+      "semantic_id": "semantic:room-a",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "kind",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/1/kind",
+        "value": "ROOM"
+      },
+      {
+        "id": "footprint",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/1/footprint",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ]
+      },
+      {
+        "id": "height",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/1/height",
+        "value": 160
+      },
+      {
+        "id": "base_z",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/1/base_z",
+        "value": 0
+      },
+      {
+        "id": "construction",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/1/construction",
+        "value": "HOLLOW"
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "Source metadata only: physical_world.objects is empty; no built shell certified."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  },
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.corridor-a",
+    "title": "Corridor_A authored source",
+    "source": {
+      "path": "tests/fixtures/legacy/projects/dmd_m14_3_reference.dmd",
+      "sha256": "349b3949e55ea3361a90a0469f871cb339e541fa08a487fc45973e74f62dc168"
+    },
+    "source_type": "DMD",
+    "provenance": "Existing DMD historical reference fixture; not a shipped Doom 3 level.",
+    "license_status": "UNKNOWN",
+    "architectural_category": "Corridor",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [
+      {
+        "status": "OBSERVED",
+        "value": "CORRIDOR",
+        "evidence": [
+          "kind"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": [
+          [
+            192,
+            48
+          ],
+          [
+            352,
+            48
+          ],
+          [
+            352,
+            112
+          ],
+          [
+            192,
+            112
+          ]
+        ],
+        "evidence": [
+          "footprint"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": 160,
+        "evidence": [
+          "height"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 0,
+        "evidence": [
+          "base_z"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": "HOLLOW",
+        "evidence": [
+          "construction"
+        ]
+      }
+    ],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [],
+    "dmd_mapping": {
+      "kind": "SEMANTIC_ENTITY",
+      "pointer": "/semantic_world/objects/0",
+      "semantic_kind": "CORRIDOR",
+      "semantic_id": "semantic:corridor-a",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "kind",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/0/kind",
+        "value": "CORRIDOR"
+      },
+      {
+        "id": "footprint",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/0/footprint",
+        "value": [
+          [
+            192,
+            48
+          ],
+          [
+            352,
+            48
+          ],
+          [
+            352,
+            112
+          ],
+          [
+            192,
+            112
+          ]
+        ]
+      },
+      {
+        "id": "height",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/0/height",
+        "value": 160
+      },
+      {
+        "id": "base_z",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/0/base_z",
+        "value": 0
+      },
+      {
+        "id": "construction",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/0/construction",
+        "value": "HOLLOW"
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "Source metadata only: physical_world.objects is empty; no built shell certified."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  },
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.room-c",
+    "title": "Room_C authored source",
+    "source": {
+      "path": "tests/fixtures/legacy/projects/dmd_m14_3_reference.dmd",
+      "sha256": "349b3949e55ea3361a90a0469f871cb339e541fa08a487fc45973e74f62dc168"
+    },
+    "source_type": "DMD",
+    "provenance": "Existing DMD historical reference fixture; not a shipped Doom 3 level.",
+    "license_status": "UNKNOWN",
+    "architectural_category": "Room",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [
+      {
+        "status": "OBSERVED",
+        "value": "ROOM",
+        "evidence": [
+          "kind"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "evidence": [
+          "footprint"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": 160,
+        "evidence": [
+          "height"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 256,
+        "evidence": [
+          "base_z"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": "HOLLOW",
+        "evidence": [
+          "construction"
+        ]
+      }
+    ],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [],
+    "dmd_mapping": {
+      "kind": "SEMANTIC_ENTITY",
+      "pointer": "/semantic_world/objects/3",
+      "semantic_kind": "ROOM",
+      "semantic_id": "semantic:room-c",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "kind",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/3/kind",
+        "value": "ROOM"
+      },
+      {
+        "id": "footprint",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/3/footprint",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            192,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ]
+      },
+      {
+        "id": "height",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/3/height",
+        "value": 160
+      },
+      {
+        "id": "base_z",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/3/base_z",
+        "value": 256
+      },
+      {
+        "id": "construction",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/objects/3/construction",
+        "value": "HOLLOW"
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "Source metadata only: physical_world.objects is empty; no built shell certified."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  },
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.opening-intent",
+    "title": "Authored Room-Corridor boundary intent",
+    "source": {
+      "path": "tests/fixtures/legacy/projects/dmd_m14_3_reference.dmd",
+      "sha256": "349b3949e55ea3361a90a0469f871cb339e541fa08a487fc45973e74f62dc168"
+    },
+    "source_type": "DMD",
+    "provenance": "Existing DMD historical reference fixture; not a shipped Doom 3 level.",
+    "license_status": "UNKNOWN",
+    "architectural_category": "Opening",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [
+      {
+        "status": "OBSERVED",
+        "value": {
+          "id": "relationship:room-b-corridor",
+          "kind": "OPENING_BOUNDARY",
+          "source_id": "semantic:room-b",
+          "target_id": "semantic:corridor-a"
+        },
+        "evidence": [
+          "relationship"
+        ]
+      }
+    ],
+    "dmd_mapping": {
+      "kind": "UNSUPPORTED",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "relationship",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/semantic_world/relationships/0",
+        "value": {
+          "id": "relationship:room-b-corridor",
+          "kind": "OPENING_BOUNDARY",
+          "source_id": "semantic:room-b",
+          "target_id": "semantic:corridor-a"
+        }
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "OPENING_BOUNDARY is authored intent, not an existing physical cut or traversable doorway."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  },
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.grid8",
+    "title": "DoomEdit grid 8 repeated primitives",
+    "source": {
+      "path": "tests/reference_maps/doomedit_grid8_reference.map",
+      "sha256": "2153ee73adeb77e34fc1c83bb54d8d53323d128016db1e8e070319c7447aba36"
+    },
+    "source_type": "MAP",
+    "provenance": "tests/reference_maps/README.md documents owner-authored primitive geometry; no game assets copied.",
+    "license_status": "OWNER_AUTHORED",
+    "architectural_category": "Modular Structure",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [
+      {
+        "status": "OBSERVED",
+        "value": 8.0,
+        "evidence": [
+          "size_x"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 8.0,
+        "evidence": [
+          "size_y"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 16.0,
+        "evidence": [
+          "size_z"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 6,
+        "evidence": [
+          "plane_count"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": 64,
+        "evidence": [
+          "count"
+        ]
+      },
+      {
+        "status": "INFERRED",
+        "value": "Modular repetition is a possible design use; no architectural owner is known.",
+        "evidence": [
+          "count",
+          "size_x"
+        ],
+        "reason": "Repeated primitives and a measured first primitive suggest a study of repetition, not a Room classification."
+      }
+    ],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [],
+    "dmd_mapping": {
+      "kind": "PHYSICAL_BRUSH",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "size_x",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_x",
+        "value": 8.0
+      },
+      {
+        "id": "size_y",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_y",
+        "value": 8.0
+      },
+      {
+        "id": "size_z",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_z",
+        "value": 16.0
+      },
+      {
+        "id": "plane_count",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/plane_count",
+        "value": 6
+      },
+      {
+        "id": "count",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/primitive_count",
+        "value": 64
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "Existing parser measures supported planes; bounds do not certify closure, collision, connectivity or dmap. Brush materials are not retained by this measurement parser."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  },
+  {
+    "schema_version": 1,
+    "reference_id": "dmd.reference.grid16",
+    "title": "DoomEdit grid 16 repeated primitives",
+    "source": {
+      "path": "tests/reference_maps/doomedit_grid16_reference.map",
+      "sha256": "dc229223bd6c35e6988729c22583b6a078167dccfc0a2307c8f0871bd12ddc5b"
+    },
+    "source_type": "MAP",
+    "provenance": "tests/reference_maps/README.md documents owner-authored primitive geometry; no game assets copied.",
+    "license_status": "OWNER_AUTHORED",
+    "architectural_category": "Modular Structure",
+    "visual_style": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "geometry_features": [
+      {
+        "status": "OBSERVED",
+        "value": 16.0,
+        "evidence": [
+          "size_x"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 16.0,
+        "evidence": [
+          "size_y"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 16.0,
+        "evidence": [
+          "size_z"
+        ],
+        "dimension": true,
+        "units": "doom_units"
+      },
+      {
+        "status": "OBSERVED",
+        "value": 6,
+        "evidence": [
+          "plane_count"
+        ]
+      },
+      {
+        "status": "OBSERVED",
+        "value": 64,
+        "evidence": [
+          "count"
+        ]
+      },
+      {
+        "status": "INFERRED",
+        "value": "Modular repetition is a possible design use; no architectural owner is known.",
+        "evidence": [
+          "count",
+          "size_x"
+        ],
+        "reason": "Repeated primitives and a measured first primitive suggest a study of repetition, not a Room classification."
+      }
+    ],
+    "decorative_features": [
+      {
+        "status": "UNKNOWN",
+        "value": null,
+        "evidence": []
+      }
+    ],
+    "spatial_relationships": [],
+    "dmd_mapping": {
+      "kind": "PHYSICAL_BRUSH",
+      "geometry_certified": false
+    },
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "id": "size_x",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_x",
+        "value": 16.0
+      },
+      {
+        "id": "size_y",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_y",
+        "value": 16.0
+      },
+      {
+        "id": "size_z",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/size_z",
+        "value": 16.0
+      },
+      {
+        "id": "plane_count",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/brushes/0/plane_count",
+        "value": 6
+      },
+      {
+        "id": "count",
+        "kind": "SOURCE_VALUE",
+        "pointer": "/primitive_count",
+        "value": 64
+      }
+    ],
+    "limitations": [
+      "No engine validity certified. Category is a catalog label, not automatic semantic reconstruction.",
+      "Existing parser measures supported planes; bounds do not certify closure, collision, connectivity or dmap. Brush materials are not retained by this measurement parser."
+    ],
+    "future_utility": "Reference for review, never a generator input or collision certificate."
+  }
+]

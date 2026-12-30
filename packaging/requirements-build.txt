@@ -1,0 +1,14 @@
+# M16 Windows candidate: CPython 3.12.10 x64, pip 25.0.1.
+# Runtime and test versions retained from the previous environment.
+PySide6==6.11.2
+PySide6_Addons==6.11.2
+PySide6_Essentials==6.11.2
+shiboken6==6.11.2
+Nuitka==4.1.1
+setuptools==84.0.0
+pytest==9.1.1
+colorama==0.4.6
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.20.0

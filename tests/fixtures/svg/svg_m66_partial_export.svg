@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <rect id="valid_room" width="200" height="160" data-dmd-type="room"/>
+  <rect id="valid_solid" x="300" width="100" height="100" data-dmd-type="solid"/>
+  <polygon id="unknown" points="500,0 680,0 680,30 560,30 560,160 500,160"/>
+  <polygon id="unsupported" points="800,0 900,100 800,100 900,0" data-dmd-type="room"/>
+</svg>

@@ -1,0 +1,155 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "answer": "No hay un estándar Doom 3 universal. Grid 16 está bien sustentado como punto de partida modular y eficiente; 8 también es estructural común. La recomendación DMD 16 primary es una política de autoría, no un requisito del motor.",
+      "dmd_implication": "BLOCKOUT_PRIMARY_16; ALLOW_8",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S6",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q2",
+      "answer": "Los ejemplos varían: la documentación primaria habla en unidades del grid activo, un tutorial usa 4 y práctica idTech4 usa 16 para trabajo general. No existe una regla comunitaria exclusiva para Rooms.",
+      "dmd_implication": "ROOM_GRID_GUIDANCE_16_PRIMARY_8_COMPLEX; NEVER_FORCE",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q3",
+      "answer": "El caso Doom 3 mejor documentado usa grid 16 para un corredor curvo con patches 3x3. Es evidencia de workflow, no un estándar universal de corredor.",
+      "dmd_implication": "CORRIDOR_GRID_16_IS_SAFE_GUIDANCE",
+      "source_ids": [
+        "S4",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "answer": "Cuando encuentros, marcos, curvas, espesores o alineaciones no pueden representarse limpiamente en 16. El cambio debe ser local y preservar anclajes estructurales mayores.",
+      "dmd_implication": "ADAPTIVE_16_TO_8_FOR_COMPLEX_STRUCTURAL_GEOMETRY",
+      "source_ids": [
+        "S3",
+        "S4",
+        "S6",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q5",
+      "answer": "Para edición puntual, tutoriales finos, control preciso, detalles y correcciones. Su disponibilidad no los convierte en grid primario; bajo 4 aumenta el riesgo de microgeometría y revisión off-grid.",
+      "dmd_implication": "GRID_4_FINE; GRID_2_OR_LESS_VERY_FINE_OR_MICRO_RISK",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S5"
+      ]
+    },
+    {
+      "id": "Q6",
+      "answer": "La práctica preferida es una shell controlada de brushes. DoomEdit documenta seis brushes/CSG subtract; DarkRadiant recomienda Make Room sobre Hollow porque Hollow solapa esquinas. DMD debe mantener límites limpios y minimizar solapes innecesarios.",
+      "dmd_implication": "CONTROLLED_CONVEX_SHELL; DO_NOT_COPY_LEGACY_OVERLAPPING_HOLLOW",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "Q7",
+      "answer": "Ajustan independientemente floor y ceiling en la vista Z; no hay módulo vertical universal. La comunidad trabaja con brushes locales a distintas cotas, coherente con base_z y clear_height por objeto.",
+      "dmd_implication": "OBJECT_LOCAL_VERTICAL_PARAMETERS",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q8",
+      "answer": "No hay consenso autoritativo. 128 DU aparece como ejemplo; 128-256 aparece en discusión informal. Las familias 128/144/160/192/256 provienen principalmente de medición del juego original, no de una norma comunitaria.",
+      "dmd_implication": "HEIGHT_FAMILIES_ARE_GUIDANCE; CUSTOM_REQUIRED",
+      "source_ids": [
+        "S4",
+        "S8",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q9",
+      "answer": "No se encontró estándar explícito. El tutorial curvo usa pared de 128 DU y la discusión informal menciona rangos, pero ninguno establece altura universal ni clearance de gameplay.",
+      "dmd_implication": "USE_MEASURED_FAMILIES_WITH_CONTEXT; NO_GAMEPLAY_CLAIM",
+      "source_ids": [
+        "S4",
+        "S8",
+        "D4"
+      ]
+    },
+    {
+      "id": "Q10",
+      "answer": "Endpoints que no coinciden, gaps diminutos, brushes fuera de grid, caras degeneradas/microbrushes, materiales no sellantes y origins fuera de la shell. En patches, endpoints o subdivisiones incompatibles producen seams/render mismatch; el patch no sella por sí mismo.",
+      "dmd_implication": "VALIDATE_SNAP_ANCHORS_MICRO_GAPS_CONVEXITY_MATERIAL_AND_PATCH_ALIGNMENT",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S7"
+      ]
+    },
+    {
+      "id": "Q11",
+      "answer": "Brushes para volumen estructural, colisión y sellado; patches para superficies curvas visibles. Los bordes se alinean al grid y las subdivisiones visuales compatibles evitan seams. DMD M7.7 brush proxy + visual patch coincide con esta práctica.",
+      "dmd_implication": "PRESERVE_M7_7_HYBRID_STRATEGY",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "D4"
+      ]
+    }
+  ],
+  "policy_assessment": {
+    "grid_16_primary": {
+      "status": "SUPPORTED_AS_DMD_GUIDANCE",
+      "not_engine_requirement": true
+    },
+    "grid_8_complex": {
+      "status": "STRONGLY_SUPPORTED",
+      "not_engine_requirement": true
+    },
+    "adaptive_16_to_8": {
+      "status": "STRONGLY_SUPPORTED",
+      "trigger": "16 cannot preserve clean topology/alignment"
+    },
+    "grid_4_or_less": {
+      "status": "ALLOWED_WITH_WARNING",
+      "primary_blockout": false
+    },
+    "height_profiles": {
+      "status": "SUPPORTED_BY_ORIGINAL_MEASUREMENTS_NOT_COMMUNITY_CONSENSUS",
+      "values": [
+        128,
+        144,
+        160,
+        192,
+        256
+      ],
+      "custom_required": true
+    },
+    "hollow": {
+      "status": "CONTROLLED_SHELL_PREFERRED"
+    },
+    "brush_patch": {
+      "status": "M7_7_HYBRID_CONFIRMED"
+    }
+  }
+}

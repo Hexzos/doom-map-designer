@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500">
+  <rect id="lab" x="0" y="0" width="160" height="128" data-dmd-type="room" data-dmd-name="Main Lab" data-dmd-height="384"/>
+  <polygon id="hall" points="240,0 560,0 560,48 240,48" data-dmd-type="corridor"/>
+  <polygon id="column" points="640,0 704,0 704,64 640,64" data-dmd-type="solid"/>
+  <polygon id="ambiguous" points="0,250 180,250 180,280 60,280 60,430 0,430"/>
+</svg>

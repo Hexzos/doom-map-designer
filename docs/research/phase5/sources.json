@@ -1,0 +1,79 @@
+[
+ {
+  "id": 1,
+  "title": "SideFX PolyWire · radio y junta",
+  "url": "https://www.sidefx.com/docs/houdini/nodes/sop/polywire.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 2,
+  "title": "SideFX Group · selección por normal",
+  "url": "https://www.sidefx.com/docs/houdini/nodes/sop/groupcreate.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 3,
+  "title": "CGAL PMP · normales y orientación",
+  "url": "https://doc.cgal.org/latest/Polygon_mesh_processing/index.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 4,
+  "title": "CGAL Surface Mesh · adyacencia",
+  "url": "https://doc.cgal.org/latest/Surface_mesh/index.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 5,
+  "title": "CGAL Side of triangle mesh · dominio cerrado",
+  "url": "https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 6,
+  "title": "Blender Curve to Mesh · sección",
+  "url": "https://docs.blender.org/manual/en/3.0/modeling/geometry_nodes/curve/curve_to_mesh.html",
+  "status": "DOCUMENTED",
+  "access": "search excerpt"
+ },
+ {
+  "id": 7,
+  "title": "Blender Instance on Points · repetición",
+  "url": "https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/instances/instance_on_points.html",
+  "status": "DOCUMENTED",
+  "access": "search excerpt"
+ },
+ {
+  "id": 8,
+  "title": "SideFX Sweep · trayectoria y perfil",
+  "url": "https://www.sidefx.com/docs/houdini/nodes/sop/sweep.html",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 9,
+  "title": "CityEngine split · subdivisión",
+  "url": "https://doc.arcgis.com/en/cityengine/latest/cga/cga-split.htm",
+  "status": "DOCUMENTED",
+  "access": "manual"
+ },
+ {
+  "id": 10,
+  "title": "Müller et al. · gramática de fachadas",
+  "url": "https://course.khoury.northeastern.edu/cs5150f13/readings/muller_buildings.pdf",
+  "status": "DOCUMENTED",
+  "access": "search excerpt"
+ },
+ {
+  "id": 11,
+  "title": "Merrell · vecindades compatibles",
+  "url": "https://graphics.stanford.edu/~pmerrell/model_synthesis.pdf",
+  "status": "DOCUMENTED",
+  "access": "search excerpt"
+ }
+]
