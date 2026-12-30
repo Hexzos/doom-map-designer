@@ -57,9 +57,37 @@ desktop.ini
 # Reproducible local reports / accidental duplicate export root
 /analysis/*.xml
 /examples/generated/diagnostics/
-/src/examples/
+/src/examples/*
+!/examples/svg/
 
 # Non-public local research. Required inputs are in tests/fixtures now.
-# Previously tracked files still require the reviewed cached-removal plan.
 /analysis/
-/examples/
+/examples/*
+!/examples/svg/
+*.pk4
+*.wad
+*.pem
+*.key
+
+!/examples/README.md
+!/examples/projects/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.zip
+*.bak
+*.orig
+*.old
+*.pfx
+*.p12
+*.token
+*.autosave
+*.blend
+*.psd
+*.wad
+*.pk3
+*.resources
+.idea/
+.cache/
+.tox/

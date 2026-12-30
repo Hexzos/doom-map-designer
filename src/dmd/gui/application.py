@@ -19,6 +19,10 @@ def _parser():
     parser=argparse.ArgumentParser(prog="DMD")
     parser.add_argument("project",nargs="?");parser.add_argument("--smoke-test",action="store_true")
     parser.add_argument("--smoke-output");parser.add_argument("--save-as");parser.add_argument("--diagnostic",action="store_true")
+    parser.add_argument("--m16-smoke",action="store_true",help="Run the bounded M16 packaged acceptance probe")
+    parser.add_argument("--m17-smoke",action="store_true",help="Run bounded M17 executable acceptance")
+    parser.add_argument("--orbital-smoke",action="store_true")
+    parser.add_argument("--m19-smoke",action="store_true",help="Run isolated face acceptance")
     return parser
 
 
@@ -53,6 +57,8 @@ def run_smoke_test(window,args):
             "grid":"PASS" if window.grid.value==16 else "FAIL","workspace_stability":"PASS" if before==[item.id for item in project.semantic_world.objects] else "FAIL"})
         if args.save_as:
             window.save_as(args.save_as);result["save_as"]="PASS";result["saved_clean"]="PASS" if not window.document.dirty else "FAIL"
+    from dmd.core.geometry_budget import last_batch
+    if last_batch:result["geometry_batch"]=dict(last_batch)
     result["status"]="FAIL" if any(value=="FAIL" for value in result.values()) else "PASS"
     payload=json.dumps(result,indent=2,sort_keys=True)+"\n"
     if args.smoke_output:
@@ -68,7 +74,25 @@ def main(argv=None):
     app=create_application([sys.argv[0]])
     from dmd.gui.main_window import MainWindow
     try:
-        window=MainWindow()
+        if (args.orbital_smoke or args.m16_smoke or args.m17_smoke or args.m19_smoke or args.smoke_test) and args.smoke_output:
+            from pathlib import Path
+            from PySide6.QtCore import QSettings
+            settings_path=Path(args.smoke_output).resolve().with_suffix('.ini')
+            window=MainWindow(QSettings(str(settings_path),QSettings.Format.IniFormat))
+        else:window=MainWindow()
+        if args.orbital_smoke:
+            if not args.smoke_output:raise ValueError("Supply a new --smoke-output path")
+            from dmd.gui.orbital_acceptance import exercise
+            return exercise(window,Path(args.smoke_output))
+        if args.m19_smoke:
+            from dmd.gui.face_acceptance import run
+            return run(window,args)
+        if args.m17_smoke:
+            from dmd.gui.generative_acceptance import run_m17_smoke
+            return run_m17_smoke(window,args)
+        if args.m16_smoke:
+            from dmd.gui.packaged_acceptance import run_m16_smoke
+            return run_m16_smoke(window,args)
         if args.smoke_test:return run_smoke_test(window,args)
         window.show()
         if args.project and args.project.lower().endswith(".dmd"):window.open_project(args.project)

@@ -24,7 +24,7 @@ def test_new_project_has_persistent_identity_and_empty_valid_worlds():
     second = DMDProject.new("Second")
     assert first.identity.id != second.identity.id
     assert first.format_version == 1
-    assert first.identity.created_with == "0.2.5"
+    assert first.identity.created_with == "0.3.0"
     assert first.identity.target_engine == "idTech4/Doom3"
     assert first.identity.units == "doom_units"
     assert first.decks == first.sources == first.imports == []

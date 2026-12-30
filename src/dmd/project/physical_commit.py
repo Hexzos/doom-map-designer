@@ -72,6 +72,10 @@ class BrushProposal:
     source_versions:tuple[tuple[str,int],...]=()
     configuration_hash:str|None=None
     semantic_resolution_version:str="M15.2B"
+    append_only:bool=False
+    generation_replacement_ids:tuple[str,...]=()
+    structural_replacement_ids:tuple[str,...]=()
+    structural_originals:tuple[tuple[str,str],...]=()
 
     @property
     def can_commit(self):return bool(self.units) and not self.conflicts and all(unit.state is not ProposalState.BLOCKED for unit in self.units)
@@ -105,11 +109,159 @@ def proposal_configuration_hash(project,object_ids,deck_id=None):
     records=[]
     for object_id in sorted(source_ids):
         obj=project.semantic_world.get(object_id);records.append((obj.id,obj.kind,obj.deck_id,obj.footprint,obj.base_z,obj.height,obj.thickness,obj.construction,authoring_revision(obj),obj.properties.get("extrusion_configured")))
+    records.extend(r for r in project.semantic_world.relationships
+                   if r.get("contract")=="LOCAL_PASSAGE_V1" and
+                   source_ids.intersection((r.get("source_id"),r.get("target_id"))))
     payload=json.dumps([project.identity.id,deck_id,records,project.extensions.get("shared_boundary_policy","AUTO_OPTIMIZED")],sort_keys=True,separators=(",",":"),allow_nan=False)
     return "sha256:"+sha256(payload.encode()).hexdigest()
 
 
 class PhysicalCommitService:
+    def prepare_anchor(self, project, source, support, axis, degrees, offset, grid, reservations):
+        from dmd.project.faces import anchored
+        from dmd.project.xyz import extract
+        from dmd.project.physical_editing import create_manual_block
+        for face in (source, support):
+            snap = face.selection
+            if extract(project, [snap.keys[0][1]]) != snap or snap.source.read()['reference']:
+                raise ValueError("Select native faces in the current document.")
+        target, delta = anchored(project, source, support, axis, degrees, offset, grid, reservations)
+        brush = target.pieces[0].to_brush()
+        obj = create_manual_block("Anchored copy",target.bounds,material=brush.material)
+        obj.brushes = (brush,)
+        obj.properties['anchor_origin'] = dict(
+            source=list(source.selection.keys[0]), support=list(support.selection.keys[0]),
+            source_point=list(source.center), support_point=list(support.center),
+            source_plane=[source.plane.a,source.plane.b,source.plane.c,source.plane.d], support_plane=[support.plane.a,support.plane.b,support.plane.c,support.plane.d],
+            revision=source.selection.version, axis=axis, degrees=degrees, translation=list(delta),
+            mapping="World surface state preserved", support_record=support.selection.source.read()['records'][0])
+        staged = copy.deepcopy(project)
+        staged.physical_world.objects.append(obj)
+        validate_project(staged)
+        kept = tuple(o.id for o in project.physical_world.objects)
+        unit = ProposedPhysicalUnit(None,obj.id,ProposalState.NEW,obj,0,"MANUAL",None)
+        proposal = BrushProposal(CommitScope.SELECTED,(),(),(unit,),kept,(),(),(),project_id=project.identity.id)
+        return proposal, staged, CommitResult(CommitScope.SELECTED,(),(obj.id,),(),kept,1)
+
+    def prepare_profile(self, project, snapshot, request, grid, reservations):
+        from dmd.project.profiles import propose
+        from dmd.project.physical_editing import create_manual_block
+        target = propose(project, *request, grid, reservations)
+        if target != snapshot:
+            raise ValueError("Profile or project changed. Preview again.")
+        brushes = tuple(piece.to_brush() for piece in target.pieces)
+        obj = create_manual_block("Profile " + request[0].kind, target.bounds, material=brushes[0].material)
+        obj.brushes = brushes
+        obj.properties["brush_ids"] = [f"brush:{obj.id}:{i}" for i in range(len(brushes))]
+        obj.properties["profile_origin"] = target.source.read()
+        staged = copy.deepcopy(project)
+        staged.physical_world.objects.append(obj)
+        validate_project(staged)
+        kept = tuple(o.id for o in project.physical_world.objects)
+        unit = ProposedPhysicalUnit(None,obj.id,ProposalState.NEW,obj,0,"MANUAL",None)
+        proposal = BrushProposal(CommitScope.SELECTED,(),(),(unit,),kept,(),(),(),project_id=project.identity.id)
+        return proposal, staged, CommitResult(CommitScope.SELECTED,(),(obj.id,),(),kept,len(brushes))
+
+    def prepare_xyz(self, project, selection, snapshot, request, grid, reservations):
+        """Re-resolve exactly the same manual pieces at the document boundary."""
+        from dmd.project.xyz import extract, validate_edit
+        from dmd.project.physical_editing import PhysicalEditingService
+        current = extract(project, selection)
+        if current != snapshot:
+            raise ValueError("Selection or project changed. Preview again.")
+        if "vertex" in request:
+            from dmd.project.profiles import reconstruct
+            result = reconstruct(current, **request)
+        elif "face" in request:
+            from dmd.project.faces import displaced
+            result = displaced(current, **request)
+        else:
+            result = current.transform(**request)
+        validate_edit(project, current, result, grid, reservations)
+        staged = copy.deepcopy(project)
+        by_id = {obj.id:obj for obj in staged.physical_world.objects}
+        changed = {}
+        for (oid,_,index),piece in zip(current.keys,result.pieces,strict=True):
+            brushes = changed.setdefault(oid,list(by_id[oid].brushes))
+            brushes[index] = piece.to_brush()
+        units = []
+        for oid,brushes in changed.items():
+            obj = by_id[oid]
+            obj.brushes = tuple(brushes)
+            obj.properties = PhysicalEditingService().mark_modified(obj,"XYZ")
+            units.append(ProposedPhysicalUnit(None,oid,ProposalState.REPLACED,obj,0,"MANUAL",None))
+        validate_project(staged)
+        kept = tuple(k for k in by_id if k not in changed)
+        proposal = BrushProposal(CommitScope.SELECTED,(),(),tuple(units),kept,tuple(changed),(),(),
+                                 project_id=project.identity.id)
+        receipt = CommitResult(CommitScope.SELECTED,(),tuple(changed),tuple(changed),kept,len(result.pieces))
+        return proposal,staged,receipt
+
+    def propose_generation(self,project,generation,current_context,replacement_ids=()):
+        """Adapt validated generative candidates to the existing commit transaction.
+
+        Called inside the document's serialized edit boundary, never queued as
+        an independently authorized proposal. Does not reconstruct source shells.
+        """
+        from dataclasses import asdict
+        from dmd.project.model import new_id
+        from dmd.project.physical_editing import PlaneSolidService,PhysicalSafetyStatus,PhysicalProvenance
+        from dmd.project.generation_regeneration import regeneration_set, installed_fingerprint
+        replacement_ids=tuple(sorted(replacement_ids))
+        if replacement_ids:
+            confirmed,_=regeneration_set(project,replacement_ids)
+            if confirmed!=replacement_ids:raise ValueError("REGENERATION_SET_MISMATCH")
+        result=generation.result
+        if not result.valid or not result.candidates:raise ValueError("GENERATION_NOT_VALID")
+        if (project.identity.id,current_context.relevant_revision)!=(generation.origin.project_id,result.context_revision):
+            raise ProposalStaleError("GENERATION_CONTEXT_STALE")
+        if current_context.constraints.read().get('structural_replacement'):
+            if replacement_ids:raise ValueError('STRUCTURE_REPLACEMENT_MODES_CONFLICT')
+            from dmd.project.structural_replacement import prepare_structural_unit
+            from dmd.project.generation_regeneration import installed_fingerprint
+            unit=prepare_structural_unit(project,generation,current_context)
+            group_id=unit.physical_object.id;owner=unit.semantic_object_id
+            original=next(o for o in project.physical_world.objects if o.id==group_id)
+            return BrushProposal(CommitScope.SELECTED,(owner,),(owner,),(unit,),
+                tuple(o.id for o in project.physical_world.objects if o.id!=group_id),(group_id,),(),(),
+                project_id=project.identity.id,deck_id=unit.deck_id,
+                configuration_hash=proposal_configuration_hash(project,(owner,),unit.deck_id),append_only=True,
+                structural_replacement_ids=(group_id,),structural_originals=((group_id,installed_fingerprint(original)),))
+        groups={}
+        for candidate in result.candidates:
+            if len(candidate.sources)!=1:raise ValueError("GENERATION_REQUIRES_SINGLE_SEMANTIC_OWNER")
+            owner=candidate.sources[0].semantic_id
+            semantic=project.semantic_world.get(owner)
+            if authoring_revision(semantic)!=candidate.sources[0].revision:raise ProposalStaleError("GENERATION_SOURCE_STALE")
+            brush=candidate.to_brush()
+            if PlaneSolidService().analyze(brush).status is PhysicalSafetyStatus.BLOCKED:raise ValueError("GENERATION_BRUSH_UNSAFE")
+            groups.setdefault(owner,[]).append((candidate,brush))
+        units=[]
+        for owner,entries in sorted(groups.items()):
+            source=project.semantic_world.get(owner);physical_id=new_id("physical")
+            brush_ids=[f"brush:{physical_id}:{index}" for index in range(len(entries))]
+            metadata={"proposal_id":generation.id,"generator_id":result.generator_id,"generator_version":result.generator_version,
+                "seed":result.seed,"parameters":result.parameters.read(),"context_revision":result.context_revision,
+                "sources":[asdict(s) for s in result.sources],"physical_id":physical_id,
+                "scope":generation.origin.scope.value,"deck_id":generation.origin.deck.read()["id"],
+                "requirements":asdict(generation.requirements),
+                "candidates":[{"candidate_id":entry[0].id,"brush_id":brush_id} for entry,brush_id in zip(entries,brush_ids)]}
+            properties={"provenance":PhysicalProvenance.GENERATED_PHYSICAL.value,"semantic_source_id":owner,
+                "source_object_id":source.source_object_id,"deck_id":source.deck_id,"generator":result.generator_id,
+                "generator_version":result.generator_version,"brush_ids":brush_ids,"brush_roles":["SOLID"]*len(entries),
+                "generation":metadata,"internal_edit_locked":False}
+            physical=PhysicalObject(physical_id,source.name+" · Generated", "BRUSH_GROUP",tuple(brush for _,brush in entries),owner,properties=properties)
+            units.append(ProposedPhysicalUnit(owner,"rebuild:"+owner,ProposalState.NEW,physical,authoring_revision(source),"SOLID",source.deck_id))
+        set_ids=sorted(u.physical_object.id for u in units)
+        for unit in units:
+            metadata=unit.physical_object.properties["generation"]
+            metadata["set_physical_ids"]=set_ids
+            metadata["installed_fingerprint"]=installed_fingerprint(unit.physical_object)
+        ids=tuple(sorted(groups));deck_id=generation.origin.deck.read()["id"]
+        return BrushProposal(CommitScope.SELECTED,ids,ids,tuple(units),tuple(sorted(o.id for o in project.physical_world.objects if o.id not in replacement_ids)),replacement_ids,(),(),
+            project_id=project.identity.id,deck_id=deck_id,source_versions=tuple((value,authoring_revision(project.semantic_world.get(value))) for value in ids),
+            configuration_hash=proposal_configuration_hash(project,ids,deck_id),append_only=True,generation_replacement_ids=replacement_ids)
+
     @staticmethod
     def _resolved_construction(obj):
         kind=display_kind(obj.kind)
@@ -157,12 +309,20 @@ class PhysicalCommitService:
             staged.extensions["semantic_spatial_resolved_runtime"]=True
             from dmd.project.boundary_connections import BoundaryConnectionService
             BoundaryConnectionService().refresh_project(staged)
+            from .adaptive import diagonal_intents
+            staged.semantic_world.relationships.extend(list(diagonal_intents(staged.semantic_world)))
             proposal=self.propose(staged,object_ids,scope,import_id);source_ids=proposal.affected_ids or tuple(sorted(set(object_ids)));return replace(proposal,project_id=project.identity.id,deck_id=next((project.semantic_world.get(value).deck_id for value in source_ids),None),source_versions=tuple((value,authoring_revision(project.semantic_world.get(value))) for value in source_ids),configuration_hash=proposal_configuration_hash(project,source_ids,next((project.semantic_world.get(value).deck_id for value in source_ids),None)))
         physical_snapshot=copy.deepcopy(project.physical_world);scope=CommitScope(scope);requested=tuple(sorted(set(object_ids)))
         ids=self._scope_ids(project,requested,scope,import_id)
         existing_by_semantic={item.semantic_object_id:item for item in project.physical_world.objects if item.semantic_object_id}
         conflicts=self._manual_conflicts(project,ids);units=[];diagnostics=[]
-        generated,opening_records=self._generate_scope(project,ids)
+        try:
+            generated,opening_records=self._generate_scope(project,ids)
+        except ValueError as exc:
+            if not any(r.get('contract')=='LOCAL_PASSAGE_V1' for r in project.semantic_world.relationships):
+                raise
+            diagnostic=ProposalDiagnostic("PASSAGE_INVALID","ERROR",next(iter(ids),""),str(exc))
+            return BrushProposal(scope,requested,ids,(),tuple(p.id for p in physical_snapshot.objects),(),(diagnostic,),("PASSAGE_INVALID",),())
         readiness_service=AuthoringReadinessService();readiness={item.object_id:item for item in readiness_service.evaluate_many(project,[project.semantic_world.get(value) for value in ids])}
         for object_id in ids:
             obj=project.semantic_world.get(object_id);unit=self._propose_unit(project,obj,object_id in existing_by_semantic,generated.get(object_id),readiness.get(object_id))
@@ -180,27 +340,48 @@ class PhysicalCommitService:
         if proposal.project_id and proposal.project_id!=project.identity.id:raise ProposalStaleError("PREVIEW_STALE:PROJECT_CHANGED")
         if proposal.configuration_hash and proposal.configuration_hash!=proposal_configuration_hash(project,proposal.affected_ids,proposal.deck_id):raise ProposalStaleError("PREVIEW_STALE:SOURCE_OR_CONFIGURATION_CHANGED")
         staged=copy.deepcopy(project);ids=set(proposal.affected_ids)
-        if self._manual_conflicts(staged,proposal.affected_ids):raise ValueError("REBUILD_CONFLICT")
-        old=[item for item in staged.physical_world.objects if item.semantic_object_id in ids and item.properties.get("provenance")!="MANUAL_PHYSICAL"]
+        for item in staged.physical_world.objects:
+            if item.properties.get("room_pair_edit") and (
+                    (not proposal.append_only and item.semantic_object_id in ids) or
+                    item.id in proposal.structural_replacement_ids+proposal.generation_replacement_ids):
+                raise ValueError("Undo the room edit before rebuilding its geometry.")
+        if proposal.structural_replacement_ids:
+            from dmd.project.generation_regeneration import installed_fingerprint
+            originals={o.id:installed_fingerprint(o) for o in staged.physical_world.objects}
+            if any(originals.get(i)!=fingerprint for i,fingerprint in proposal.structural_originals):
+                raise ProposalStaleError('STRUCTURE_CONTENT_STALE')
+        if not proposal.append_only and self._manual_conflicts(staged,proposal.affected_ids):raise ValueError("REBUILD_CONFLICT")
+        if proposal.generation_replacement_ids:
+            from dmd.project.generation_regeneration import regeneration_set
+            confirmed,_=regeneration_set(staged,proposal.generation_replacement_ids)
+            if confirmed!=proposal.generation_replacement_ids:raise ValueError("REGENERATION_SET_MISMATCH")
+        old=[o for o in staged.physical_world.objects if o.id in proposal.generation_replacement_ids+proposal.structural_replacement_ids] if proposal.append_only else [item for item in staged.physical_world.objects if item.semantic_object_id in ids and item.properties.get("provenance")!="MANUAL_PHYSICAL"]
         old_ids={item.id for item in old};staged.physical_world.objects[:]=[item for item in staged.physical_world.objects if item.id not in old_ids]
+        removed_links=old_ids-set(proposal.structural_replacement_ids)
         for semantic in staged.semantic_world.objects:
-            semantic.generated_object_ids[:]=[value for value in semantic.generated_object_ids if value not in old_ids]
-        for session in staged.imports:session.generated_object_ids[:]=[value for value in session.generated_object_ids if value not in old_ids]
-        staged.physical_world.openings[:]=[item for item in staged.physical_world.openings if not ({item.get("source_semantic_id"),item.get("target_semantic_id")} & ids)]
+            semantic.generated_object_ids[:]=[value for value in semantic.generated_object_ids if value not in removed_links]
+        for session in staged.imports:session.generated_object_ids[:]=[value for value in session.generated_object_ids if value not in removed_links]
+        if not proposal.append_only:staged.physical_world.openings[:]=[item for item in staged.physical_world.openings if not ({item.get("source_semantic_id"),item.get("target_semantic_id")} & ids)]
         staged.physical_world.openings.extend(copy.deepcopy(proposal.opening_records))
-        reservation_key="org.doom-map-designer.void-reservations-v1";reservations=[item for item in staged.physical_world.extensions.get(reservation_key,[]) if item.get("semantic_object_id") not in ids]
+        reservation_key="org.doom-map-designer.void-reservations-v1";reservations=[item for item in staged.physical_world.extensions.get(reservation_key,[]) if proposal.append_only or item.get("semantic_object_id") not in ids]
         generated=[]
         for unit in proposal.units:
             if unit.physical_object is None:continue
             physical=copy.deepcopy(unit.physical_object);generated.append(physical);staged.physical_world.objects.append(physical)
-            semantic=staged.semantic_world.get(unit.semantic_object_id);semantic.generated_object_ids.append(physical.id)
-            semantic.properties["physical_revision"]=authoring_revision(semantic);semantic.properties["authoring_locked"]=True
+            semantic=staged.semantic_world.get(unit.semantic_object_id)
+            if physical.id not in semantic.generated_object_ids:semantic.generated_object_ids.append(physical.id)
+            if not proposal.append_only:
+                semantic.properties["physical_revision"]=authoring_revision(semantic);semantic.properties["authoring_locked"]=True
             if physical.kind=="VOID_RESERVATION":reservations.append({"semantic_object_id":semantic.id,"physical_object_id":physical.id,"deck_id":semantic.deck_id,"base_z":semantic.base_z,"height":semantic.height,"footprint":[list(point) for point in semantic.footprint],"behavior":"EXCLUDE_PHYSICAL_OCCUPANCY"})
             # Partial object commit intentionally does not advance/freeze the import
             # session. Per-object ownership and revisions are authoritative here.
-        if reservations:staged.physical_world.extensions[reservation_key]=sorted(reservations,key=lambda item:item["semantic_object_id"])
-        else:staged.physical_world.extensions.pop(reservation_key,None)
+        if not proposal.append_only:
+            if reservations:staged.physical_world.extensions[reservation_key]=sorted(reservations,key=lambda item:item["semantic_object_id"])
+            else:staged.physical_world.extensions.pop(reservation_key,None)
         if len({item.id for item in staged.physical_world.objects})!=len(staged.physical_world.objects):raise ValueError("DUPLICATE_PHYSICAL_ID")
+        if proposal.structural_replacement_ids:
+            positions={o.id:i for i,o in enumerate(project.physical_world.objects)}
+            staged.physical_world.objects.sort(key=lambda o:positions[o.id])
         validate_project(staged);project.__dict__.clear();project.__dict__.update(staged.__dict__)
         return CommitResult(proposal.scope,proposal.affected_ids,tuple(item.id for item in generated),tuple(sorted(old_ids)),proposal.preserved_physical_ids,sum(len(item.brushes) for item in generated))
 
@@ -267,6 +448,14 @@ class PhysicalCommitService:
         mode=CoprocessorMode(project.extensions.get("m14_15_coprocessor_mode",CoprocessorMode.AUDIT.value));relationships=sum(obj.id in {item.get("source_id"),item.get("target_id")} for item in project.semantic_world.relationships);complexity=GeometryComplexityAnalyzer().analyze(obj.footprint,relationship_count=relationships);provenance=str(obj.properties.get("geometry_origin","UNKNOWN"));roles=tuple(physical.properties.get("brush_roles",()));context=CoprocessorContext(f"region:{obj.id}",display_kind(obj.kind),tuple(obj.footprint),obj.base_z,obj.height,obj.thickness,obj.thickness,obj.thickness,provenance,complexity,PrimaryStrategyReport(True,len(physical.brushes),roles),dict(obj.properties));result=BrushCoprocessor().process(context,mode);physical.properties["m14_15_coprocessor"]={"mode":mode.value,"status":result.status.value,"selected_strategy":result.strategy_selected.value,"complexity":result.complexity.classification.value,"native_brushes":len(physical.brushes),"candidate_brushes":len(result.candidates),"fidelity":result.as_dict()["fidelity"],"warnings":list(result.warnings),"capability_requests":[item.type.value for item in result.capability_requests],"source_geometry_mutated":False}
 
     @staticmethod
+    def _shell_roles(shell, brushes):
+        if shell is None:
+            return ["SOLID"] * len(brushes)
+        # Same order as StructuralShell.generate_brushes, including concave slabs.
+        return (["FLOOR"] * len(shell.floor_brushes) + ["CEILING"] * len(shell.ceiling_brushes)
+                + [f"WALL_{i+1:02d}" for i in range(len(shell.wall_brushes))])
+
+    @staticmethod
     def _generate(obj):
         derived=PhysicalCommitService._curve_derivation(obj);footprint=Footprint2D(points=[Point2D(x,y) for x,y in derived.footprint]);material=obj.properties.get("material","_emptyname");kind=display_kind(obj.kind)
         if kind=="VOID":
@@ -277,10 +466,11 @@ class PhysicalCommitService:
         elif construction=="HOLLOW" and kind=="CORRIDOR":runtime=Corridor.from_footprint(**common,wall_thickness=obj.thickness,floor_thickness=obj.thickness,ceiling_thickness=obj.thickness,material=material)
         elif construction=="HOLLOW":runtime=Room.from_footprint(**common,wall_thickness=obj.thickness,floor_thickness=obj.thickness,ceiling_thickness=obj.thickness,material=material)
         else:raise ValueError(f"UNSUPPORTED_PHYSICAL_KIND:{kind}")
-        brushes=tuple(copy.deepcopy(runtime.generate_brushes()));safe=re.sub(r"[^A-Za-z0-9_.:-]","_",obj.id)
+        shell = runtime.generate_shell() if construction=="HOLLOW" else None
+        brushes=tuple(copy.deepcopy((shell or runtime).generate_brushes()));safe=re.sub(r"[^A-Za-z0-9_.:-]","_",obj.id)
         physical_id=f"physical:generated:{safe}"
         physical=PhysicalObject(physical_id,obj.name,"BRUSH_GROUP",brushes,obj.id,
-            None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":(["FLOOR","CEILING"]+[f"WALL_{index:02d}" for index in range(1,max(1,len(brushes)-1))])[:len(brushes)] if construction=="HOLLOW" else ["SOLID"]*len(brushes),"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT"})
+            None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":PhysicalCommitService._shell_roles(shell,brushes),"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT"})
         if derived.method!="LINEAR_SOURCE":physical.properties["curve_approximation"]=derived.as_metadata()
         return physical
 
@@ -372,7 +562,24 @@ class PhysicalCommitService:
         resolved_corridors={}
         for component in components:resolved_corridors.update(resolve_corridor_component([construction_objects[value] for value in sorted(component)],authoritative_rooms))
         rooms=[obj for obj in construction_project.semantic_world.objects if display_kind(obj.kind)=="ROOM"];resolved_rooms=resolve_room_partitions(rooms,spatial.boundary_intervals) if any(value.relationship is SpatialRelationship.PRESERVE_PARTITIONS for value in spatial.boundary_intervals) else {}
+        from .adaptive import CONTRACT, passage, cut_shell
+        local = {}
+        for rel in project.semantic_world.relationships:
+            if rel.get('contract') != CONTRACT:
+                continue
+            pair = frozenset((rel['source_id'],rel['target_id']))
+            if not pair.intersection(ids):
+                continue
+            if not pair.issubset(ids):
+                raise ValueError('Extrude both sides of the adaptive passage together.')
+            cutter,record = passage(construction_objects[rel['target_id']],construction_objects[rel['source_id']],rel)
+            records.append(record)
+            for key in pair:
+                local.setdefault(key,[]).append(cutter)
+            v2_pairs.add(pair)
         for relation in project.semantic_world.relationships:
+            if frozenset((relation.get("source_id"),relation.get("target_id"))) in v2_pairs and relation.get("source_id") in local:
+                continue
             v2=relation.get("contract")=="SVG_AUTHORING_V2" and relation.get("relationship")=="EXACT" and relation.get("opening_eligible")
             legacy=relation.get("kind")=="OPENING_BOUNDARY" and relation.get("relationship") in {"TOUCHING","EXACT"}
             if not (v2 or legacy):continue
@@ -401,7 +608,8 @@ class PhysicalCommitService:
             planner.commit(plan)
             for semantic,runtime in ((source,by_id.get(source.id)),(target,by_id.get(target.id))):
                 if isinstance(runtime,Corridor):corridor_cuts.setdefault(semantic.id,[]).append((plan.plan_id,plan.cut_volume,candidate.contact_axis))
-            records.append({"id":plan.plan_id,"candidate_id":candidate.candidate_id,"type":plan.opening_type.value,"source_semantic_id":source.id,"target_semantic_id":target.id,"source":source.name,"target":target.name,"width":plan.width,"height":plan.height,"physical_csg":"RESOLVED_PRE_HOLLOW","connection_finish":finish})
+            cut=plan.cut_volume.bounds
+            records.append({"id":plan.plan_id,"candidate_id":candidate.candidate_id,"type":plan.opening_type.value,"source_semantic_id":source.id,"target_semantic_id":target.id,"source":source.name,"target":target.name,"width":plan.width,"height":plan.height,"bounds":[cut.min_x,cut.min_y,cut.min_z,cut.max_x,cut.max_y,cut.max_z],"contact_axis":candidate.contact_axis,"physical_csg":"RESOLVED_PRE_HOLLOW","connection_finish":finish})
         output={}
         for object_id in ids:
             semantic=project.semantic_world.get(object_id);runtime=by_id.get(object_id)
@@ -412,7 +620,11 @@ class PhysicalCommitService:
                     from dmd.project.boundary_authority import ClosedBoundaryResolver
                     open_resolution=ClosedBoundaryResolver().resolve(semantic,runtime,project.semantic_world.objects)
                 construction_semantic=construction_objects[object_id]
-                resolved_shell=build_resolved_corridor_shell(construction_semantic,resolved_corridors[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_corridors else build_resolved_room_shell(construction_semantic,resolved_rooms[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_rooms and not runtime.openings else None
+                contacts = [r["segment"] for r in records if r.get("contract")==CONTRACT
+                            and r["source_semantic_id"]==object_id]
+                resolved_shell=build_resolved_corridor_shell(construction_semantic,resolved_corridors[object_id],semantic.properties.get("material","_emptyname"),contacts=contacts) if object_id in resolved_corridors else build_resolved_room_shell(construction_semantic,resolved_rooms[object_id],semantic.properties.get("material","_emptyname")) if object_id in resolved_rooms and not runtime.openings else None
+                if object_id in local:
+                    resolved_shell = cut_shell(resolved_shell or runtime.generate_shell(),local[object_id])
                 physical=self._physical_from_runtime(semantic,runtime,corridor_cuts.get(object_id,()),open_resolution,resolved_shell)
                 if object_id in resolved_corridors:
                     resolved=resolved_corridors[object_id];physical.properties["resolved_construction"]={"pipeline":"SEMANTIC_RELATIONSHIPS->RESOLVED_CONSTRUCTION->HOLLOW","source_footprint":[list(point) for point in semantic.footprint],"floor_regions":[[list(point) for point in region] for region in resolved.floor_regions],"boundary_segments":[{"source_edge":value.source_edge,"start":list(value.start),"end":list(value.end),"disposition":value.disposition} for value in resolved.boundary_segments],"opening_candidate_ids":[value["candidate_id"] for value in records if object_id in {value["source_semantic_id"],value["target_semantic_id"]}]}
@@ -420,8 +632,21 @@ class PhysicalCommitService:
                     resolved=resolved_rooms[object_id];physical.properties["resolved_construction"]={"pipeline":"SEMANTIC_RELATIONSHIPS->RESOLVED_CONSTRUCTION->HOLLOW","partition":True,"semantic_owners":[object_id],"boundary_segments":[{"source_edge":value.source_edge,"start":list(value.start),"end":list(value.end),"disposition":value.disposition} for value in resolved.boundary_segments]}
                 elif isinstance(runtime,Room) and runtime.openings:
                     physical.properties["resolved_construction"]={"pipeline":"SEMANTIC_RELATIONSHIPS->RESOLVED_CONSTRUCTION->HOLLOW","source_footprint":[list(point) for point in semantic.footprint],"openings":[{"side":side.value,"id":opening.name,"offset":opening.offset,"width":opening.width,"bottom_z":opening.bottom_z,"top_z":opening.top_z} for side,values in runtime.openings.items() for opening in values]}
-            except Exception:continue
+            except Exception as exc:
+                if object_id in local:
+                    raise ValueError(f'Cannot cut passage: {exc}') from exc
+                continue
             session=import_for_object(project,semantic);physical.import_session_id=session.id if session else None;output[object_id]=physical
+        if local:
+            from .generative_spatial import ProjectSpatialGeometry
+            geo = ProjectSpatialGeometry()
+            existing = [b for o in project.physical_world.objects if o.semantic_object_id not in ids for b in o.brushes]
+            for owner,cutters in local.items():
+                if owner not in output:
+                    raise ValueError("Missing passage owner")
+                for cutter in cutters:
+                    if any(geo.intersects(cutter,b) for b in existing + [b for o in output.values() for b in o.brushes]):
+                        raise ValueError("Opening blocked. Reduce width or offset.")
         return output,tuple(sorted(records,key=lambda item:item["id"]))
 
     @staticmethod
@@ -448,6 +673,7 @@ class PhysicalCommitService:
 
     @staticmethod
     def _physical_from_runtime(obj,runtime,cuts=(),open_resolution=None,resolved_shell=None):
+        shell = resolved_shell
         if resolved_shell is not None:
             brushes=tuple(copy.deepcopy(resolved_shell.generate_brushes()))
         elif isinstance(runtime,Corridor) and cuts:
@@ -465,9 +691,11 @@ class PhysicalCommitService:
                 walls[index:index+1]=list(result.replacement_brushes)
             shell.wall_brushes=walls;brushes=tuple(copy.deepcopy(shell.generate_brushes()))
         elif open_resolution is not None:brushes=tuple(copy.deepcopy(open_resolution.brushes))
-        else:brushes=tuple(copy.deepcopy(runtime.generate_brushes()))
+        else:
+            shell = None if isinstance(runtime,Solid) else runtime.generate_shell()
+            brushes=tuple(copy.deepcopy((shell or runtime).generate_brushes()))
         safe=re.sub(r"[^A-Za-z0-9_.:-]","_",obj.id);physical_id=f"physical:generated:{safe}";construction="SOLID" if isinstance(runtime,Solid) else "HOLLOW"
-        roles=list(open_resolution.roles) if open_resolution is not None else (["FLOOR","CEILING"]+[f"WALL_{index:02d}" for index in range(1,max(1,len(brushes)-1))])[:len(brushes)] if construction=="HOLLOW" else ["SOLID"]*len(brushes);authority={"authority":"OPEN_CONSTRUCTION_PATH","source_geometry_mutated":False,"records":[{"classification":record.classification.value,"closed_owner_ids":list(record.closed_owner_ids),"z_interval":list(record.z_interval),"source_preserved":record.source_preserved} for record in open_resolution.records]} if open_resolution is not None else {"authority":"CLOSED_SEMANTIC_BOUNDARY" if obj.properties.get("geometry_closed",True) else "NONE","source_geometry_mutated":False,"records":[]}
+        roles=list(open_resolution.roles) if open_resolution is not None else PhysicalCommitService._shell_roles(shell,brushes);authority={"authority":"OPEN_CONSTRUCTION_PATH","source_geometry_mutated":False,"records":[{"classification":record.classification.value,"closed_owner_ids":list(record.closed_owner_ids),"z_interval":list(record.z_interval),"source_preserved":record.source_preserved} for record in open_resolution.records]} if open_resolution is not None else {"authority":"CLOSED_SEMANTIC_BOUNDARY" if obj.properties.get("geometry_closed",True) else "NONE","source_geometry_mutated":False,"records":[]}
         physical=PhysicalObject(physical_id,obj.name,"BRUSH_GROUP",brushes,obj.id,None,{"provenance":"GENERATED_PHYSICAL","generator":"M14.17_NORMALIZED_CONSTRUCTION" if open_resolution is not None else "M14.3_EXISTING_BACKEND","structural_rebuild_unit_id":f"rebuild:{obj.id}","semantic_source_id":obj.id,"semantic_owner":obj.id,"source_object_id":obj.source_object_id,"source_id":obj.source_id,"authoring_revision":authoring_revision(obj),"construction":construction,"construction_strategy":construction,"wall_join_policy":"MITER_AUTHORED_CORNERS" if construction=="HOLLOW" else "NOT_APPLICABLE","physical_geometry_type":"SOLID_BRUSHES","deck_id":obj.deck_id,"base_z":obj.base_z,"brush_ids":[f"brush:{physical_id}:{index}" for index in range(len(brushes))],"brush_roles":roles,"internal_edit_locked":True,"component_unlocked_ids":[],"advanced_unlocked_ids":[],"physical_group_state":"GENERATED_CURRENT","boundary_authority":authority})
         derived=PhysicalCommitService._curve_derivation(obj)
         if derived.method!="LINEAR_SOURCE":physical.properties["curve_approximation"]=derived.as_metadata()
@@ -479,7 +707,7 @@ class PhysicalCommitService:
         for item in project.physical_world.extensions.get("org.doom-map-designer.physical-overrides-v1",()):
             if item.get("semantic_object_id") in affected:result.append(f"override:{item.get('physical_object_id')}")
         for item in project.physical_world.objects:
-            if item.properties.get("provenance") not in {"MANUAL_PHYSICAL","GENERATED_MODIFIED"} and item.properties.get("physical_group_state") not in {"GENERATED_TRANSFORMED","MANUALLY_MODIFIED"}:continue
+            if not item.properties.get("structural_replacement") and item.properties.get("provenance") not in {"MANUAL_PHYSICAL","GENERATED_MODIFIED"} and item.properties.get("physical_group_state") not in {"GENERATED_TRANSFORMED","MANUALLY_MODIFIED"}:continue
             owners=set(item.properties.get("affected_semantic_ids",()))
             if item.semantic_object_id:owners.add(item.semantic_object_id)
             if owners&affected:result.append(item.id)

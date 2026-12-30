@@ -1,0 +1,14 @@
+# Superficies, interior y perfiles · propuesta
+
+1. Resolver Room, Corridor o grupo con propietario, Deck, rol estructural y procedencia. Identificar cada ComponentRef por objeto, Brush y plano. Congelar revisión, normal, distancia, material y UV, espesor local y perímetro recortado. Construir coordenadas locales con la normal y el eje cardinal menos paralelo, desempate estable. Proyectar contorno y huecos. Medir área de la unión útil tras descontar pasos, reservas, obstáculos, sectores protegidos y márgenes.
+2. Agrupar por propietario, rol, procedencia y plano orientado usando tolerancias del núcleo. Exigir continuidad por arista compartida de longitud positiva. Mantener islas separadas, huecos, límites UV y costuras. No agrupar caras opuestas de la misma losa. Conservar identidad de cada cara. Los cambios de normal producen esquinas, bordes y facetas. Distinguir inclinación, suelo, techo y pared por rol y normal. Reconocer nichos sólo con retorno y fondo demostrables.
+3. Muestrear en cada parche interior y en ambos lados fuera de tolerancia, sin atravesar el grosor local. Combinar pertenencia a sólidos convexos, cobertura CSG y regiones semánticas. En una cara exterior la primera sonda puede caer en el propio muro. Buscar su cara opuesta real antes de comparar recintos. Rayos tangentes y fronteras son ambiguos. Paridad sólo en envolventes cerradas. Confirmar volumen completo de cada candidato, evitando certificarlo por muestras.
+4. Prioridad de exclusión PROTECTED, OPENING y OCCUPIED. INTERIOR si el lado libre pertenece al propietario. SHARED cuando separa recintos comprobados, incluso de propietarios distintos. INTERSTITIAL exige cámara o conducto técnico delimitado. EXTERIOR local requiere envolvente y destino permitido, como patio identificado. Un vacío sin sellar o fuera de toda región es UNKNOWN. Resultados mixtos requieren división o bloqueo. Both evalúa cada lado por separado, sin autorización exterior implícita.
+
+## Shaping
+
+En coordenadas locales extruir perfil 2D orientado, descomponer concavidades, aplicar CSG sobre copia y comprobar unión, espesor residual, apoyo y sellado. Preservar SurfaceState en planos equivalentes. Para caras nuevas definir origen UV y material explícitos o bloquear. Invalidar ante edición manual, revalidar redes, puertos, ventanas, altura y circulación antes de Preview y Commit. Undo restaura el conjunto completo.
+
+- Techo plano o escalonado aditivo como base. Pendiente, dos aguas, hexagonal, bóveda facetada y asimétrico exigen juntas y control de luz. Rebajes exigen reserva exterior.
+- Piso plano, elevado o escalonado. Para canal, zanja industrial, rebaje, bisel o rampa proteger losa y continuidad de paso.
+- Pared plana o saliente. Inclinada, biselada, hexagonal, segmentada, facetada o retranqueada requieren coincidencia de esquinas y continuidad de huecos. Custom sólo con descomposición certificada en las tres familias.

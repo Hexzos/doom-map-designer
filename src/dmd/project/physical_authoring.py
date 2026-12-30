@@ -148,11 +148,24 @@ class PhysicalCSGService:
         name=operation.value if isinstance(operation,Enum) else str(operation)
         return BrushAuthoringProposal(name,AuthoringStatus.ACCEPTED,values,metadata=metadata or {})
     def extrude_face(self,solid,face_index,distance):
-        if distance<=0:raise ValueError("EXTRUSION_DISTANCE_INVALID")
-        report=PlaneSolidService().analyze(solid);face=solid.planes[face_index];axis=max(range(3),key=lambda i:abs((face.a,face.b,face.c)[i]));normal=(face.a,face.b,face.c)[axis];bounds=list(report.metrics.bounds);lo,hi=((0,3),(1,4),(2,5))[axis];adj=list(bounds)
-        if normal>0:adj[lo]=bounds[hi];adj[hi]=bounds[hi]+distance
-        else:adj[hi]=bounds[lo];adj[lo]=bounds[lo]-distance
-        return self._result("EXTRUDE_FACE",(tuple(adj),),solid.material,{"face_index":face_index,"shared_boundary":"EXACT","material_policy":"generated faces inherit extruded face"},(solid,),solid.surfaces[face_index])
+        if not isfinite(distance) or distance<=0:raise ValueError("EXTRUSION_DISTANCE_INVALID")
+        report=PlaneSolidService().analyze(solid)
+        if report.metrics is None or not 0<=face_index<len(solid.planes):raise ValueError("EXTRUSION_FACE_INVALID")
+        face=solid.planes[face_index];length=sqrt(face.a**2+face.b**2+face.c**2)
+        n=(face.a/length,face.b/length,face.c/length);d=face.d/length
+        vertices=tuple(p for p in report.metrics.vertices if abs(sum(n[i]*p[i] for i in range(3))+d)<1e-5)
+        if len(vertices)<3:raise ValueError("EXTRUSION_FACE_INVALID")
+        # Project adjacent half-spaces onto the face plane. Their intersection
+        # is the real face contour, swept along its unit normal.
+        planes=[Plane(*(-v for v in n),-d),Plane(*n,d-distance)]
+        for index,side in enumerate(solid.planes):
+            if index==face_index:continue
+            m=(side.a,side.b,side.c);dot=sum(m[i]*n[i] for i in range(3));t=tuple(m[i]-dot*n[i] for i in range(3));size=sqrt(sum(v*v for v in t))
+            if size<1e-9:continue
+            planes.append(Plane(*(v/size for v in t),(side.d-dot*d)/size))
+        surface=solid.surfaces[face_index];candidate=self._solid_from_planes(planes,[surface]*len(planes),surface.material)
+        if candidate is None:raise ValueError("EXTRUSION_UNSAFE_RESULT")
+        return self._brush_result("EXTRUDE_FACE",(candidate,),{"face_index":face_index,"shared_boundary":"EXACT","normal":n})
     @staticmethod
     def _result(operation,boxes,material,metadata=None,sources=(),new_surface=None):
         fallback=new_surface or SurfaceState(material=material,provenance="CSG_NEW_FACE")
@@ -179,19 +192,107 @@ class TechnicalEntityService:
         if len(bounds)!=6 or not all(isfinite(v) for v in bounds):raise ValueError("VISPORTAL_INVALID_PLANE")
         return {"id":new_id("technical"),"kind":"VISPORTAL","classname":"dmd_visportal_authoring","name":name or self.unique_name(project,"visportal"),"origin":[(bounds[0]+bounds[3])/2,(bounds[1]+bounds[4])/2,(bounds[2]+bounds[5])/2],"bounds":list(bounds),"owned_physical_ids":[physical_id],"source_opening_id":source_opening_id,"provenance":"TECHNICAL"}
 
+@dataclass(frozen=True)
+class PortalSealReport:
+    left:str;right:str;top:str;bottom:str;overall:str
+    diagnostics:tuple[AuthoringDiagnostic,...]=()
+    @property
+    def valid(self):return self.overall=="VALID"
+
+class PortalSealValidator:
+    """Conservative four-edge seal check against authoritative structural Brushes."""
+    def validate(self,project,bounds,thin_axis=None,grid=8):
+        if len(bounds)!=6 or not all(isfinite(value) for value in bounds):return PortalSealReport("UNSEALED","UNSEALED","UNSEALED","UNSEALED","INVALID",(AuthoringDiagnostic("VISPORTAL_INVALID_BOUNDS","Portal bounds are invalid."),))
+        dims=[bounds[i+3]-bounds[i] for i in range(3)];thin_axis=min(range(3),key=lambda index:dims[index]) if thin_axis is None else int(thin_axis)
+        if any(value<=0 for value in dims) or thin_axis not in range(3):return PortalSealReport("UNSEALED","UNSEALED","UNSEALED","UNSEALED","INVALID",(AuthoringDiagnostic("VISPORTAL_NOT_PLANAR","Portal must be a positive planar volume."),))
+        plane_axes=tuple(index for index in range(3) if index!=thin_axis);u_axis,v_axis=plane_axes;structural=[]
+        for obj in project.physical_world.objects:
+            if obj.properties.get("technical_owner_id") or obj.properties.get("decorative") or obj.properties.get("non_structural"):continue
+            for brush in obj.brushes:
+                report=PlaneSolidService().analyze(brush)
+                if report.status is PhysicalSafetyStatus.SAFE:structural.append(brush)
+        def sealed(side):
+            # The exported portal is the negative face of the thin axis.
+            # Clip its actual perimeter against convex world planes, never AABBs
+            # or a band that could jump across an air gap beside the portal.
+            edge_axis,span_axis=(u_axis,v_axis) if side in {"LEFT","RIGHT"} else (v_axis,u_axis)
+            start=list(bounds[:3]);end=list(bounds[:3])
+            start[edge_axis]=end[edge_axis]=bounds[edge_axis+(3 if side in {"RIGHT","TOP"} else 0)]
+            end[span_axis]=bounds[span_axis+3]
+            intervals=[]
+            for brush in structural:
+                interval=self._edge_interval(brush,start,end)
+                if interval is not None:intervals.append(interval)
+            cursor=0.0
+            for low,high in sorted(intervals):
+                if low>cursor+1e-8:return False
+                cursor=max(cursor,high)
+                if cursor>=1.0-1e-8:return True
+            return False
+        states={name:("SEALED" if sealed(name) else "UNSEALED") for name in ("LEFT","RIGHT","TOP","BOTTOM")};diagnostics=tuple(AuthoringDiagnostic(f"VISPORTAL_{name}_UNSEALED",f"{name.title()} perimeter is not backed by structural world geometry.") for name,value in states.items() if value=="UNSEALED");overall="VALID" if not diagnostics else "UNSEALED"
+        return PortalSealReport(states["LEFT"],states["RIGHT"],states["TOP"],states["BOTTOM"],overall,diagnostics)
+
+    @staticmethod
+    def _edge_interval(brush,start,end):
+        low,high=0.0,1.0
+        direction=tuple(end[i]-start[i] for i in range(3))
+        for plane in brush.planes:
+            normal=(plane.a,plane.b,plane.c);value=sum(normal[i]*start[i] for i in range(3))+plane.d;slope=sum(normal[i]*direction[i] for i in range(3))
+            if abs(slope)<1e-12:
+                if value>1e-7:return None
+            elif slope>0:high=min(high,-value/slope)
+            else:low=max(low,-value/slope)
+            if low>high:return None
+        return (low,high) if high-low>1e-10 else None
+
 class VisportalValidator:
     MATERIAL="textures/editor/visportal"
-    def validate(self,bounds,grid=8,opening=None):
+    def validate(self,bounds,grid=8,opening=None,project=None,advanced=False):
         if len(bounds)!=6 or not all(isfinite(v) for v in bounds):return (AuthoringDiagnostic("VISPORTAL_NOT_PLANAR","Portal bounds are invalid."),)
         dims=[bounds[3+i]-bounds[i] for i in range(3)];thin=[i for i,value in enumerate(dims) if 0<value<=grid]
         diagnostics=[]
         if any(value<=0 for value in dims):diagnostics.append(AuthoringDiagnostic("VISPORTAL_ZERO_AREA","Portal dimensions must be positive."))
         if len(thin)!=1:diagnostics.append(AuthoringDiagnostic("VISPORTAL_NOT_PLANAR","Portal must have one thin axis."))
         if any(abs(value/grid-round(value/grid))>1e-7 for value in bounds):diagnostics.append(AuthoringDiagnostic("VISPORTAL_OFF_GRID","Portal is not aligned to the active grid.","WARNING"))
-        if opening and tuple(opening.get("bounds",()))!=tuple(bounds):diagnostics.append(AuthoringDiagnostic("VISPORTAL_NOT_COVERING_OPENING","Portal must exactly cover the resolved opening."))
+        if opening:
+            base=tuple(opening.get("bounds",()))
+            if len(base)!=6:diagnostics.append(AuthoringDiagnostic("VISPORTAL_OPENING_BOUNDS_MISSING","Resolved Opening has no physical bounds."))
+            else:
+                base_dims=[base[i+3]-base[i] for i in range(3)];opening_axis={"x":0,"y":1}.get(str(opening.get("contact_axis","")).lower(),min(range(3),key=lambda index:base_dims[index]))
+                if any(bounds[i]>base[i]+1e-7 or bounds[i+3]<base[i+3]-1e-7 for i in range(3) if i!=opening_axis):diagnostics.append(AuthoringDiagnostic("VISPORTAL_NOT_COVERING_OPENING","Portal must cover the complete structural opening perimeter."))
+            if project:
+                objects={value.id:value for value in project.semantic_world.objects};kinds={str(objects[value].kind).upper() for value in (opening.get("source_semantic_id"),opening.get("target_semantic_id")) if value in objects}
+                if not advanced and kinds!={"ROOM","CORRIDOR"}:diagnostics.append(AuthoringDiagnostic("VISPORTAL_PRESET_REQUIRES_ROOM_CORRIDOR","Preset requires one Room and one Corridor."))
+                if advanced and (not kinds or not kinds<={"ROOM","CORRIDOR"}):diagnostics.append(AuthoringDiagnostic("VISPORTAL_ADVANCED_SEMANTIC_CONTEXT","Advanced uses geometric validation for this Brush connection.","WARNING"))
+        if project:diagnostics.extend(self._portal_conflicts(project,bounds,grid))
         return tuple(diagnostics)
-    def create(self,bounds,grid=8,opening=None):
-        diagnostics=self.validate(bounds,grid,opening)
+    @staticmethod
+    def _portal_conflicts(project,bounds,grid,exclude_id=None):
+        diagnostics=[]
+        for entity in project.physical_world.extensions.get(TECHNICAL_KEY,()):
+            if (exclude_id is not None and entity.get("id")==exclude_id) or entity.get("kind")!="VISPORTAL" or len(entity.get("bounds",()))!=6:continue
+            other=entity["bounds"];overlap=[min(bounds[i+3],other[i+3])-max(bounds[i],other[i]) for i in range(3)]
+            if all(value>1e-6 for value in overlap):diagnostics.append(AuthoringDiagnostic("VISPORTAL_INTERSECTS_EXISTING",f"Candidate intersects {entity.get('name','another Visportal')}."));continue
+            distance=sqrt(sum(max(0,max(bounds[i],other[i])-min(bounds[i+3],other[i+3]))**2 for i in range(3)))
+            if distance<=2*grid:diagnostics.append(AuthoringDiagnostic("VISPORTAL_NEARBY_REDUNDANT",f"Candidate is near {entity.get('name','another Visportal')}; verify it is meaningful.","WARNING"))
+        return tuple(diagnostics)
+    def fit_opening(self,project,opening,grid=8,advanced=False,overlap=None):
+        base=tuple(opening.get("bounds",()))
+        if len(base)!=6:return self.create(base,grid,opening,project,advanced)
+        dims=[base[i+3]-base[i] for i in range(3)];thin_axis={"x":0,"y":1}.get(str(opening.get("contact_axis","")).lower(),min(range(3),key=lambda index:dims[index]));penetration=max(.25,min(2.0,float(grid)/8)) if overlap is None else float(overlap)
+        if not isfinite(penetration) or penetration<=0 or penetration>max(8,float(grid)):return BrushAuthoringProposal("VISPORTAL",AuthoringStatus.REJECTED,(),diagnostics=(AuthoringDiagnostic("VISPORTAL_OVERLAP_INVALID","Structural overlap must be positive and conservative."),))
+        fitted=list(base);plane_axes=tuple(index for index in range(3) if index!=thin_axis)
+        for axis in plane_axes:fitted[axis]-=penetration;fitted[axis+3]+=penetration
+        center=(base[thin_axis]+base[thin_axis+3])/2;depth=max(.25,min(1.0,float(grid)/16));fitted[thin_axis]=center-depth/2;fitted[thin_axis+3]=center+depth/2
+        proposal=self.create(tuple(fitted),grid,opening,project,advanced);seal=PortalSealValidator().validate(project,tuple(fitted),thin_axis,grid);diagnostics=proposal.diagnostics+seal.diagnostics;status=AuthoringStatus.REJECTED if any(value.severity=="ERROR" for value in diagnostics) else AuthoringStatus.WARNING if diagnostics else AuthoringStatus.ACCEPTED
+        return BrushAuthoringProposal("VISPORTAL",status,proposal.brushes if status is not AuthoringStatus.REJECTED else (),proposal.source_ids,diagnostics,{**proposal.metadata,"base_bounds":list(base),"fitted_bounds":list(fitted),"thin_axis":thin_axis,"structural_overlap":penetration,"seal":{"LEFT":seal.left,"RIGHT":seal.right,"TOP":seal.top,"BOTTOM":seal.bottom,"overall":seal.overall},"advanced":bool(advanced)})
+    def create(self,bounds,grid=8,opening=None,project=None,advanced=False):
+        diagnostics=self.validate(bounds,grid,opening,project,advanced)
+        seal=None
+        if project is not None and not opening and not any(value.severity=="ERROR" for value in diagnostics):
+            seal=PortalSealValidator().validate(project,bounds,grid=grid);diagnostics+=seal.diagnostics
         if any(value.severity=="ERROR" for value in diagnostics):return BrushAuthoringProposal("VISPORTAL",AuthoringStatus.REJECTED,(),diagnostics=diagnostics)
-        brush=create_box_brush(*bounds,"textures/common/caulk");dims=[bounds[3+i]-bounds[i] for i in range(3)];thin_axis=min(range(3),key=lambda index:dims[index]);portal_face=thin_axis*2;brush.surfaces[portal_face]=SurfaceState(material=self.MATERIAL,provenance="TECHNICAL_VISPORTAL");brush.material=self.MATERIAL
-        return BrushAuthoringProposal("VISPORTAL",AuthoringStatus.WARNING if diagnostics else AuthoringStatus.ACCEPTED,(brush,),diagnostics=diagnostics,metadata={"technical_role":"VISPORTAL","portal_face":portal_face,"opening_id":opening.get("id") if opening else None})
+        brush=create_box_brush(*bounds,"textures/common/caulk");dims=[bounds[3+i]-bounds[i] for i in range(3)];thin_axis=min(range(3),key=lambda index:dims[index]);portal_face={0:4,1:2,2:0}[thin_axis];brush.surfaces[portal_face]=SurfaceState(material=self.MATERIAL,provenance="TECHNICAL_VISPORTAL");brush.material=self.MATERIAL
+        metadata={"technical_role":"VISPORTAL","portal_face":portal_face,"opening_id":opening.get("id") if opening else None,"fitted_bounds":list(bounds),"thin_axis":thin_axis,"advanced":advanced,"structural_overlap":0}
+        if seal:metadata["seal"]={"LEFT":seal.left,"RIGHT":seal.right,"TOP":seal.top,"BOTTOM":seal.bottom,"overall":seal.overall}
+        return BrushAuthoringProposal("VISPORTAL",AuthoringStatus.WARNING if diagnostics else AuthoringStatus.ACCEPTED,(brush,),diagnostics=diagnostics,metadata=metadata)

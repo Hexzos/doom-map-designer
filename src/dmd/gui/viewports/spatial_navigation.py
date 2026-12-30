@@ -8,7 +8,7 @@ from dmd.gui.viewports.first_person_noclip import FirstPersonNoclipController,Fr
 
 
 class SpatialView(str,Enum):
-    FREE="Free";PERSPECTIVE="Perspective";TOP="Top";BOTTOM="Bottom";FRONT="Front";BACK="Back";LEFT="Left";RIGHT="Right"
+    FREE="Free";PERSPECTIVE="Perspective";TOP="Top";BOTTOM="Bottom";FRONT="Front";BACK="Back";LEFT="Left";RIGHT="Right";ORBITAL="Orbital"
 
 
 ORTHOGRAPHIC_VIEWS=frozenset({SpatialView.TOP,SpatialView.BOTTOM,SpatialView.FRONT,SpatialView.BACK,SpatialView.LEFT,SpatialView.RIGHT})
@@ -80,6 +80,15 @@ class SpatialNavigationService:
         state.position=(tx+dx,ty+dy,pz);look_x,look_y,look_z=tx-state.position[0],ty-state.position[1],tz-pz;horizontal=hypot(look_x,look_y)
         state.yaw=degrees(atan2(look_x,look_y))%360;state.pitch=degrees(atan2(look_z,horizontal))
         return True
+    def orbit_perspective(self,yaw_delta,pitch_delta):
+        if self.mode is not SpatialView.PERSPECTIVE:return False
+        state=self.states[SpatialView.PERSPECTIVE];state.yaw=(state.yaw+float(yaw_delta))%360;state.pitch=max(-89,min(89,state.pitch+float(pitch_delta)));forward=state.look_forward;state.position=tuple(state.target[i]-forward[i]*state.distance for i in range(3));return True
+    def pan_perspective(self,right_amount,up_amount):
+        if self.mode is not SpatialView.PERSPECTIVE:return False
+        state=self.states[SpatialView.PERSPECTIVE];right=state.horizontal_right;delta=(right[0]*right_amount,right[1]*right_amount,float(up_amount));state.position=tuple(state.position[i]+delta[i] for i in range(3));state.target=tuple(state.target[i]+delta[i] for i in range(3));return True
+    def dolly_perspective(self,factor):
+        if self.mode is not SpatialView.PERSPECTIVE:return False
+        state=self.states[SpatialView.PERSPECTIVE];state.distance=max(32,state.distance*float(factor));forward=state.look_forward;state.position=tuple(state.target[i]-forward[i]*state.distance for i in range(3));return True
     def clear_input(self):self.free.clear_input()
     @staticmethod
     def direction_for_key(key,modifiers=Qt.KeyboardModifier.NoModifier):

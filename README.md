@@ -1,138 +1,118 @@
-# Doom Map Designer — Beta 0.2.5
+# Doom Map Designer
 
-Doom Map Designer (DMD) is a desktop map-authoring and blockout tool for
-**Doom 3 / idTech4**. Create or import architectural SVG geometry, assign
-semantics and Decks, preview extrusion, edit physical Brushes, and export a
-Doom 3 `Version 2` / `brushDef3` MAP for further work in DoomEdit.
+## Overview
 
-DMD complements DoomEdit; it does not replace engine-side validation or final
-level polish. Target public version: **Beta 0.2.5**.
-Internal development milestone: **M15.10**. Publication review is still pending;
-no public release is declared by this version update.
+An extensible visual level design editor focused on Doom 3 and id Tech 4, featuring SVG-based architecture, brush generation, modular construction and procedural design.
 
-## Workspaces and capabilities
+Draw a floor plan, preview its volumes and refine the resulting convex brushes in 3D.
 
-| Workspace | Current purpose |
-| --- | --- |
-| SVG | Conceptual/vector authoring, SVG import, semantic assignment and Deck organization. |
-| 2.5D | Configure vertical construction, Preview Extrusion and Generate Brushes. |
-| Brush | Manual/generated physical geometry editing, supported transforms/construction, materials and technical objects. |
-| 3D | Viewing/navigation foundation; the M16 production workspace and OBJ Import V1 are not implemented. |
+## Project status
 
-- Native `.dmd` projects, Undo/Redo and dockable panels.
-- Supported semantic Room/Corridor construction, Solid/Hollow extrusion,
-  convex decomposition and Brush Safety.
-- Authored Polygon/Polyline construction foundation: compatible closed contours
-  can form Brushes. This is **not authored-guide CSG**.
-- PK4/VFS material browsing, per-face assignment and texture-size presets with
-  advanced mapping controls.
-- Player Spawn placement groundwork, lights and contextual Visportal tools.
-- Canonical Doom 3 MAP export.
+**Beta 0.3.0** · M20 functional baseline approved. This development beta has [known test failures](docs/development/testing.md).
 
-Typical workflow: **SVG → semantics/Deck → 2.5D preview → Generate → Brush
-editing/materials → save project → export MAP → DoomEdit/dmap**.
+## Supported targets
 
-## Grid editing
+- **Current native support** — Doom 3 is the reference game. DMD exports id Tech 4 MAP files for its toolchain.
+- **Potential game adaptations** — A different game would need its own scale, content rules and validation. Compatibility with other games and engines is unverified.
+- **Future community extensions** — Contributors can propose profiles, exporters and tools. The beta has no general plugin API.
 
-The DoomEdit-like world grid shares its origin across sizes, including Grid 8
-and Grid 16. Zoom changes the view, **not the active Grid size**.
-Snap ON means **Grid only**; Snap OFF permits free movement.
-AutoSnap and Smart Guides are not active runtime features in this candidate.
-Independent gestures have separate Undo transactions. Ctrl+Tab cycles views.
+## Main features
 
-## Game content and materials
+- Draw SVG shapes, import plans and assign Room, Corridor, Solid or Void roles.
+- Preview extrusion, inspect openings and edit brush faces, vertices and dimensions.
+- Place modules, create horizontal and vertical connections and reuse compatible networks as prefabs.
+- Resize a passage or move a room between two opposite corridors with a reversible preview.
+- Generate experimental floor plans from a seed and export physical geometry to MAP.
 
-Configure the Doom 3 Game Path in settings. DMD reads supported loose assets and
-PK4 archives through its VFS without requiring extraction. Game data is not
-included; the editor can run without a game installation.
+## Screenshots
 
-Previews are not a complete Doom 3 shader renderer. Opaque, perforated,
-translucent and unclassified categories help identify material behavior but do
-not prove enclosure sealing. Validate exported maps with `dmap`.
+| SVG Design | Modular construction | Connection editing |
+|---|---|---|
+| ![Plan](docs/images/design.png) | ![Build](docs/images/build.png) | ![Move room](docs/images/edit.png) |
+
+## Workflow
+
+1. Import [connected-rooms.svg](examples/svg/connected-rooms.svg) in Design. Select all three shapes. Choose **Object Type**. Confirm the two rooms and one corridor.
+2. Select Hollow and assign caulk to missing shell materials. Check contacts and the active Deck. Caulk is invisible in game.
+3. Click **Extrude** in the inspector. Preview and generate brushes. In Build, select a room group, right-click **Edit Connection** and try Move room.
+4. Review the proposal and accept or cancel. Save a .dmd project before exporting MAP. Verify the map in your own compatible editor and engine.
+
+## Quick start on Windows
+
+1. Install [Python 3.12 for Windows](https://www.python.org/downloads/windows/) (64-bit, full installer with pip and the Python launcher). A desktop and an OpenGL driver are required.
+2. Choose **Code → Download ZIP** on GitHub and extract the whole archive into a writable folder, or clone the repository. Open the folder containing `main.py`.
+3. Double-click **dmd.cmd**. The first run creates a local `.venv` and downloads PySide6. Keep the console open until the editor starts. Later launches reuse the environment.
+
+Try the [examples](examples/README.md) without installing Doom 3. Compiling an executable is optional.
+
+## Installation and running from source
+
+From PowerShell in the project root, choose the command you need. No activation or system-wide Python packages are required.
+
+| Command | Result |
+|---|---|
+| `.\dmd.cmd setup` | Prepare and check the runtime without opening the editor |
+| `.\dmd.cmd run` | Prepare if needed and start DMD |
+| `.\dmd.cmd test` | Install developer dependencies and run focused project, license and packaging tests |
+| `.\dmd.cmd build` | Install build dependencies, compile and run the packaged smoke test |
+
+For a manual setup with Python 3.12, run these commands instead of the launcher.
+
+~~~powershell
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install PySide6==6.11.2
+.venv/Scripts/python.exe main.py
+~~~
+
+## Building
+
+Use Windows x64 and Python 3.12. The builder uses PySide6 Deploy and Nuitka. Install Visual Studio Build Tools with Desktop development with C++ and a Windows SDK, or allow Nuitka to fetch its supported compiler. The build configuration permits automatic tool downloads. The first build can take several minutes with little console output.
+
+~~~powershell
+.\dmd.cmd build
+~~~
+
+Run `dist/windows/DMD.dist/DMD.exe` and keep the entire DMD.dist folder together. The builder checks project opening, saving and reloading. Review [third-party terms](THIRD_PARTY_NOTICES.md) before distributing binaries.
+
+## Troubleshooting
+
+- If Python is missing, try `py -3.12 --version` or `python --version` in a new terminal. An embedded Python distribution can lack venv support.
+- If the source folder moved or .venv was built with another interpreter, use a fresh extraction and run setup again. Keep your projects separately.
+- If installation fails, check access to PyPI. For a build failure, check compiler availability and use a short writable path. Run the batch command from PowerShell to keep the diagnostic visible.
+- To report a startup issue, include the first error and Python version. Remove personal paths and any private project data.
+
+## Testing
+
+Run `.\dmd.cmd test` first to install the test dependencies. Use a disposable checkout. Some integration tests generate local files.
+
+~~~powershell
+$env:PYTHONPATH="$PWD/src;$PWD"
+$env:QT_QPA_PLATFORM="windows"
+.venv/Scripts/python.exe -m pytest tests/test_h1.py tests/test_m20_4_h.py -q -p no:cacheprovider
+~~~
+
+Separate the [full checkpoint](docs/development/testing.md) from desktop checks.
+
+## Documentation
+
+[Examples](examples/README.md) · [Guía en español](docs/user-guide/start.md) · [Architecture](docs/architecture/core.md) · [Extensibility](docs/architecture/extensibility.md) · [Research](docs/research/index.md) · [History](docs/milestones/history.md)
 
 ## Known limitations
 
-- Full authored Polygon/Polyline Node editing is incomplete.
-- Corner Radius, including per-node work, is experimental and needs correction.
-  Do not assume production reliability or CSG compatibility.
-- Player Spawn mouse placement needs continued packaged manual verification.
-  Point/Projected Lights and Visportal workflows were not fully manually
-  validated in the latest publication pass.
-- Authored Polygon/Polyline → CSG is postponed to M15.11. Evaluation identified
-  correctness work in `PhysicalCSGService`, especially non-axis Boolean geometry
-  and preservation of unselected group components. Existing CSG tools are not
-  a guarantee of arbitrary Boolean correctness.
-- M16 production 3D and OBJ import have not started. General MAP import and
-  complete gameplay tooling remain later roadmap work.
-- Brush Safety does not guarantee leak-free maps or replace engine validation.
+Curves, arbitrary intersections and complex room moves have limited support. A registered connection does not prove traversal. Experimental layouts require explicit extrusion. See [validation notes](docs/development/testing.md).
 
-## Run from source
+## Roadmap
 
-Use Python 3.11 or newer; the documented development range is 3.11–3.13.
-From a clean checkout on Windows PowerShell:
+[Milestones M20–M24](ROADMAP.md). M21 has not started.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\python.exe -m dmd.gui
-```
+## Contributing
 
-Run tests:
+Read the [contribution guide](CONTRIBUTING.md) and [engineering rules](AGENTS.md).
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-```
+## License
 
-Windows packaging uses the same environment and the supported PySide6/Nuitka
-toolchain. The first build may install/download build tools:
+[MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies.
 
-```powershell
-.\.venv\Scripts\python.exe scripts\build_windows.py --mode gui
-```
+## Disclaimer
 
-This compiles/packages the Python application modules and classes together;
-do not compile each class separately. Close DMD before rebuilding.
-The executable is `dist/windows/DMD.dist/DMD.exe`. Keep the entire
-`DMD.dist` folder, including DLLs and Qt plugins, with the EXE.
-The script runs a packaged smoke test by default. Source changes require a
-new build to appear in the EXE.
-
-See [Windows build guidance](docs/m13_6_windows_executable.md).
-Build output is local; binary distribution has separate licensing gates.
-
-## Testing and validation
-
-DMD maintains an automated regression suite alongside DoomEdit/idTech4 reference
-comparisons, geometry checks, packaged load/save smoke tests and milestone-based
-manual validation. Automated success does not imply every UI workflow has passed
-manual acceptance. See [Testing and validation](docs/testing_and_validation.md).
-
-## Public project structure
-
-- `src/dmd/`: application and geometry.
-- `tests/`: regressions, canonical fixtures and test helpers.
-- `docs/`: architecture, workflows, limitations and release history.
-- `scripts/`, `packaging/`: build and source-selection tooling.
-- `profiles/`, `templates/`: configuration and SVG templates.
-- Runtime assets are included only when needed; no game assets are bundled.
-
-See the [roadmap](docs/DMD_Roadmap.md), [changelog](CHANGELOG.md),
-[native project format](docs/m12_native_project_format.md) and
-[Beta 0.2.5 release-note draft](docs/releases/m15.10-public-preview.md).
-Older milestone documents are historical records, not current feature promises.
-
-## License and project status
-
-Doom Map Designer is licensed under the [MIT License](LICENSE).
-Copyright (c) 2026 Hexzos. The software is provided "as is", without warranties;
-see LICENSE for the complete warranty and liability disclaimer.
-
-Publication remains blocked pending fixture/provenance review and applicable
-binary-distribution obligations. DMD's MIT license does not replace dependency
-licenses or grant rights to game assets.
-Review [Third-Party Notices](THIRD_PARTY_NOTICES.md) and the
-[public source manifest](docs/public_repository_manifest.md) before staging.
-
-DMD is independent and not affiliated with or endorsed by id Software or the
-referenced editors. Doom 3/idTech4 and other product names identify their
-respective owners' products. No game-data redistribution rights are granted.
+Independent project. No affiliation with or endorsement by id Software, Bethesda or Microsoft. Doom and related names belong to their respective owners. No commercial maps or game assets are included.

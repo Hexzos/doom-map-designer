@@ -1,0 +1,9 @@
+# Distribución contextual · propuesta M21.7–8
+
+Seleccionar habitación, corredor o grupo. Analizar y destacar área útil. Elegir estilo, densidad, categorías, lado, superficies, simetría, cantidad, preferencia de material y semilla. Proponer, validar y presentar recuento solicitado, posible y rechazado con motivos. Ajustar categorías y decidir Accept o Cancel. El piloto más pequeño es una fila de pilares con la operación Modular existente.
+
+Filtrar por interior, exterior autorizado o ambos, caras elegidas, todas las paredes compatibles, pares opuestos, contiguas, esquinas, perímetro superior o inferior, suelo, techo o selección personalizada. Distribuir por longitud útil tras descontar bordes, huecos y distancias a esquinas. Intersectar dominios reflejados antes de aceptar simetría. Exigir apoyo completo salvo voladizo explícito. Contacto permitido sin intersección de volumen. Deducir offset del plano orientado y separación real del contorno. Prohibir invasión de pasos, ventanas, reservas, redes y altura libre. UNKNOWN bloquea.
+
+Orden de prioridad. Reservar circulación y estructura protegida, después plataformas y apoyos, marcos, tuberías, paneles y remates. Limitar cantidad, fracción de superficie cubierta y fragmentación por conjunto. Detectar duplicados por anclaje, perfil y huella. No confundir un detalle visual con soporte certificado. Los Brushes decorativos siguen ocupando espacio. No automatizar cambios de material originales.
+
+Semilla derivada de versión, ID estable, categoría y semilla global mediante digest estable. Para regenerar una categoría retirar sólo sus candidatos intactos de la copia de validación. Mantener otras categorías como obstáculos, comprobar referencias cruzadas y bloquear ediciones manuales o dependencias incompatibles. Revalidar toda la composición tras cada cambio y antes del único comando. Comprobar con pruebas de permutación de categorías, Save/Reload, Undo/Redo y Cancel sin mutaciones.

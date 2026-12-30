@@ -1,0 +1,47 @@
+{
+ "IMPLEMENTED": [
+  "M17 Box Array",
+  "M18.2 floor/ceiling composition",
+  "M18.3 wall projection",
+  "M18.4 structural elements",
+  "M18.5 modular.py PILLARS BEAMS FRAMES STAIRS PLATFORM WALKWAY OCTAGON_X/Y",
+  "M20.1 attach",
+  "M20.2 levels",
+  "M20.3.1 network and room_pair"
+ ],
+ "PARTIALLY IMPLEMENTED": [
+  "interior fitting for certified cells",
+  "wall contact for cardinal members",
+  "single Deck prefabs"
+ ],
+ "REUSABLE": [
+  "SpatialQueries",
+  "PlaneSolidService",
+  "PhysicalCSGService",
+  "SurfaceState",
+  "ComponentRef",
+  "GenerationProposal",
+  "PreviewFrame",
+  "PhysicalCommitService"
+ ],
+ "REQUIRES ADAPTATION": {
+  "M19.1–4": "local geometry, dimensions, face anchors and contours need stable compound surface IDs",
+  "structural": "pillars, columns, braces, beams, platforms, walkways, scaffolding and raised floors require support and headroom",
+  "access": "door/window/industrial frames require real cut and clear width",
+  "technical": "vents, cable trays, ducts, clamps, supports and flanges need joint checks",
+  "visual": "panels, trims and rails need buffers, railings do not guarantee safety"
+ },
+ "INTERNAL ONLY": [
+  "generation probe"
+ ],
+ "NOT VERIFIED": [
+  "M18.6 samples as decorative classifiers",
+  "general UV continuity"
+ ],
+ "NOT SUPPORTED": [
+  "automatic surface classifier",
+  "Auto Decorate",
+  "category regeneration",
+  "general pipe sweep"
+ ]
+}

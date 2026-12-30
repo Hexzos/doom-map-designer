@@ -29,7 +29,7 @@ def _place(window,app,button_name,scene=(96,96)):
 
 
 def test_player_real_ui_create_select_tree_inspector_move_rotate_scale_delete_undo(window,app):
-    player=_place(window,app,"playerSpawnButton",(101,99));assert player["classname"]=="info_player_start" and tuple(player["origin"])==(96,96,0);entity_id=player["id"]
+    player=_place(window,app,"playerSpawnButton",(101,99));assert player["classname"]=="info_player_start" and tuple(player["origin"])==(96,-96,0);entity_id=player["id"]
     assert window.project_panel.item_for_id(entity_id) is not None and entity_id in window.workspace.views["BRUSH"].items_by_id
     assert window.inspector.title.text()=="PLAYER SPAWN" and window.inspector.technical_classname.text()=="info_player_start"
     view=window.workspace.views["BRUSH"];start=view.mapFromScene(96,96);pixels=round(16*abs(view.transform().m11()));count=window.document.undo_stack.count();QTest.keyClick(view,Qt.Key.Key_G);QTest.mousePress(view.viewport(),Qt.MouseButton.LeftButton,Qt.KeyboardModifier.NoModifier,start);QTest.mouseMove(view.viewport(),start+QPoint(pixels,0));QTest.mouseRelease(view.viewport(),Qt.MouseButton.LeftButton,Qt.KeyboardModifier.NoModifier,start+QPoint(pixels,0));app.processEvents();assert find_technical(window.document.project,entity_id)["origin"][0]==112 and window.document.undo_stack.count()==count+1
@@ -46,19 +46,24 @@ def test_point_light_actual_ui_radius_inspector_delete_undo(window,app):
 
 def test_projected_light_and_visportal_ui_persistence_and_owned_delete(window,app):
     projected=_place(window,app,"projectedLightButton",(224,96));view=window.workspace.views["BRUSH"];QTest.mouseMove(view.viewport(),QPoint(100,100));QTest.keyClick(view,Qt.Key.Key_R);QTest.mouseMove(view.viewport(),QPoint(115,100));QTest.keyClick(window.workspace.views["BRUSH"],Qt.Key.Key_Return);assert find_technical(window.document.project,projected["id"])["light_target"]!=[0,0,-256] or find_technical(window.document.project,projected["id"])["light_right"]!=[128,0,0]
-    portal=_place(window,app,"visportalButton",(256,192));portal_id=portal["id"];owned=portal["owned_physical_ids"][0];assert any(obj.id==owned and obj.properties.get("technical_owner_id")==portal_id for obj in window.document.project.physical_world.objects);assert portal_id in window.workspace.views["BRUSH"].items_by_id
+    from dmd.core.geometry import create_box_brush
+    from dmd.project import PhysicalObject
+    project=window.document.project
+    for index,bounds in enumerate(((60,0,0,68,30,100),(60,70,0,68,100,100),(60,30,0,68,70,20),(60,30,80,68,70,100))):project.physical_world.objects.append(PhysicalObject(f"frame:{index}","Frame","BRUSH_GROUP",(create_box_brush(*bounds,"textures/common/caulk"),),properties={"brush_ids":[f"brush:frame:{index}"]}))
+    opening={"id":"opening:gate-e","bounds":[60,30,20,68,70,80],"contact_axis":"x"};project.physical_world.openings.append(opening);window.tools_panel.visportal_advanced.setChecked(True);window.selection.select(opening["id"])
+    window._place_technical("VISPORTAL",(256,192,0));assert window._visportal_proposal.can_commit;window._run_brush_tool("accept_visportal");portal=find_technical(project,window.selection.primary_id);portal_id=portal["id"];owned=portal["owned_physical_ids"][0];assert any(obj.id==owned and obj.properties.get("technical_owner_id")==portal_id for obj in project.physical_world.objects);assert portal_id in window.workspace.views["BRUSH"].items_by_id
     text=serialize_project(window.document.project);loaded=deserialize_project(text);assert serialize_project(loaded)==text;assert find_technical(loaded,portal_id)["owned_physical_ids"]==[owned]
     window.delete_selected();assert not any(obj.id==owned for obj in window.document.project.physical_world.objects);window.document.undo_stack.undo();assert any(obj.id==owned for obj in window.document.project.physical_world.objects)
 
 
-@pytest.mark.parametrize("grid,point,expected",[(8,(101,99),(104,96,0)),(16,(101,99),(96,96,0)),(32,(101,99),(96,96,0))])
+@pytest.mark.parametrize("grid,point,expected",[(8,(101,99),(104,-96,0)),(16,(101,99),(96,-96,0)),(32,(101,99),(96,-96,0))])
 def test_shared_grid_snap_placement(window,app,grid,point,expected):
     window.grid.set_value(grid);entity=_place(window,app,"pointLightButton",point);assert tuple(entity["origin"])==expected
 
 
 def test_snap_off_preserves_arbitrary_technical_coordinates(window,app):
     from dmd.gui.snapping import SnapMode
-    window.snap.set_enabled(SnapMode.GRID,False);entity=_place(window,app,"pointLightButton",(101.25,99.5));assert entity["origin"][0]==pytest.approx(101.25,abs=1) and entity["origin"][1]==pytest.approx(99.5,abs=1)
+    window.snap.set_enabled(SnapMode.GRID,False);entity=_place(window,app,"pointLightButton",(101.25,99.5));assert entity["origin"][0]==pytest.approx(101.25,abs=1) and entity["origin"][1]==pytest.approx(-99.5,abs=1)
 
 
 def test_player_create_delete_are_two_distinct_undo_transactions(window,app):

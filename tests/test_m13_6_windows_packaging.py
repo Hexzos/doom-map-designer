@@ -35,8 +35,8 @@ def test_official_deploy_config_is_portable_standalone():
 
 def test_windows_build_metadata_is_derived_from_project():
     module = _build_module()
-    assert module.project_version() == "0.2.5"
-    assert module.windows_version(module.project_version()) == "0.2.5.0"
+    assert module.project_version() == "0.3.0"
+    assert module.windows_version(module.project_version()) == "0.3.0.0"
     assert module.windows_version("0.2.0") == "0.2.0.0"
     assert module.NUITKA_VERSION == "4.1.1"
 
@@ -80,6 +80,6 @@ def test_development_gui_smoke_covers_project_workflow(tmp_path):
     payload = json.loads(report.read_text(encoding="utf-8"))
     assert result == 0
     assert payload["status"] == "PASS"
-    assert payload["application_version"] == "0.2.5"
+    assert payload["application_version"] == "0.3.0"
     assert payload["frozen"] is False
     assert saved.exists()

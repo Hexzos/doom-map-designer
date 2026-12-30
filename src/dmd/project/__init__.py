@@ -4,7 +4,7 @@ from dmd.project.model import (
     APPLICATION_VERSION, DMD_FORMAT_VERSION, AssemblyPreview, CoordinateSystem,
     DMDProject, ImportSession, ImportState, PhysicalObject, PhysicalWorld,
     ProjectIdentity, SemanticObject, SemanticWorld, SourceRecord, SourceType,
-    Transform2D,
+    ImportedMeshSource, MeshData, MeshFace, Transform2D, Transform3D,
 )
 from dmd.project.validation import DmdValidationError, validate_project
 from dmd.project.svg_integration import SvgProjectImportService
@@ -32,7 +32,7 @@ __all__ = [
     "CoordinateSystem", "DMDProject", "DmdValidationError", "ImportSession",
     "ImportState", "PhysicalObject", "PhysicalWorld", "ProjectIdentity",
     "SemanticObject", "SemanticWorld", "SourceRecord", "SourceType",
-    "SvgProjectImportService", "Transform2D", "validate_project",
+    "SvgProjectImportService", "ImportedMeshSource", "MeshData", "MeshFace", "Transform2D", "Transform3D", "validate_project",
     "AREA_TYPES", "CONSTRUCTION_TYPES", "SEMANTIC_TYPES",
     "AssemblyPreviewService", "AssemblyScene", "AssemblyVolume",
     "AuthoringDiagnostic", "AuthoringReadinessService", "ObjectReadiness",
@@ -52,13 +52,14 @@ __all__ = [
 from dmd.project.semantic_spatial import SemanticSpatialResolver,SemanticSpatialResult,ResolvedConstructionRegion,SpatialRelation,SpatialRelationship,SameTypeOverlapPolicy
 from dmd.project.semantic_spatial import BoundaryDisposition,SharedBoundaryInterval,SharedBoundaryPolicy
 from dmd.project.coprocessor import BrushCandidate,BrushCoprocessor,CapabilityMatrix,CapabilityRequest,CapabilityType,ComplexityClass,ComplexityReport,CoprocessorContext,CoprocessorMode,CoprocessorResult,CoprocessorScheduler,CoprocessorStatus,CurveFidelityGuard,FailureReason,FidelityAnalyzer,FidelityMetrics,GeometryBudgetReport,GeometryComplexityAnalyzer,GeometryRiskAnalyzer,JointResolver,LongWallAnalyzer,PrimaryStrategyReport,ProposalMerger,RectilinearDecomposer,RectilinearRepairBuilder,SafeResidualResolver,Strategy,StrategyEvaluator,TriangleSafetyAnalyzer,TriangleStatus,VertexRisk
-from dmd.project.physical_authoring import AuthoringDiagnostic,AuthoringStatus,BrushAuthoringProposal,BrushAuthoringService,CSGOperation,PhysicalCSGService,TECHNICAL_KEY,TechnicalEntityService,VisportalValidator
+from dmd.project.physical_authoring import AuthoringDiagnostic,AuthoringStatus,BrushAuthoringProposal,BrushAuthoringService,CSGOperation,PhysicalCSGService,PortalSealReport,PortalSealValidator,TECHNICAL_KEY,TechnicalEntityService,VisportalValidator
 from dmd.project.boundary_authority import BoundaryAuthority,BoundaryResolution,BoundaryResolutionRecord,ClosedBoundaryResolver,ResolvedOpenConstruction
 from dmd.project.technical_authoring import AutoLightBlocked,AutoLightSetProposal,AutoLightSetService,LightCandidate,LightPlacementProfile,find_technical,technical_entities
 from dmd.project.corner_radius import BrushCornerRadiusService,RoundedFootprintCandidate,SVGCornerRadiusService
 from dmd.project.deck_workflow import CreateDeckFromSelectionCommand,CreateDeckFromSelectionService,DeckPlacementPolicy,DeckProposal,DECK_WORKFLOW_KEY,MARGIN_PRESETS
 from dmd.project.validation_report import PhysicalValidationService,ValidationCheck,ValidationReport,project_validation_revision
 from dmd.project.performance import PerformanceStage,PerformanceTrace,active_performance_trace,performance_stage,performance_trace,project_performance_revision
+from dmd.project.obj_import import AXIS_CONVERSIONS,ObjImportPreview,ObjImportService
 __all__ += ["BoundaryAuthority","BoundaryResolution","BoundaryResolutionRecord","ClosedBoundaryResolver","ResolvedOpenConstruction"]
 __all__ += ["AutoLightBlocked","AutoLightSetProposal","AutoLightSetService","LightCandidate","LightPlacementProfile","find_technical","technical_entities"]
 __all__ += ["BoundaryDisposition","SharedBoundaryInterval","SharedBoundaryPolicy"]
@@ -66,3 +67,4 @@ __all__ += ["BrushCornerRadiusService","RoundedFootprintCandidate","SVGCornerRad
 __all__ += ["CreateDeckFromSelectionCommand","CreateDeckFromSelectionService","DeckPlacementPolicy","DeckProposal","DECK_WORKFLOW_KEY","MARGIN_PRESETS"]
 __all__ += ["PhysicalValidationService","ValidationCheck","ValidationReport","project_validation_revision"]
 __all__ += ["PerformanceStage","PerformanceTrace","active_performance_trace","performance_stage","performance_trace","project_performance_revision"]
+__all__ += ["AXIS_CONVERSIONS","ObjImportPreview","ObjImportService"]

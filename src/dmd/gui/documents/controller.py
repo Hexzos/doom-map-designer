@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import gettempdir
 import copy
 
-from PySide6.QtCore import QObject,QTimer,Signal
+from PySide6.QtCore import QObject,QTimer,Signal,QThread
 from PySide6.QtGui import QUndoStack
 
 from dmd.persistence import DmdProjectStore
@@ -42,7 +42,21 @@ class DocumentController(QObject):
     def save_as(self,path):
         if self.project is None:raise ValueError("NO_ACTIVE_PROJECT")
         result=self.store.save_as(self.project,path);self.undo_stack.setClean();self.discard_recovery(result);self.preferences.add_recent_project(result);self.output.emit(f"Project saved as: {result}");return result
-    def push(self,command):self.undo_stack.push(command)
+    def push(self,command):return self.push_prepared(lambda _project:command)
+    def push_prepared(self,prepare):
+        """Prepare and push synchronously on the document's editing thread.
+
+        The factory must not process events or emit editing callbacks. It may
+        fail before touching either the live project or the Undo stack.
+        """
+        if QThread.currentThread()!=self.thread():raise RuntimeError("DOCUMENT_EDIT_REQUIRES_OWNER_THREAD")
+        if getattr(self,"_preparing_edit",False):raise RuntimeError("REENTRANT_DOCUMENT_EDIT")
+        self._preparing_edit=True
+        try:
+            command=prepare(self.project)
+            if command is not None:self.undo_stack.push(command)
+            return command
+        finally:self._preparing_edit=False
     def begin_macro(self,text):self.undo_stack.beginMacro(text)
     def end_macro(self):self.undo_stack.endMacro()
     def autosave(self):

@@ -44,14 +44,22 @@ class Physical2DViewport(QGraphicsView):
         self._create_grid_step=None;self._create_grid_snap=False
     def set_document(self,document):self.document=document
     def set_view_mode(self,mode):
+        if self.view_mode != SpatialView(str(mode).title()):self.cancel_authored_path()
         self.view_mode=SpatialView(str(mode).title());self.navigation.set_mode(self.view_mode)
         if self.authoring_tool=="BRUSH" and self.view_mode is not SpatialView.TOP:
             self.authoring_tool="SELECT";self.setDragMode(QGraphicsView.DragMode.RubberBandDrag);self.interaction_status.emit("Draw Brush V1 uses the Top / XY working plane · tool disabled in this view")
+        if self.view_mode is SpatialView.PERSPECTIVE:self._frame_perspective_camera()
         self.regenerate()
+
+    def _frame_perspective_camera(self):
+        bounds=self._scene_bounds()
+        if not bounds:return False
+        state=self.navigation.states[SpatialView.PERSPECTIVE];state.target=tuple((bounds[i]+bounds[i+3])/2 for i in range(3));extent=max(bounds[3]-bounds[0],bounds[4]-bounds[1],bounds[5]-bounds[2],32);state.distance=max(96,extent*1.65);forward=state.look_forward;state.position=tuple(state.target[i]-forward[i]*state.distance for i in range(3));return True
     def set_edit_mode(self,mode):
         value="OBJECT" if mode=="GROUP / OBJECT" else mode;self.edit_mode=BrushEditMode(value);self.selection.set_mode(value);self.selection.clear();self.selected_component=None;self.interaction_status.emit("Group selection" if value=="OBJECT" else "Individual brush selection · double-click cycles overlapping components" if value=="BRUSH" else f"{value.title()} component selection");self.viewport().update()
     def set_project(self,project):
         changed=self.project is not project;self.project=project
+        if changed:self.cancel_authored_path()
         if changed:self.navigation.free.framed=False
         self.regenerate()
     def set_free_fov(self,value):
@@ -80,7 +88,21 @@ class Physical2DViewport(QGraphicsView):
         if state is None:return False
         minimum=3 if state["closed"] else 2
         if len(state["points"])<minimum:self.interaction_status.emit(f"{'Polygon' if state['closed'] else 'Polyline'} requires at least {minimum} nodes");return False
-        state["provisional"]=True;self.authored_path_changed.emit(True,bool(state["closed"]));self.interaction_status.emit(("Closed shape" if state["closed"] else "Open polyline")+" provisional · Enter accepts · Esc cancels");return True
+        if state["provisional"]:return True
+        state["provisional"]=True
+        self.authored_path_changed.emit(True,bool(state["closed"]))
+        self.interaction_status.emit("Closed · choose Extrude or Keep outline in the Inspector · Esc cancels" if state["closed"] else "Open · close to extrude or press Enter to keep path")
+        return True
+
+    def close_authored_path(self):
+        state = self._authored_path
+        if not state or len(state["points"]) < 3:
+            self.interaction_status.emit("Add at least three corners to close.")
+            return False
+        state["closed"] = True
+        state["provisional"] = False
+        return self.finish_authored_path()
+
     def accept_authored_path(self):
         state=self._authored_path
         if state is None or not state["provisional"]:return False
@@ -88,10 +110,27 @@ class Physical2DViewport(QGraphicsView):
     def generate_authored_path_brush(self):
         state=self._authored_path
         if state is None or not state["provisional"] or not state["closed"]:self.interaction_status.emit("Only a closed authored shape can generate a Brush");return False
-        source=CreateBrushAuthoredPathCommand(self.project,state["points"],True,state["plane"],state["grid_size"],state["grid_snap"])
-        try:command=CreateAuthoredPathBrushCommand(self.project,source.record,self.creation_height,"_emptyname",self.document.notify_content_changed)
+        try:command=self._path_extrusion()
         except ValueError as error:self.interaction_status.emit(f"Brush generation blocked · {error}");return False
         self.document.push(command);identifier=command.created.id;self._clear_authored_path();self.selection.select(identifier);self.interaction_status.emit(f"Closed shape + {len(command.created.brushes)} Brush(es) committed · one Undo step");return True
+    def _path_extrusion(self):
+        state = self._authored_path
+        points = state["points"]
+        if state["plane"] == "XY" and "base" in state:
+            points = [(x,y,state["base"]) for x,y,_ in points]
+        source = CreateBrushAuthoredPathCommand(self.project,points,True,state["plane"],state["grid_size"],state["grid_snap"])
+        return CreateAuthoredPathBrushCommand(self.project,source.record,state.get("height",self.creation_height),
+            "_emptyname",self.document.notify_content_changed,hollow_thickness=state.get("thickness"))
+
+    def preview_path_extrusion(self,base,height,thickness):
+        state = self._authored_path
+        state.update(base=base,height=height,thickness=thickness,preview=())
+        try:
+            state["preview"] = tuple(self._path_extrusion().created.brushes)
+            return len(state["preview"])
+        finally:
+            self._render_authored_path()
+
     def cancel_authored_path(self):
         if self._authored_path is None:return False
         self._clear_authored_path();self.interaction_status.emit("Authored geometry cancelled · Project unchanged");return True
@@ -109,10 +148,19 @@ class Physical2DViewport(QGraphicsView):
         if projected:path.moveTo(*projected[0])
         for point in projected[1:]:path.lineTo(*point)
         if state["closed"] and state["provisional"] and len(projected)>=3:path.closeSubpath()
-        if self._authored_path_item is None:self._authored_path_item=QGraphicsPathItem();self._authored_path_item.setPen(QPen(QColor("#ffca28"),3,Qt.PenStyle.DashLine));self._authored_path_item.setZValue(2050);self.scene_model.addItem(self._authored_path_item)
+        if projected and not state["provisional"]:
+            path.addEllipse(QPointF(*projected[0]),6,6)
+        for brush in state.get("preview",()):
+            hull = _hull(_project(PlaneSolidService().analyze(brush).metrics.vertices,self.view_mode,
+                                  self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom))
+            path.moveTo(*hull[0])
+            for vertex in hull[1:]:path.lineTo(*vertex)
+            path.closeSubpath()
+        if self._authored_path_item is None or not shiboken6.isValid(self._authored_path_item):self._authored_path_item=QGraphicsPathItem();self._authored_path_item.setPen(QPen(QColor("#ffca28"),3,Qt.PenStyle.DashLine));self._authored_path_item.setZValue(2050);self.scene_model.addItem(self._authored_path_item)
         self._authored_path_item.setPath(path)
     def set_show_semantic_profiles(self,value):self.show_semantic_profiles=bool(value);self.regenerate()
     def set_svg_candidate(self,candidate):self._svg_candidate=candidate;self.regenerate()
+    def set_visportal_proposal(self,proposal):self._visportal_proposal=proposal;self.regenerate()
     def set_semantic_overlay(self,value):self.show_semantic_overlay=bool(value);self.regenerate()
     def set_material_registry(self,registry):self.material_registry=registry;self._material_pixmaps.clear();self.regenerate()
     def set_texture_display_mode(self,mode):
@@ -147,7 +195,7 @@ class Physical2DViewport(QGraphicsView):
         return rect.intersects(visible)
     def _project_brush_faces(self,brush,vertices,show_textures=True):
         if self.wireframe or not show_textures or not any(self._texture_pixmap(surface.material) is not None for surface in brush.surfaces):return []
-        camera=self.navigation.state if self.view_mode is SpatialView.FREE else None
+        camera=self.navigation.state if self.view_mode in {SpatialView.FREE,SpatialView.PERSPECTIVE} else None
         def project(point,unclipped=False):
             if camera:
                 if unclipped:
@@ -207,8 +255,9 @@ class Physical2DViewport(QGraphicsView):
         selected=self.selection.selected_ids;self.scene_model.blockSignals(True);self.scene_model.clear();self.items_by_id={};self.labels_by_id={};self._transform_items=[];self._handle_drag=None;self._clip_items=[];self._candidate_items=[];self._draw_items=[]
         if self.project:
             service=PhysicalEditingService();solid=PlaneSolidService()
+            owners={obj.id:obj for obj in self.project.physical_world.objects}
             for ref in service.refs(self.project):
-                obj,index=service.find(self.project,ref.id)
+                obj,index=owners[ref.physical_object_id],ref.brush_index
                 if obj.properties.get("physical_hidden") or obj.properties.get("technical_owner_id") or not self.visibility.state(ref.id).visible:continue
                 report=solid.analyze(obj.brushes[index])
                 if not report.metrics:continue
@@ -247,6 +296,14 @@ class Physical2DViewport(QGraphicsView):
                 projected=_project(tuple((x,y,self._svg_candidate.base_z) for x,y in footprint),self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom)
                 if len(projected)>=3:
                     item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in projected]));item.setBrush(QBrush(QColor(0,188,212,45)));pen=QPen(QColor("#26c6da"),3,Qt.PenStyle.DashLine);pen.setJoinStyle(Qt.PenJoinStyle.MiterJoin);pen.setCapStyle(Qt.PenCapStyle.FlatCap);pen.setMiterLimit(4);item.setPen(pen);item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);item.setZValue(1900);item.setToolTip("Transient SVG Brush Candidate · Enter accepts · Esc cancels");self.scene_model.addItem(item);self._candidate_items.append(item)
+        portal_proposal=getattr(self,"_visportal_proposal",None)
+        if portal_proposal is not None:
+            for brush in portal_proposal.brushes:
+                report=PlaneSolidService().analyze(brush)
+                if not report.metrics:continue
+                hull=_hull(_project(report.metrics.vertices,self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom))
+                if len(hull)>=3:
+                    item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in hull]));item.setBrush(QBrush(QColor(171,71,188,70)));item.setPen(QPen(QColor("#ce93d8"),3,Qt.PenStyle.DashLine));item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);item.setZValue(1960);item.setToolTip("Provisional sealed Visportal · Accept or Cancel");self.scene_model.addItem(item)
         if self._draw_proposal is not None:
             for brush in self._draw_proposal.brushes:
                 report=PlaneSolidService().analyze(brush)
@@ -254,6 +311,7 @@ class Physical2DViewport(QGraphicsView):
                 hull=_hull(_project(report.metrics.vertices,self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom))
                 if len(hull)>=3:
                     item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in hull]));item.setBrush(QBrush(QColor(38,166,154,55)));item.setPen(QPen(QColor("#80cbc4"),3,Qt.PenStyle.DashLine));item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);item.setZValue(1950);item.setToolTip("Provisional Draw Brush · Enter accepts · Esc cancels");self.scene_model.addItem(item);self._draw_items.append(item)
+        self._render_authored_path()
         self.scene_model.blockSignals(False);self._selection_changed(selected)
         if self.view_mode is SpatialView.FREE:self._ensure_free_framed()
         else:self.frame_project()
@@ -363,13 +421,14 @@ class Physical2DViewport(QGraphicsView):
         if self._authored_path is not None:
             if event.button()==Qt.MouseButton.RightButton:self.cancel_authored_path();event.accept();return
             if event.button()==Qt.MouseButton.LeftButton:
-                if self._authored_path["provisional"]:self.accept_authored_path()
+                if self._authored_path["provisional"]:
+                    self.interaction_status.emit("Choose an action in the Inspector or Esc to cancel")
                 else:
                     world=self._authored_world_point(self.mapToScene(event.position().toPoint()))
                     points=self._authored_path["points"]
                     close_tolerance=8/max(abs(self.transform().m11()),1e-9)
                     if len(points)>=3 and not self._authored_path.get("close_locked") and sum((world[i]-points[0][i])**2 for i in range(3))**.5<=close_tolerance:self._authored_path["closed"]=True;self.finish_authored_path();self._render_authored_path()
-                    elif not points or tuple(world)!=tuple(points[-1]):points.append(tuple(world));self._render_authored_path()
+                    elif not points or tuple(world)!=tuple(points[-1]):points.append(tuple(world));self._render_authored_path();self.authored_path_changed.emit(False,False)
                 event.accept();return
         if self._radius_operation is not None:
             if event.button()==Qt.MouseButton.RightButton:self.cancel_corner_radius();event.accept();return
@@ -426,8 +485,9 @@ class Physical2DViewport(QGraphicsView):
             elif not shift and self.view_mode is not SpatialView.FREE:self._active_gesture_id=self._new_gesture_id("brush-object-drag");self._object_drag=(event.position(),object_id)
             event.accept();return
         if event.button()==Qt.MouseButton.LeftButton and not object_id and not shift and self.view_mode is not SpatialView.FREE:self.selection.clear()
+        if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is SpatialView.PERSPECTIVE:self._look=(event.position(),event.modifiers());event.accept();return
         if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is not SpatialView.FREE:self._pan=event.position();self.setCursor(Qt.CursorShape.ClosedHandCursor);event.accept();return
-        if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is SpatialView.FREE:self._look=event.position();event.accept();return
+        if event.button()==Qt.MouseButton.MiddleButton and self.view_mode is SpatialView.FREE:self._look=(event.position(),event.modifiers());event.accept();return
         super().mousePressEvent(event)
     def mouseDoubleClickEvent(self,event):
         if self._authored_path is not None and event.button()==Qt.MouseButton.LeftButton:self.finish_authored_path();event.accept();return
@@ -443,7 +503,9 @@ class Physical2DViewport(QGraphicsView):
             state["amount"]=amount;state["values"]=(amount,"Z");self._preview_technical_rotation(amount)
             self.interaction_status.emit(f"ROTATE · Z · {amount:+g}° · Enter/LMB confirms · Esc/RMB cancels");event.accept();return
         if self._authored_path is not None:
-            hover=None if self._authored_path["provisional"] else self._authored_world_point(self.mapToScene(event.position().toPoint()));self._render_authored_path(hover);event.accept();return
+            hover=None if self._authored_path["provisional"] else self._authored_world_point(self.mapToScene(event.position().toPoint()))
+            if not self._authored_path["provisional"]:self._render_authored_path(hover)
+            event.accept();return
         if self._candidate_drag is not None:
             start,origin=self._candidate_drag;current=self._technical_world_point(self.mapToScene(event.position().toPoint()));self._svg_candidate.offset=(origin[0]+current[0]-start[0],origin[1]+current[1]-start[1]);self.candidate_moved.emit(*self._svg_candidate.offset);self.regenerate();self.interaction_status.emit(f"SVG Candidate · X {self._svg_candidate.offset[0]:+g}u · Y {self._svg_candidate.offset[1]:+g}u · provisional");event.accept();return
         if self._radius_operation is not None:
@@ -457,7 +519,12 @@ class Physical2DViewport(QGraphicsView):
             current=self.mapToScene(event.position().toPoint());world=self._technical_world_point(current);coords=tuple(self.grid.quantize(value,self._create_grid_step) for value in world[:2]) if self._create_grid_snap else world[:2];self.draw_state.update(coords);scene_coords=_project(((coords[0],coords[1],0.0),),self.view_mode,self.navigation.state,self.viewport().width(),self.viewport().height(),self.free_zoom)[0];g=self._create_grid_step or self.grid.value;rect=QRectF(self._create_drag,QPointF(*scene_coords)).normalized();self._ghost_items[0].setRect(rect);self._ghost_items[1].setPos(rect.topLeft());self._ghost_items[1].setText(f"{abs(coords[0]-self.draw_state.start[0]):g} × {abs(coords[1]-self.draw_state.start[1]):g} u · Z {self.creation_base_z:g} → {self.creation_base_z+self.creation_height:g} · Grid {g:g}");self.interaction_status.emit("Ghost Brush preview · XY working plane");event.accept();return
         if self._pan is not None:
             old=self._pan;self._pan=event.position();old_scene=self.mapToScene(old.toPoint());new_scene=self.mapToScene(event.position().toPoint());center=self.mapToScene(self.viewport().rect().center());self.centerOn(center+(old_scene-new_scene));event.accept();return
-        if self._look is not None:delta=event.position()-self._look;self._look=event.position();self.navigation.look(delta.x()*.35,-delta.y()*.35);self._apply_free_camera();event.accept();return
+        if self._look is not None:
+            old,modifiers=self._look;delta=event.position()-old;self._look=(event.position(),modifiers)
+            if self.view_mode is SpatialView.PERSPECTIVE and modifiers&Qt.KeyboardModifier.ShiftModifier:self.navigation.pan_perspective(-delta.x()*.8,delta.y()*.8)
+            elif self.view_mode is SpatialView.PERSPECTIVE:self.navigation.orbit_perspective(delta.x()*.35,-delta.y()*.35)
+            else:self.navigation.look(delta.x()*.35,-delta.y()*.35)
+            self.regenerate();event.accept();return
         if self._handle_drag is not None:
             current=self.mapToScene(event.position().toPoint());kind=self._handle_drag["kind"];rect=QRectF(self._handle_drag["rect"])
             if kind=="rotate":
@@ -686,7 +753,10 @@ class Physical2DViewport(QGraphicsView):
     def keyPressEvent(self,event):
         if self._authored_path is not None and event.key()==Qt.Key.Key_Escape:self.cancel_authored_path();event.accept();return
         if self._authored_path is not None and event.key() in {Qt.Key.Key_Return,Qt.Key.Key_Enter}:
-            self.accept_authored_path() if self._authored_path["provisional"] else self.finish_authored_path();event.accept();return
+            if not self._authored_path["provisional"]:self.finish_authored_path()
+            elif self._authored_path["closed"] and not self._authored_path["close_locked"]:self.generate_authored_path_brush()
+            else:self.accept_authored_path()
+            event.accept();return
         if self._draw_proposal is not None and event.key()==Qt.Key.Key_Escape:self.cancel_draw_candidate();event.accept();return
         if self._draw_proposal is not None and event.key() in {Qt.Key.Key_Return,Qt.Key.Key_Enter}:
             try:self.accept_draw_candidate()
@@ -796,6 +866,7 @@ class Physical2DViewport(QGraphicsView):
     def wheelEvent(self,event):
         factor=1.2 if event.angleDelta().y()>0 else 1/1.2
         if self.view_mode is SpatialView.FREE:self.navigation.move("forward" if event.angleDelta().y()>0 else "backward",.12);self.regenerate()
+        elif self.view_mode is SpatialView.PERSPECTIVE:self.navigation.dolly_perspective(.88 if event.angleDelta().y()>0 else 1.14);self.regenerate()
         else:
             before=self.mapToScene(event.position().toPoint());self.scale(factor,factor);after=self.mapToScene(event.position().toPoint());delta=after-before;self.translate(delta.x(),delta.y())
         event.accept()
@@ -815,8 +886,9 @@ class Physical2DViewport(QGraphicsView):
     def _scene_bounds(self,selection_only=False):
         if self.project is None:return None
         selected=set(self.selection.selected_ids);vertices=[];service=PhysicalEditingService();solid=PlaneSolidService()
+        owners={obj.id:obj for obj in self.project.physical_world.objects}
         for ref in service.refs(self.project):
-            obj,index=service.find(self.project,ref.id)
+            obj,index=owners[ref.physical_object_id],ref.brush_index
             if selection_only and ref.id not in selected and obj.id not in selected:continue
             report=solid.analyze(obj.brushes[index])
             if report.metrics:vertices.extend(report.metrics.vertices)
@@ -839,7 +911,7 @@ class Physical2DViewport(QGraphicsView):
 
 
 def _project(vertices,mode,camera=None,width=1,height=1,zoom=1):
-    if mode is SpatialView.FREE:return [(value[0],value[1]) for value in (project_point(point,camera,width,height) for point in vertices) if value is not None]
+    if mode in {SpatialView.FREE,SpatialView.PERSPECTIVE}:return [(value[0],value[1]) for value in (project_point(point,camera,width,height) for point in vertices) if value is not None]
     if mode is SpatialView.TOP:return [(x,-y) for x,y,z in vertices]
     if mode is SpatialView.BOTTOM:return [(x,y) for x,y,z in vertices]
     if mode is SpatialView.FRONT:return [(x,-z) for x,y,z in vertices]

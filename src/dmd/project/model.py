@@ -14,7 +14,7 @@ from dmd.core.deck_region import DeckRegion
 from dmd.core.geometry import Brush
 
 DMD_FORMAT_VERSION = 1
-APPLICATION_VERSION = "0.2.5"
+APPLICATION_VERSION = "0.3.0"
 
 
 def new_id(prefix: str) -> str:
@@ -50,6 +50,59 @@ class Transform2D:
     def values(self) -> tuple[float, ...]:
         return (self.translate_x, self.translate_y, self.rotation_degrees,
                 self.scale_x, self.scale_y)
+
+
+@dataclass(frozen=True)
+class Transform3D:
+    position: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    rotation: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    scale: tuple[float, float, float] = (1.0, 1.0, 1.0)
+
+    def values(self) -> tuple[float, ...]:
+        return self.position + self.rotation + self.scale
+
+
+@dataclass(frozen=True)
+class MeshFace:
+    """OBJ polygon corners as zero-based (vertex, uv, normal) references."""
+    corners: tuple[tuple[int, int | None, int | None], ...]
+    object_name: str = "default"
+    group_name: str = "default"
+    material_name: str | None = None
+
+
+@dataclass(frozen=True)
+class MeshData:
+    vertices: tuple[tuple[float, float, float], ...] = ()
+    normals: tuple[tuple[float, float, float], ...] = ()
+    uvs: tuple[tuple[float, float], ...] = ()
+    faces: tuple[MeshFace, ...] = ()
+
+
+@dataclass
+class ImportedMeshSource:
+    id: str
+    name: str
+    source_id: str
+    mesh: MeshData
+    transform: Transform3D = field(default_factory=Transform3D)
+    axis_conversion: str = "KEEP"
+    scale_factor: float = 1.0
+    visible: bool = True
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def material_override(self) -> str:
+        """Whole-mesh editor material; OBJ face names remain source metadata."""
+        return str(self.metadata.get("material_override", ""))
+
+    @material_override.setter
+    def material_override(self, value: str) -> None:
+        value = str(value).strip()
+        if value:
+            self.metadata["material_override"] = value
+        else:
+            self.metadata.pop("material_override", None)
 
 
 class SourceType(str, Enum):
@@ -200,6 +253,7 @@ class DMDProject:
     imports: list[ImportSession] = field(default_factory=list)
     semantic_world: SemanticWorld = field(default_factory=SemanticWorld)
     physical_world: PhysicalWorld = field(default_factory=PhysicalWorld)
+    imported_meshes: list[ImportedMeshSource] = field(default_factory=list)
     materials: dict[str, Any] = field(default_factory=lambda: {"libraries": [], "references": {}})
     editor_state: dict[str, Any] = field(default_factory=dict)
     extensions: dict[str, Any] = field(default_factory=dict)
@@ -300,6 +354,7 @@ class _PhysicalMapProjectView:
         self.name=project.identity.name
         self.levels=[level]
         self._brushes=project.physical_world.brushes()
+        self.brush_only=bool(project.physical_world.extensions.get("dmd.brush-replica"))
         self.technical_entities=copy.deepcopy(project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",[]))
 
     def generate_brushes(self): return copy.deepcopy(self._brushes)

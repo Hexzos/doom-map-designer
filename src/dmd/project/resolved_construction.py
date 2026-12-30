@@ -55,7 +55,28 @@ def resolve_corridor_component(objects,blocking_polygons=None):
         result[obj.id]=ResolvedCorridorConstruction(obj.id,tuple(regions),tuple(segments))
     return result
 
-def build_resolved_corridor_shell(obj,resolution,material="_emptyname"):
+def _fit_passage_end(quad, index, contacts):
+    """Meet the actual shared plane at both outer and inner wall edges."""
+    outer = quad[index]
+    inner = 3-index
+    opposite = quad[2+index]
+    for a,b in contacts:
+        if not any(abs(p[0]-outer[0])<EPS and abs(p[1]-outer[1])<EPS for p in (a,b)):
+            continue
+        # Intersect the offset side line with the finite contact segment.
+        d0 = _cross(a,b,quad[inner])
+        d1 = _cross(a,b,opposite)
+        if abs(d0-d1)<EPS:
+            raise ValueError("Passage parallel to corridor side")
+        t = d0/(d0-d1)
+        point = tuple(x+t*(y-x) for x,y in zip(quad[inner],opposite))
+        if t>=1 or not _on_segment(point,a,b):
+            raise ValueError("Insufficient wall length at passage")
+        quad[inner] = point
+        return
+
+
+def build_resolved_corridor_shell(obj,resolution,material="_emptyname",*,contacts=()):
     z0=obj.base_z;z1=z0+obj.height;t=obj.thickness;floor=[];ceiling=[];walls=[]
     for region in resolution.floor_regions:
         fp=Footprint2D(points=[Point2D(*point) for point in region])
@@ -71,6 +92,9 @@ def build_resolved_corridor_shell(obj,resolution,material="_emptyname"):
             nx,ny=direction*(-dy/length),direction*(dx/length)
             if any((a[0]-p[0])**2+(a[1]-p[1])**2<=EPS**2 for p in connection_points):quad[3]=(a[0]+nx*t,a[1]+ny*t)
             if any((b[0]-p[0])**2+(b[1]-p[1])**2<=EPS**2 for p in connection_points):quad[2]=(b[0]+nx*t,b[1]+ny*t)
+        if contacts:
+            _fit_passage_end(quad,0,contacts)
+            _fit_passage_end(quad,1,contacts)
         walls.append(create_convex_prism_brush(tuple(quad),z0,z1,material))
     return StructuralShell(floor_brushes=floor,wall_brushes=walls,ceiling_brushes=ceiling)
 

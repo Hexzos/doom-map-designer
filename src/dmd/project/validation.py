@@ -37,7 +37,8 @@ def validate_project(project: DMDProject) -> None:
         raise DmdValidationError("INVALID_COORDINATE_SYSTEM")
     collections = {"deck": project.decks, "source": project.sources,
                    "import": project.imports, "semantic": project.semantic_world.objects,
-                   "physical": project.physical_world.objects}
+                   "physical": project.physical_world.objects,
+                   "mesh": project.imported_meshes}
     all_ids: dict[str, str] = {}
     for label, values in collections.items():
         for item in values:
@@ -47,6 +48,17 @@ def validate_project(project: DMDProject) -> None:
     deck_ids={item.id for item in project.decks};source_ids={item.id for item in project.sources}
     semantic_ids={item.id for item in project.semantic_world.objects};physical_ids={item.id for item in project.physical_world.objects}
     import_ids={item.id for item in project.imports}
+    for item in project.imported_meshes:
+        if item.source_id not in source_ids:raise DmdValidationError(f"BROKEN_SOURCE_REFERENCE: {item.id}")
+        if len(item.transform.position)!=3 or len(item.transform.rotation)!=3 or len(item.transform.scale)!=3 or not all(isfinite(value) for value in item.transform.values()) or not all(value!=0 for value in item.transform.scale):raise DmdValidationError(f"INVALID_MESH_TRANSFORM: {item.id}")
+        if item.axis_conversion not in {"KEEP","Y_UP_TO_Z_UP","Z_UP_IDENTITY"}:raise DmdValidationError(f"INVALID_MESH_AXIS_CONVERSION: {item.id}")
+        if not isfinite(item.scale_factor) or item.scale_factor<=0:raise DmdValidationError(f"INVALID_MESH_SCALE: {item.id}")
+        vertex_count=len(item.mesh.vertices);uv_count=len(item.mesh.uvs);normal_count=len(item.mesh.normals)
+        for face in item.mesh.faces:
+            if len(face.corners)<3:raise DmdValidationError(f"INVALID_MESH_FACE: {item.id}")
+            for vertex,uv,normal in face.corners:
+                if not 0<=vertex<vertex_count or uv is not None and not 0<=uv<uv_count or normal is not None and not 0<=normal<normal_count:raise DmdValidationError(f"INVALID_MESH_INDEX: {item.id}")
+        _finite_tree((item.mesh.vertices,item.mesh.normals,item.mesh.uvs,item.metadata),f"mesh.{item.id}")
     for item in project.imports:
         if not isinstance(item.state, ImportState): raise DmdValidationError(f"INVALID_IMPORT_STATE: {item.id}")
         if item.source_id not in source_ids: raise DmdValidationError(f"BROKEN_SOURCE_REFERENCE: {item.id}")

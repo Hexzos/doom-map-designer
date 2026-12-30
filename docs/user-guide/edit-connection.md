@@ -1,0 +1,12 @@
+# Edit Connection
+Selecciona un corredor SVG o su grupo extruido y elige Edit Connection. La edición se hace en planta. Con dos extremos fijos usa Move room para variar la longitud. Elige el extremo y arrastra el punto ámbar o introduce la medida. En Opening el punto desplaza la abertura. Para separar sin eliminar selecciona Disconnect. Remove retira el corredor. Revisa el Preview antes de Accept. Esc cancela y Ctrl+Z deshace la operación completa.
+
+## Contrato técnico M20.4.H
+El editor captura la revisión y los parámetros y prepara el cambio sobre copia. Sólo admite componentes nativos reproducibles, hasta 12 fuentes, en un Deck. Reconstruye mediante PhysicalCommit y rechaza divergencias con las piezas instaladas. Al separar, elimina el vínculo pertinente y vuelve a construir el cierre desde la fuente. No recupera materiales históricos ausentes. La aceptación revalida y entrega un único comando preparado. No se admiten dependencias verticales, redes arbitrarias ni ediciones manuales del conjunto. Branch y Bend tienen alcance ortogonal. Merge requiere tramos compatibles. Las aberturas oblicuas requieren una conexión compatible.
+
+## M20.4.H.1 · Revisión de tipos y edición 3D
+En Design selecciona una o varias figuras y abre Object Type desde Design o el menú contextual. Revisa las sugerencias por nombre. Para importar una planta con habitaciones y pasillos marca Hollow si quieres recintos huecos. Usa caulk sólo cuando falten materiales de envolvente. Revisa todas las filas antes de aceptar y extruye por separado.
+
+En Build elige un grupo extruido y abre Edit Connection con el botón derecho. Frame preview encuadra la propuesta. Arrastra el punto dorado o escribe una medida. Width centrado cambia en dos pasos de Grid para preservar ambos bordes. Usa Front para altura y Top para planta. Los trazos magenta muestran la reconstrucción. Accept crea un comando. Cancel descarta el cambio.
+
+La revisión de tipos reutiliza SvgAuthoringPropertyCommand sobre copia y actualiza contactos. No se cambia el SVG externo. Se permiten cambios dimensionales para importaciones confirmadas con vínculo de sesión verificable y reconstrucción reproducible. SpatialEditor reutiliza LocalEditor, su transacción y las aristas de PlaneSolidService. El cambio de cámara se excluye de la comparación de vigencia espacial. Una habitación central puede trasladarse longitudinalmente entre dos corredores rectos opuestos. Se validan ambos tramos simultáneamente. No se resuelven redes generales, verticales ni ramificaciones perpendiculares.

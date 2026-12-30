@@ -39,7 +39,7 @@ def window(app, tmp_path):
     value.show()
     app.processEvents()
     view.resetTransform()
-    view.centerOn(32, 32)
+    view.centerOn(32, -32)
     app.processEvents()
     yield value
     value.close()
@@ -55,7 +55,7 @@ def _bounds(window):
 
 def _real_modal_drag(window, app, delta, axis=None):
     view = window.workspace.views["BRUSH"]
-    center = view.mapFromScene(32, 32)
+    center = view.mapFromScene(32, -32)
     QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, center)
     app.processEvents()
     assert window.selection.selected_ids
@@ -106,7 +106,7 @@ def test_real_brush_g_free_move_does_not_round_to_grid_when_grid_snap_is_off(win
     _real_modal_drag(window, app, (13, 7))
     after = _bounds(window)
     assert after[0] - before[0] == pytest.approx(13)
-    assert after[1] - before[1] == pytest.approx(7)
+    assert after[1] - before[1] == pytest.approx(-7)
 
 
 @pytest.mark.parametrize("key", [Qt.Key.Key_R, Qt.Key.Key_S])

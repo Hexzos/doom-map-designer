@@ -64,6 +64,8 @@ def object_is_committed(project: DMDProject, obj: SemanticObject) -> bool:
 
 def ensure_authoring_editable(project: DMDProject, obj: SemanticObject) -> None:
     from dmd.project.revisions import effective_authoring_locked
+    if any(o.semantic_object_id==obj.id and o.properties.get('room_pair_edit') for o in project.physical_world.objects):
+        raise ValueError("Undo the physical room edit before changing this source.")
     if effective_authoring_locked(project, obj):
         raise ValueError("COMMITTED_IMPORT_FROZEN")
 

@@ -122,7 +122,7 @@ def _button(panel, text):
 def test_real_face_pick_e_enter_and_escape_are_modal(window, app):
     view = window.workspace.views["BRUSH"]
     window.document.replace_project(_project()); window.workspace.brush_mode.setCurrentText("FACE")
-    QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, view.mapFromScene(64, 64)); app.processEvents()
+    QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, view.mapFromScene(64, -64)); app.processEvents()
     assert window.selection.selected_component.component_type == "FACE"
     count = window.document.undo_stack.count(); QTest.keyClick(view, Qt.Key.Key_E); app.processEvents()
     assert view._profile_extrude and view._profile_extrude["kind"] == "FACE"

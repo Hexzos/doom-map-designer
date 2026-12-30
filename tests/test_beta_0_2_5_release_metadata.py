@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_release_metadata_and_license_agree():
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert metadata["project"]["version"] == APPLICATION_VERSION == "0.2.5"
+    assert metadata["project"]["version"] == APPLICATION_VERSION == "0.3.0"
     assert metadata["project"]["license"] == "MIT"
     assert metadata["project"]["license-files"] == ["LICENSE", "THIRD_PARTY_NOTICES.md"]
     assert "setuptools>=77" in metadata["build-system"]["requires"]

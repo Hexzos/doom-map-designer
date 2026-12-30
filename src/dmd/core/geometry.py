@@ -30,6 +30,10 @@ class Bounds2D:
 
 @dataclass(frozen=True)
 class Plane:
+    def __deepcopy__(self, memo):
+        # All coefficients are immutable. Owners still copy their plane lists.
+        return self
+
     a: float
     b: float
     c: float
@@ -48,6 +52,10 @@ class SurfaceState:
     rotation: float = 0.0
     mapping_mode: str = "BRUSH_PRIMITIVE"
     provenance: str = "DEFAULT"
+
+    def __deepcopy__(self, memo):
+        # Frozen scalar fields can be shared between document snapshots.
+        return self
 
     def validate(self) -> None:
         if not isinstance(self.material, str) or not self.material.strip() or any(c in self.material for c in '\r\n"'):
@@ -157,3 +165,13 @@ def create_convex_prism_brush(
         a, b = dy / length, -dx / length
         planes.append(Plane(a, b, 0, -(a * start[0] + b * start[1])))
     return Brush(planes=planes, material=material)
+
+
+def profile_prism(points,minimum,maximum,material,axis):
+    brush=create_convex_prism_brush(points,minimum,maximum,material)
+    if axis=="Z":return brush
+    planes=[]
+    for plane in brush.planes:
+        if axis=="X":planes.append(Plane(plane.c,plane.a,plane.b,plane.d))
+        else:planes.append(Plane(plane.a,plane.c,plane.b,plane.d))
+    return Brush(planes,brush.material,list(brush.surfaces))

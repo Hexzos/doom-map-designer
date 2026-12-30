@@ -106,8 +106,57 @@ def validate_player_placement(project,entity):
             report=PlaneSolidService().analyze(brush)
             if report.status is not PhysicalSafetyStatus.SAFE:continue
             other=report.metrics.bounds;overlap=all(bounds[i]<other[i+3] and bounds[i+3]>other[i] for i in range(3))
-            if overlap:diagnostics.append("PLAYER_SPAWN_INTERSECTS_SOLID");return tuple(diagnostics)
+            if overlap:
+                from dmd.core.geometry import create_box_brush
+                from dmd.project.physical_authoring import PhysicalCSGService
+                clearance=create_box_brush(*bounds,"textures/common/caulk")
+                if PhysicalCSGService._solid_from_planes([*brush.planes,*clearance.planes],[*brush.surfaces,*clearance.surfaces],brush.material) is not None:
+                    diagnostics.append("PLAYER_SPAWN_INTERSECTS_SOLID");return tuple(diagnostics)
     return tuple(diagnostics)
+
+
+def vertical_interval(brush,px,py):
+    low,high=float('-inf'),float('inf')
+    for plane in brush.planes:
+        value=plane.a*px+plane.b*py+plane.d
+        if abs(plane.c)<1e-9:
+            if value>1e-6:return None
+        elif plane.c>0:high=min(high,-value/plane.c)
+        else:low=max(low,-value/plane.c)
+    return (low,high) if low<=high and isfinite(low) and isfinite(high) else None
+
+
+def contextual_technical_origin(project, brushes, roles, kind, grid=None):
+    """Resolve an actual surface at snapped XY, then snap away from the solid."""
+    from dmd.project.physical_editing import PlaneSolidService
+    reports=[PlaneSolidService().analyze(brush) for brush in brushes]
+    if not reports or any(report.metrics is None for report in reports):raise ValueError("PLACEMENT_INVALID_BRUSH")
+    bounds=[report.metrics.bounds for report in reports]
+    x=(min(b[0] for b in bounds)+max(b[3] for b in bounds))/2
+    y=(min(b[1] for b in bounds)+max(b[4] for b in bounds))/2
+    if grid:x,y=grid.quantize(x),grid.quantize(y)
+    player=kind=="PLAYER_SPAWN";role="FLOOR" if player else "CEILING"
+    candidates=[brush for index,brush in enumerate(brushes) if index<len(roles) and str(roles[index]).upper()==role] or list(brushes)
+    surfaces=[]
+    for brush in candidates:
+        samples=[vertical_interval(brush,x+dx,y+dy) for dx,dy in ((-16,-16),(-16,16),(16,-16),(16,16))] if player else [vertical_interval(brush,x,y)]
+        if all(sample is not None for sample in samples):surfaces.append(max(sample[1] for sample in samples) if player else min(sample[0] for sample in samples))
+    if not surfaces:raise ValueError("PLACEMENT_NO_VALID_SURFACE: selected surface does not contain the snapped position and clearance")
+    boundary=max(surfaces) if player else min(surfaces)
+    z=boundary+1 if player else boundary-LightPlacementProfile().ceiling_offset
+    if grid:
+        target=z;z=grid.quantize(z)
+        if player and z<target:z+=grid.value
+        elif not player and z>target:z-=grid.value
+    origin=(x,y,z)
+    if player:
+        errors=validate_player_placement(project,{"kind":"PLAYER_SPAWN","origin":origin})
+        if errors:raise ValueError("; ".join(errors))
+    else:
+        for obj in project.physical_world.objects:
+            if obj.properties.get("technical_owner_id"):continue
+            if any(all(p.a*x+p.b*y+p.c*z+p.d<=1e-6 for p in brush.planes) for brush in obj.brushes):raise ValueError("LIGHT_INTERSECTS_SOLID")
+    return origin
 
 def rotated_projected_vectors(entity,degrees_value):
     angle=radians(float(degrees_value));c,s=cos(angle),sin(angle)

@@ -52,6 +52,10 @@ def configured_spec(mode):
     version=project_version();extra=config["nuitka"]["extra_args"].replace("--windows-console-mode=disable",f"--windows-console-mode={console}")
     extra+=f" --product-name=\"Doom Map Designer\" --file-description=\"Doom Map Designer\" --product-version={windows_version(version)} --file-version={windows_version(version)}"
     config["app"]["title"]=name;config["app"]["exec_directory"]=str(DIST_ROOT).replace("\\","/");config["python"]["python_path"]=sys.executable.replace("\\","/");config["nuitka"]["extra_args"]=extra
+    # The generated spec lives under build/windows, so relative template paths
+    # must be resolved against the repository, not the generated spec directory.
+    config["app"]["project_dir"]=ROOT.as_posix()
+    config["app"]["input_file"]=(ROOT/"packaging"/"windows_entry.py").as_posix()
     BUILD_ROOT.mkdir(parents=True,exist_ok=True);path=BUILD_ROOT/f"pysidedeploy-{mode}.spec"
     with path.open("w",encoding="utf-8") as handle:config.write(handle)
     return path,name

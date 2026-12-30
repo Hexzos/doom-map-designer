@@ -168,7 +168,7 @@ def _skip_group(cursor: Cursor, opening="(", closing=")"):
         elif token == closing: depth -= 1
 
 
-def _parse_brush(tokens):
+def _parse_brush(tokens, surfaces=None):
     cursor = Cursor(tokens); planes = []
     while cursor.peek():
         if cursor.peek().value != "(": cursor.take(); continue
@@ -179,7 +179,17 @@ def _parse_brush(tokens):
             try: values.append(_number(cursor.take()))
             except MapParseError: break
         if cursor.peek() and cursor.peek().value == ")": cursor.take(")")
-        if len(values) == 4: planes.append(tuple(values))
+        if len(values) == 4:
+            planes.append(tuple(values))
+            if surfaces is not None:
+                cursor.take("(")
+                rows = []
+                for _ in range(2):
+                    cursor.take("(")
+                    rows.append([_number(cursor.take()) for _ in range(3)])
+                    cursor.take(")")
+                cursor.take(")")
+                surfaces.append(dict(material=cursor.take().value, matrix=rows))
         if cursor.position == start: cursor.take()
     return planes
 
@@ -211,7 +221,7 @@ def _measurement(map_id, relative, entity_id, primitive_id, planes):
         (min_x+max_x)/2, (min_y+max_y)/2, (min_z+max_z)/2, len(planes))
 
 
-def parse_map(path: Path, relative: str) -> ParsedMap:
+def parse_map(path: Path, relative: str, *, on_brush=None, on_surfaces=None) -> ParsedMap:
     parsed = ParsedMap(); cursor = Cursor(tokenize(path.read_text(encoding="utf-8", errors="replace")))
     if cursor.peek() and cursor.peek().value.lower() == "version":
         cursor.take(); parsed.version = int(_number(cursor.take()))
@@ -235,7 +245,18 @@ def parse_map(path: Path, relative: str) -> ParsedMap:
             cursor.take("}")
             try:
                 if kind == "brushDef3":
-                    measurement = _measurement(map_id, relative, entity_id, primitive_id, _parse_brush(body))
+                    planes = _parse_brush(body)
+                    if on_surfaces is not None:
+                        surfaces = []
+                        try:
+                            if _parse_brush(body, surfaces) != planes:
+                                surfaces = []
+                        except MapParseError:
+                            surfaces = []
+                        on_surfaces(entity_id, primitive_id, surfaces)
+                    if on_brush is not None:
+                        on_brush(entity_id, primitive_id, planes)
+                    measurement = _measurement(map_id, relative, entity_id, primitive_id, planes)
                     if measurement: parsed.brushes.append(measurement)
                     else: parsed.diagnostics.append(f"invalid brush entity={entity_id} primitive={primitive_id}")
                 elif kind == "patchDef2":

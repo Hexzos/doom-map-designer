@@ -16,3 +16,5 @@ __all__ += ["CSGIntersectCommand","CSGMergeCommand","CSGShellCommand","CSGSubtra
 __all__ += ["AssignSemanticToPhysicalCommand"]
 from .surface_commands import AlignSurfaceCommand,AssignMaterialCommand,AssignMaterialToBrushCommand,CopySurfaceCommand,FitSurfaceCommand,PasteMaterialCommand,PasteSurfaceCommand,ResetSurfaceMappingCommand,SetSurfaceMappingCommand,SetSurfaceStateCommand
 __all__ += ["AlignSurfaceCommand","AssignMaterialCommand","AssignMaterialToBrushCommand","CopySurfaceCommand","FitSurfaceCommand","PasteMaterialCommand","PasteSurfaceCommand","ResetSurfaceMappingCommand","SetSurfaceMappingCommand","SetSurfaceStateCommand"]
+from .mesh_commands import AcceptObjImportCommand,AssignImportedMeshMaterialCommand,DeleteImportedMeshesCommand,DuplicateImportedMeshCommand,SetImportedMeshTransformCommand,SetImportedMeshVisibilityCommand,TransformImportedMeshesCommand
+__all__ += ["AcceptObjImportCommand","AssignImportedMeshMaterialCommand","DeleteImportedMeshesCommand","DuplicateImportedMeshCommand","SetImportedMeshTransformCommand","SetImportedMeshVisibilityCommand","TransformImportedMeshesCommand"]

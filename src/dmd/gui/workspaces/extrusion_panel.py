@@ -135,6 +135,7 @@ class ExtrusionPanel(QWidget):
         self.generate_button.setText("Regenerate Brushes" if stale else "Generate Brushes");valid=self.deck_id() is not None and bool(eligible) and self.custom_height.value()>0 and self.thickness.value()>0 and self.slab_thickness.value()>0;self.preview_button.setEnabled(valid);self.generate_button.setEnabled(valid and self.current_proposal is not None and self.current_proposal.can_commit)
         attention=len(value.blocked_ids);self.summary.setText(f"{self.deck.currentText()} · {ready} ready"+(f" · {attention} blocked" if attention else ""));self.selected.setText(f"Selected: {len(self.selection.selected_ids)} objects");self.pending.setText(f"Configured: {len(value.configured_ids)} / {len(value.eligible_ids)} · {len(value.pending_ids)} pending");self.review_pending.setEnabled(bool(value.pending_ids))
         if self.deck_id() is None:self.action_state.setText("Select a Deck.")
+        elif not eligible and attention:self.action_state.setText("Reference only. In Design, select a shape and assign Room, Corridor or Solid under Semantic.")
         elif not eligible:self.action_state.setText("The selected Deck has no extrudable geometry.")
         elif not valid:self.action_state.setText("Height or thickness is invalid.")
         elif self.current_proposal is None:self.action_state.setText("Preview the extrusion before generating.")

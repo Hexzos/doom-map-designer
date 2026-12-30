@@ -14,8 +14,9 @@ from dmd.core.deck_region import DeckRegion
 from dmd.core.geometry import Brush, Plane, SurfaceState
 from dmd.project.model import (
     DMD_FORMAT_VERSION, CoordinateSystem, DMDProject, ImportSession, ImportState,
-    PhysicalObject, PhysicalWorld, ProjectIdentity, SemanticObject, SemanticWorld,
-    SourceRecord, SourceType, Transform2D,
+    ImportedMeshSource, MeshData, MeshFace, PhysicalObject, PhysicalWorld,
+    ProjectIdentity, SemanticObject, SemanticWorld, SourceRecord, SourceType,
+    Transform2D, Transform3D,
 )
 from dmd.project.validation import DmdValidationError, validate_project
 
@@ -130,6 +131,20 @@ def project_to_document(project: DMDProject) -> dict[str, Any]:
             "openings": copy.deepcopy(project.physical_world.openings),
             "extensions": copy.deepcopy(project.physical_world.extensions),
         },
+        **({"imported_meshes": [{
+            "id": item.id, "name": item.name, "source_id": item.source_id,
+            "axis_conversion": item.axis_conversion, "scale_factor": item.scale_factor,
+            "visible": item.visible,
+            "transform": {"position": list(item.transform.position),
+                "rotation": list(item.transform.rotation), "scale": list(item.transform.scale)},
+            "mesh": {"vertices": [list(value) for value in item.mesh.vertices],
+                "normals": [list(value) for value in item.mesh.normals],
+                "uvs": [list(value) for value in item.mesh.uvs],
+                "faces": [{"corners": [list(corner) for corner in face.corners],
+                    "object": face.object_name, "group": face.group_name,
+                    "material": face.material_name} for face in item.mesh.faces]},
+            "metadata": copy.deepcopy(item.metadata),
+        } for item in sorted(project.imported_meshes,key=lambda value:value.id)]} if project.imported_meshes else {}),
         "materials": copy.deepcopy(project.materials),
         "editor_state": copy.deepcopy(project.editor_state),
         "extensions": copy.deepcopy(project.extensions),
@@ -211,6 +226,14 @@ def _transform_from_data(data):
         raise DmdFormatError(f"INVALID_TRANSFORM: {exc}") from exc
 
 
+def _transform3_from_data(data):
+    try:
+        position=tuple(data.get("position",(0,0,0)));rotation=tuple(data.get("rotation",(0,0,0)));scale=tuple(data.get("scale",(1,1,1)))
+        if any(len(value)!=3 for value in (position,rotation,scale)):raise ValueError("3D transform values require three components")
+        return Transform3D(position,rotation,scale)
+    except (TypeError,ValueError) as exc:raise DmdFormatError(f"INVALID_MESH_TRANSFORM: {exc}") from exc
+
+
 def document_to_project(document: dict[str, Any]) -> DMDProject:
     document = migrate_document(document)
     missing = ROOT_FIELDS - set(document)
@@ -235,6 +258,10 @@ def document_to_project(document: dict[str, Any]) -> DMDProject:
                 for brush in item.get("brushes",[]))
             objects.append(PhysicalObject(item["id"],item["name"],item["kind"],brushes,item.get("semantic_object_id"),item.get("import_session_id"),copy.deepcopy(item.get("properties",{}))))
         project.physical_world=PhysicalWorld(objects,copy.deepcopy(_required_list(physical,"openings")),copy.deepcopy(_required_dict(physical,"extensions")))
+        project.imported_meshes=[]
+        for item in document.get("imported_meshes",[]):
+            mesh=item.get("mesh",{});faces=tuple(MeshFace(tuple((int(corner[0]),None if len(corner)<2 or corner[1] is None else int(corner[1]),None if len(corner)<3 or corner[2] is None else int(corner[2])) for corner in face.get("corners",())),face.get("object","default"),face.get("group","default"),face.get("material")) for face in mesh.get("faces",()))
+            project.imported_meshes.append(ImportedMeshSource(item["id"],item["name"],item["source_id"],MeshData(tuple(tuple(value) for value in mesh.get("vertices",())),tuple(tuple(value) for value in mesh.get("normals",())),tuple(tuple(value) for value in mesh.get("uvs",())),faces),_transform3_from_data(item.get("transform",{})),item.get("axis_conversion","KEEP"),float(item.get("scale_factor",1)),bool(item.get("visible",True)),copy.deepcopy(item.get("metadata",{}))))
         validate_project(project)
         return project
     except (DmdFormatError, DmdValidationError, UnsupportedDmdVersion): raise
@@ -260,7 +287,14 @@ class DmdProjectStore:
     def save(self, project: DMDProject, path: str | Path | None = None) -> Path:
         destination=Path(path or project.document_path or "")
         if not str(destination) or destination.suffix.lower() != ".dmd": raise DmdPersistenceError("SAVE_REQUIRES_DMD_FILE")
-        destination.parent.mkdir(parents=True,exist_ok=True);payload=serialize_project(project);temporary=None
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        old_base=Path(project.document_path).resolve().parent if project.document_path else None
+        for source in project.sources:
+            if source.source_type is not SourceType.OBJ:continue
+            source_path=Path(source.path);resolved=source_path.resolve() if source_path.is_absolute() else (old_base/source_path).resolve() if old_base else source_path.resolve()
+            try:source.path=resolved.relative_to(destination.resolve().parent).as_posix()
+            except ValueError:source.path=str(resolved)
+        payload=serialize_project(project);temporary=None
         try:
             handle=tempfile.NamedTemporaryFile("w",encoding="utf-8",newline="\n",delete=False,dir=destination.parent,prefix=f".{destination.name}.",suffix=".tmp")
             temporary=Path(handle.name)

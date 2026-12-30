@@ -130,7 +130,7 @@ class Doom3MapExporter:
             for level in project.levels
             for corridor in level.corridors
         ]
-        if not room_contexts and not corridor_contexts:
+        if not room_contexts and not corridor_contexts and not getattr(project, "brush_only", False):
             raise ValueError("Project contains no rooms")
 
         output_path = Path(output_path)
@@ -155,13 +155,19 @@ class Doom3MapExporter:
         lines.append("}")
 
         entity_index = 1
-        first_object, first_level = (room_contexts or corridor_contexts)[0]
+        if not room_contexts and not corridor_contexts:
+            if not brushes:
+                raise ValueError("Empty physical world")
+            # No inferred diagnostic spawn or light without a known interior.
+            include_player_start = include_light = False
+        else:
+            first_object, first_level = (room_contexts or corridor_contexts)[0]
 
-        # Place shared diagnostic entities relative to the first structural
-        # interior, including Corridor-only reference maps.
-        player_x,player_y=_safe_interior_point(first_object.footprint)
-        first_object_z = first_object.effective_z(first_level)
-        player_z = first_object_z + 1
+            # Place shared diagnostic entities relative to the first structural
+            # interior, including Corridor-only reference maps.
+            player_x,player_y=_safe_interior_point(first_object.footprint)
+            first_object_z = first_object.effective_z(first_level)
+            player_z = first_object_z + 1
 
         technical_entities=tuple(getattr(project,"technical_entities",()))
         technical_spawns=tuple(entity for entity in technical_entities if entity.get("kind")=="PLAYER_SPAWN")

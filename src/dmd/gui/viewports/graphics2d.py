@@ -62,16 +62,16 @@ class Graphics2DViewport(QGraphicsView):
     def set_project(self,project):
         self.project=project;selected=self.selection_service.selected_ids;self.reset_pick_cycle();self._drag=None;self._transform=None;self._pan=None;self._box=None;self._box_item=None;self._transform_items=[];self._snap_items=[];self.scene_model.blockSignals(True);self.scene_model.clear();self.items_by_id={};self.labels_by_id={};self.node_items={}
         if project is None:self.scene_model.blockSignals(False);return
-        colors={"ROOM":"#4caf50","CORRIDOR":"#2196f3","VERTICAL_CONNECTOR":"#fdd835","SOLID":"#9e9e9e","OPENING":"#ffca28","DOOR":"#ff9800","STAIR":"#ab47bc","LIFT":"#7e57c2","MOVING_PLATFORM":"#26a69a","CRAWLSPACE":"#8bc34a","SHAFT":"#5c6bc0","VOID":"#ef5350","REFERENCE":"#78909c"};readiness=AuthoringReadinessService();focus_deck=project.editor_state.get("svg_focus_deck_id")
+        colors={"ROOM":"#6fe6cd","CORRIDOR":"#76beef","VERTICAL_CONNECTOR":"#fdd835","SOLID":"#9e9e9e","OPENING":"#ffc56e","DOOR":"#ff9800","STAIR":"#ab47bc","LIFT":"#7e57c2","MOVING_PLATFORM":"#26a69a","CRAWLSPACE":"#8bc34a","SHAFT":"#5c6bc0","VOID":"#ef5350","REFERENCE":"#78909c"};readiness=AuthoringReadinessService();focus_deck=project.editor_state.get("svg_focus_deck_id")
         for obj in project.semantic_world.objects:
             if not obj.footprint or obj.properties.get("authoring_hidden"):continue
             kind=display_kind(obj.kind);result=readiness.evaluate(project,obj);polygon=QPolygonF([QPointF(x,y) for x,y in obj.footprint]);item=QGraphicsPolygonItem(polygon);item.setData(0,obj.id);state="COMMITTED" if object_is_committed(project,obj) else result.status.value;item.setToolTip(f"{obj.name}\n{kind} · {state} · {obj.deck_id or 'No Deck'}");item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable);source=obj.properties.get("source_style",{});source_mode=self.style_mode=="Source Styling";stroke=QColor(str(source.get("stroke") or colors.get(kind,"#b0bec5"))) if source_mode else QColor(colors.get(kind,"#b0bec5"));stroke=stroke if stroke.isValid() else QColor(colors.get(kind,"#b0bec5"));width=min(8,max(1,float(source.get("stroke_width") or 2))) if source_mode else 2;pen=QPen(stroke,width);pen.setJoinStyle(Qt.PenJoinStyle.MiterJoin);pen.setCapStyle(Qt.PenCapStyle.FlatCap);pen.setMiterLimit(4);pen.setStyle(Qt.PenStyle.DashLine if kind in {"OPENING","DOOR","REFERENCE"} or not result.ready else Qt.PenStyle.SolidLine);item.setPen(pen);fill=QColor(str(source.get("fill") or "")) if source_mode else QColor(colors.get(kind,"#b0bec5"));show_tint=self.style_mode in {"Semantic Tint","Outline + Tint"};fill_none=str(source.get("fill") or "").strip().lower() in {"","none"};fill.setAlpha(0 if (source_mode and fill_none) or self.style_mode=="Semantic Outline" else 20 if kind in {"REFERENCE","VOID"} else 55 if show_tint else fill.alpha());item.setBrush(QBrush(fill) if fill.alpha()>0 else QBrush(Qt.BrushStyle.NoBrush));item.setOpacity(1.0 if not focus_deck or obj.deck_id==focus_deck else .16);self.scene_model.addItem(item);self.items_by_id[obj.id]=item
-            item.setData(2,stroke.name());item.setData(3,width);bounds=item.boundingRect();label=QGraphicsSimpleTextItem(f"{kind} · {obj.name}");label.setBrush(QBrush(QColor("#e0e0e0")));label.setPos(bounds.left(),bounds.top());label.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);label.setVisible(self.label_mode=="ALL" or obj.id in selected);self.scene_model.addItem(label);self.labels_by_id[obj.id]=label
+            item.setData(4,item.brush());item.setData(2,stroke.name());item.setData(3,width);bounds=item.boundingRect();label=QGraphicsSimpleTextItem(f"{kind} · {obj.name}");label.setBrush(QBrush(QColor("#e0e0e0")));label.setPos(bounds.left(),bounds.top());label.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);label.setVisible(self.label_mode=="ALL" or obj.id in selected);self.scene_model.addItem(label);self.labels_by_id[obj.id]=label
         for relation in project.semantic_world.relationships:
             if relation.get("contract")!="SVG_AUTHORING_V2":continue
             segment=relation.get("marker_segment") or relation.get("shared_segment")
             if not segment:continue
-            (sx,sy),(tx,ty)=segment;state=relation.get("relationship");pen=QPen(QColor("#66bb6a" if state=="EXACT" else "#ffca28" if state=="NEAR" else "#ef5350"),4,Qt.PenStyle.SolidLine);pen.setCosmetic(True);marker=self.scene_model.addLine(sx,sy,tx,ty,pen);marker.setZValue(50);gap=relation.get("gap_mm");marker.setToolTip(f"Boundary connection · {state}"+(f" · {gap:g} mm · not physically connected" if state=="NEAR" and gap is not None else ""))
+            (sx,sy),(tx,ty)=segment;state=relation.get("relationship");pen=QPen(QColor("#66bb6a" if state=="EXACT" else "#ffc56e" if state=="NEAR" else "#ef5350"),4,Qt.PenStyle.SolidLine);pen.setCosmetic(True);marker=self.scene_model.addLine(sx,sy,tx,ty,pen);marker.setZValue(50);gap=relation.get("gap_mm");marker.setToolTip(f"Boundary connection · {state}"+(f" · {gap:g} mm · not physically connected" if state=="NEAR" and gap is not None else ""))
         self.scene_model.blockSignals(False);self._selection_changed(selected);self._refresh_nodes()
 
     def set_style_mode(self,mode):
@@ -92,7 +92,14 @@ class Graphics2DViewport(QGraphicsView):
         try:
             for object_id,item in self.items_by_id.items():
                 if not shiboken6.isValid(item):continue
-                item.setSelected(object_id in selected);pen=item.pen();pen.setWidth(5 if object_id==self.selection_service.primary_id else 4 if object_id in selected else int(item.data(3) or 2));pen.setColor(QColor("#fff176") if object_id==self.selection_service.primary_id else QColor("#ffca28") if object_id in selected else QColor(str(item.data(2))));item.setPen(pen)
+                chosen=object_id in selected
+                item.setSelected(chosen)
+                pen=item.pen()
+                pen.setWidth(2 if chosen else int(item.data(3) or 2))
+                pen.setColor(QColor("#ffc56e" if chosen else str(item.data(2))))
+                item.setPen(pen)
+                if self.style_mode=="Outline + Tint" and item.data(4) is not None:
+                    item.setBrush(QBrush(QColor("#53432d")) if chosen else item.data(4))
                 if object_id in self.labels_by_id:self.labels_by_id[object_id].setVisible(self.label_mode=="ALL" or (self.label_mode=="SELECTED_ONLY" and object_id in selected))
         finally:self.scene_model.blockSignals(False)
         self._refresh_nodes()
@@ -109,7 +116,7 @@ class Graphics2DViewport(QGraphicsView):
             try:obj=self.project.semantic_world.get(object_id)
             except ValueError:continue
             for index,(x,y) in enumerate(obj.footprint):
-                key=(object_id,index);valid.add(key);item=QGraphicsEllipseItem(-6 if key==self.primary_vertex else -5,-6 if key==self.primary_vertex else -5,12 if key==self.primary_vertex else 10,12 if key==self.primary_vertex else 10);item.setPos(x,y);item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);item.setData(0,object_id);item.setData(1,index);item.setZValue(102 if key==self.primary_vertex else 101 if key in self.selected_vertices else 100);item.setPen(QPen(QColor("#fff176") if key==self.primary_vertex else QColor("#101010"),2 if key in self.selected_vertices else 1));color="#fff176" if key==self.primary_vertex else "#ffca28" if key in self.selected_vertices else "#90caf9" if key==self.hovered_vertex else "#eceff1";item.setBrush(QBrush(QColor(color)));self.scene_model.addItem(item);self.node_items[key]=item
+                key=(object_id,index);valid.add(key);item=QGraphicsEllipseItem(-6 if key==self.primary_vertex else -5,-6 if key==self.primary_vertex else -5,12 if key==self.primary_vertex else 10,12 if key==self.primary_vertex else 10);item.setPos(x,y);item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);item.setData(0,object_id);item.setData(1,index);item.setZValue(102 if key==self.primary_vertex else 101 if key in self.selected_vertices else 100);item.setPen(QPen(QColor("#ffc56e") if key==self.primary_vertex else QColor("#101010"),2 if key in self.selected_vertices else 1));color="#ffc56e" if key==self.primary_vertex else "#ffc56e" if key in self.selected_vertices else "#90caf9" if key==self.hovered_vertex else "#eceff1";item.setBrush(QBrush(QColor(color)));self.scene_model.addItem(item);self.node_items[key]=item
         self.selected_vertices.intersection_update(valid)
         if self.primary_vertex not in valid:self.primary_vertex=next(iter(self.selected_vertices),None)
 
@@ -123,7 +130,7 @@ class Graphics2DViewport(QGraphicsView):
             state=self._radius_operation;delta=(event.position().x()-state["start_x"])/max(abs(self.transform().m11()),.01);self._update_corner_radius(max(.01,state["initial"]+delta));event.accept();return
         point=self.mapToScene(event.position().toPoint());self.coordinates_changed.emit(point.x(),point.y(),0)
         if self.draw_state.phase is DrawPhase.DRAGGING:
-            self.draw_state.update(self._draw_creation_point(point));self._render_draw_shape();self.interaction_status.emit("DRAW SVG · Rectangle · XY working plane · release creates provisional vector");event.accept();return
+            self.draw_state.update(self._draw_creation_point(point));self._render_draw_shape();self.interaction_status.emit("DRAW SVG · Box · XY working plane · release creates provisional vector");event.accept();return
         if self._polyline_points is not None:
             grid=SnapMode.GRID in self.snap_service.enabled and not event.modifiers()&Qt.KeyboardModifier.AltModifier;target=self.snap_service.snap_point(point.x(),point.y()) if grid else (point.x(),point.y());self._render_polyline(target);event.accept();return
         if self._cycle_position is not None and (event.position().toPoint()-self._cycle_position).manhattanLength()>CYCLE_POSITION_TOLERANCE_PX:self.reset_pick_cycle()
@@ -244,6 +251,9 @@ class Graphics2DViewport(QGraphicsView):
     def contextMenuEvent(self,event):
         if self._context_menu is not None:self._context_menu.close();self._context_menu=None;event.accept();return
         menu=QMenu(None);menu.setWindowFlags(Qt.WindowType.Tool|Qt.WindowType.FramelessWindowHint);object_mode=self.edit_mode is VectorEditMode.OBJECT;has_selection=bool(self.selection_service.selected_ids);copy=menu.addAction("Copy\tCtrl+C");cut=menu.addAction("Cut\tCtrl+X");paste=menu.addAction("Paste\tCtrl+V");menu.addSeparator();duplicate=menu.addAction("Duplicate\tShift+D");delete=menu.addAction("Delete Vector\tDelete" if object_mode else "Delete Selected Node(s)\tDelete")
+        if object_mode and has_selection and hasattr(self,"edit_connection_action"):
+            if hasattr(self,"type_review_action"):menu.addAction(self.type_review_action)
+            menu.addAction(self.edit_connection_action)
         copy.setEnabled(object_mode and has_selection);cut.setEnabled(object_mode and has_selection);duplicate.setEnabled(object_mode and has_selection);delete.setEnabled(has_selection if object_mode else bool(self.selected_vertices));copy.triggered.connect(self.copy_requested.emit);cut.triggered.connect(self.cut_requested.emit);paste.triggered.connect(self.paste_requested.emit);duplicate.triggered.connect(self.duplicate_requested.emit);delete.triggered.connect(self.delete_requested.emit);menu.aboutToHide.connect(lambda:self._clear_context_menu(menu));self._context_menu=menu;menu.move(event.globalPos());menu.show();event.accept()
     def _clear_context_menu(self,menu):
         if self._context_menu is menu:self._context_menu=None
@@ -295,7 +305,7 @@ class Graphics2DViewport(QGraphicsView):
 
     def begin_draw_shape(self):
         if self.draw_state.phase is not DrawPhase.IDLE or self._polyline_points is not None:raise ValueError("DRAW_OPERATION_ALREADY_ACTIVE")
-        self._draw_shape_enabled=True;self.interaction_status.emit("DRAW SHAPE · Rectangle · LMB drag in XY · Esc cancels")
+        self._draw_shape_enabled=True;self.interaction_status.emit("DRAW SHAPE · Box · LMB drag in XY · Esc cancels")
     def _draw_rectangle_footprint(self):
         a,b=self.draw_state.start,self.draw_state.current;x0,x1=sorted((a[0],b[0]));y0,y1=sorted((a[1],b[1]));return ((x0,y0),(x1,y0),(x1,y1),(x0,y1))
     def _draw_creation_point(self,point):
@@ -305,7 +315,7 @@ class Graphics2DViewport(QGraphicsView):
     def _render_draw_shape(self):
         if self._draw_shape_item is not None and shiboken6.isValid(self._draw_shape_item):self.scene_model.removeItem(self._draw_shape_item)
         if self._draw_shape_measure is not None and shiboken6.isValid(self._draw_shape_measure):self.scene_model.removeItem(self._draw_shape_measure)
-        points=self._draw_rectangle_footprint();self._draw_shape_item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in points]));self._draw_shape_item.setPen(QPen(QColor("#80cbc4"),3,Qt.PenStyle.DashLine));self._draw_shape_item.setBrush(QBrush(QColor(38,166,154,35)));self._draw_shape_item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);self._draw_shape_item.setZValue(1600);self.scene_model.addItem(self._draw_shape_item);x0,y0=points[0];x1,y1=points[2];self._draw_shape_measure=QGraphicsSimpleTextItem(f"{x1-x0:g} × {y1-y0:g} u · XY");self._draw_shape_measure.setPos(x0,y1);self._draw_shape_measure.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);self._draw_shape_measure.setBrush(QBrush(QColor("#fff176")));self._draw_shape_measure.setZValue(1601);self.scene_model.addItem(self._draw_shape_measure)
+        points=self._draw_rectangle_footprint();self._draw_shape_item=QGraphicsPolygonItem(QPolygonF([QPointF(*point) for point in points]));self._draw_shape_item.setPen(QPen(QColor("#80cbc4"),3,Qt.PenStyle.DashLine));self._draw_shape_item.setBrush(QBrush(QColor(38,166,154,35)));self._draw_shape_item.setAcceptedMouseButtons(Qt.MouseButton.NoButton);self._draw_shape_item.setZValue(1600);self.scene_model.addItem(self._draw_shape_item);x0,y0=points[0];x1,y1=points[2];self._draw_shape_measure=QGraphicsSimpleTextItem(f"{x1-x0:g} × {y1-y0:g} u · XY");self._draw_shape_measure.setPos(x0,y1);self._draw_shape_measure.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);self._draw_shape_measure.setBrush(QBrush(QColor("#ffc56e")));self._draw_shape_measure.setZValue(1601);self.scene_model.addItem(self._draw_shape_measure)
     def accept_draw_shape(self):
         if self.draw_state.phase is not DrawPhase.PROVISIONAL or self._draw_shape_candidate is None:raise ValueError("DRAW_SVG_CANDIDATE_NOT_READY")
         x0,y0=self._draw_shape_candidate[0];x1,y1=self._draw_shape_candidate[2]
@@ -356,7 +366,7 @@ class Graphics2DViewport(QGraphicsView):
         if self._radius_item is not None and shiboken6.isValid(self._radius_item):self.scene_model.removeItem(self._radius_item)
         self._radius_operation=None;self._radius_item=None;self.radius_preview_changed.emit(False);self.interaction_status.emit("Corner Radius cancelled · Project unchanged")
     def drawBackground(self,painter,rect):
-        painter.fillRect(rect,QColor("#202428"));zoom=abs(self.transform().m11())
+        painter.fillRect(rect,QColor("#141b23"));zoom=abs(self.transform().m11())
         if not self.grid_service.visible:return
         levels=self.grid_service.visible_levels(zoom);spacing=float(self.grid_service.value)
         left=int(rect.left()//spacing)*spacing;top=int(rect.top()//spacing)*spacing
@@ -365,10 +375,11 @@ class Graphics2DViewport(QGraphicsView):
         while x<rect.right():lines.append(QLineF(x,rect.top(),x,rect.bottom()));x+=spacing
         y=top
         while y<rect.bottom():lines.append(QLineF(rect.left(),y,rect.right(),y));y+=spacing
-        painter.setPen(QPen(QColor("#343a40"),0));painter.drawLines(lines)
+        painter.setPen(QPen(QColor("#202b35"),0));painter.drawLines(lines)
     def drawForeground(self,painter,rect):
         super().drawForeground(painter,rect)
-        if not self.has_frozen_authoring():return
+        if getattr(self,"draft",None): self.draft.paint(painter)
+        if getattr(getattr(self,"draft",None),"local_edit",False) or not self.has_frozen_authoring():return
         painter.save();painter.resetTransform();painter.setPen(QColor("#fff3e0"));painter.setBrush(QColor(183,28,28,225));painter.drawRoundedRect(QRectF(12,12,540,32),5,5);painter.drawText(QRectF(24,12,516,32),Qt.AlignmentFlag.AlignVCenter,"SVG LOCKED AFTER EXTRUSION · Edit Physical World or unlock authoring");painter.restore()
     def has_frozen_authoring(self):return self.project is not None and any(object_is_committed(self.project,obj) or obj.generated_object_ids or effective_authoring_locked(self.project,obj) for obj in self.project.semantic_world.objects)
     def frame_project(self):
@@ -430,13 +441,13 @@ class Graphics2DViewport(QGraphicsView):
         if self.edit_mode is not VectorEditMode.OBJECT or not self.selection_service.selected_ids:return
         rect=self._selected_bounds()
         if not rect.isValid() or rect.isEmpty():return
-        outline=QGraphicsRectItem(rect);pen=QPen(QColor("#fff176"),1,Qt.PenStyle.DashLine);pen.setCosmetic(True);outline.setPen(pen);outline.setBrush(QBrush(Qt.BrushStyle.NoBrush));outline.setZValue(190);self.scene_model.addItem(outline);self._transform_items.append(outline)
+        outline=QGraphicsRectItem(rect);pen=QPen(QColor("#ffc56e"),1,Qt.PenStyle.DashLine);pen.setCosmetic(True);outline.setPen(pen);outline.setBrush(QBrush(Qt.BrushStyle.NoBrush));outline.setZValue(190);self.scene_model.addItem(outline);self._transform_items.append(outline)
         if self.show_dimensions:
-            label=QGraphicsSimpleTextItem(f"{rect.width():g}u × {rect.height():g}u");label.setPos(rect.center().x(),rect.bottom());label.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);label.setBrush(QBrush(QColor("#fff176")));label.setZValue(205);self.scene_model.addItem(label);self._transform_items.append(label)
+            label=QGraphicsSimpleTextItem(f"{rect.width():g}u × {rect.height():g}u");label.setPos(rect.center().x(),rect.bottom());label.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);label.setBrush(QBrush(QColor("#ffc56e")));label.setZValue(205);self.scene_model.addItem(label);self._transform_items.append(label)
         if len(self.selection_service.selected_ids)!=1:return
         margin=8/max(abs(self.transform().m11()),1e-9);positions={"nw":QPointF(rect.left()-margin,rect.top()-margin),"n":QPointF(rect.center().x(),rect.top()-margin),"ne":QPointF(rect.right()+margin,rect.top()-margin),"e":QPointF(rect.right()+margin,rect.center().y()),"se":QPointF(rect.right()+margin,rect.bottom()+margin),"s":QPointF(rect.center().x(),rect.bottom()+margin),"sw":QPointF(rect.left()-margin,rect.bottom()+margin),"w":QPointF(rect.left()-margin,rect.center().y())};cursors={"n":Qt.CursorShape.SizeVerCursor,"s":Qt.CursorShape.SizeVerCursor,"e":Qt.CursorShape.SizeHorCursor,"w":Qt.CursorShape.SizeHorCursor,"nw":Qt.CursorShape.SizeFDiagCursor,"se":Qt.CursorShape.SizeFDiagCursor,"ne":Qt.CursorShape.SizeBDiagCursor,"sw":Qt.CursorShape.SizeBDiagCursor}
         for name,position in positions.items():
-            handle=QGraphicsRectItem(-5,-5,10,10);handle.setPos(position);handle.setData(10,"resize:"+name);handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#fff176")));handle.setCursor(cursors[name]);handle.setToolTip("Resize"+(" proportionally (Shift)" if len(name)==2 else ""));self.scene_model.addItem(handle);self._transform_items.append(handle)
+            handle=QGraphicsRectItem(-5,-5,10,10);handle.setPos(position);handle.setData(10,"resize:"+name);handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#ffc56e")));handle.setCursor(cursors[name]);handle.setToolTip("Resize"+(" proportionally (Shift)" if len(name)==2 else ""));self.scene_model.addItem(handle);self._transform_items.append(handle)
         offset=28/max(abs(self.transform().m11()),1e-9);top=QPointF(rect.center().x(),rect.top());rotation=QPointF(top.x(),top.y()-offset);line=self.scene_model.addLine(top.x(),top.y(),rotation.x(),rotation.y(),pen);line.setZValue(195);self._transform_items.append(line);handle=QGraphicsEllipseItem(-6,-6,12,12);handle.setPos(rotation);handle.setData(10,"rotate");handle.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIgnoresTransformations);handle.setZValue(210);handle.setPen(QPen(QColor("#263238"),1));handle.setBrush(QBrush(QColor("#80cbc4")));handle.setCursor(Qt.CursorShape.CrossCursor);handle.setToolTip("Rotate · hold Shift for 45° increments");self.scene_model.addItem(handle);self._transform_items.append(handle)
     def _begin_visual_transform(self,kind,point):
         ids=self.selection_service.selected_ids;originals={value:tuple(self.project.semantic_world.get(value).footprint) for value in ids};rect=self._selected_bounds();pivot=rect.center();start_angle=degrees(atan2(point.y()-pivot.y(),point.x()-pivot.x()));self._transform={"kind":kind,"axis":None,"start":point,"bounds":rect,"pivot":pivot,"start_angle":start_angle,"originals":originals,"preview":originals};self._clear_transform_handles();self.interaction_status.emit("Rotate" if kind=="rotate" else "Resize"+kind.split(":",1)[1].upper())

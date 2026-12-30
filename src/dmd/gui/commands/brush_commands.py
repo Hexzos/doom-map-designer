@@ -10,7 +10,7 @@ from dmd.project.physical_operations import PhysicalOperationsService
 from dmd.project.physical_authoring import AuthoringStatus,BrushAuthoringProposal,BrushAuthoringService,PhysicalCSGService,TECHNICAL_KEY
 from dmd.core.decomposition import decompose_to_convex
 from dmd.core.footprint import Footprint2D,Point2D
-from dmd.core.geometry import Brush,Plane,create_convex_prism_brush
+from dmd.core.geometry import Brush,profile_prism as _profile_prism
 from dmd.project.editable_geometry import EditableGeometryService
 from dmd.project.model import PhysicalObject,SemanticObject
 
@@ -27,6 +27,8 @@ class AssignSemanticToPhysicalCommand(_BrushCommand):
         if kind not in self.VALID:raise ValueError("UNSUPPORTED_SEMANTIC_TYPE")
         objects=[obj for obj in project.physical_world.objects if obj.id in ids]
         if not objects or len(objects)!=len(ids):raise ValueError("PHYSICAL_SELECTION_EMPTY")
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before changing its grouping or owner.")
         super().__init__(project,f"Assign {kind.title()} Semantic",on_change);self.old_semantic=deepcopy(project.semantic_world.objects);self.old_physical=deepcopy(project.physical_world.objects);self.kind=kind;self.ids=ids;self.new_semantic=None;self.new_physical=None
     @staticmethod
     def _footprint(obj):
@@ -72,6 +74,19 @@ def _assert_opening_wall_safe(project,obj,brush_id):
     if (role.startswith("WALL_") or role=="WALL") and obj.id in PhysicalOperationsService().protected_owner_ids(project):raise ValueError("PHYSICAL_OPENING_WALL_PROTECTED")
 
 
+def spatial_brush_transform_command(project,ids,operation,values,on_change=None,gesture_id=None):
+    """One validated plan for 3D Brush preview and commit; constructors do not mutate."""
+    ids=tuple(dict.fromkeys(ids));values=tuple(values)
+    if operation=="ROTATE":
+        active=[index for index,value in enumerate(values) if abs(value)>1e-9]
+        if len(active)>1:raise ValueError("PHYSICAL_ROTATION_REQUIRES_ONE_AXIS")
+        axis=active[0] if active else 2;values=(values[axis],"XYZ"[axis])
+    owners={obj.id for obj in project.physical_world.objects}
+    if ids and all(value in owners for value in ids):return TransformPhysicalGroupsCommand(project,ids,operation,values,on_change)
+    if any(value in owners for value in ids):raise ValueError("PHYSICAL_MIXED_GROUP_COMPONENT_SELECTION")
+    return TransformPhysicalBrushesCommand(project,ids,operation,values,on_change,gesture_id)
+
+
 class TransformPhysicalBrushesCommand(_BrushCommand):
     COMMAND_ID=0x1440
     def __init__(self,project,brush_ids,operation,values,on_change=None,gesture_id=None):
@@ -115,6 +130,8 @@ class TransformPhysicalGroupsCommand(_BrushCommand):
             for pair in pairs:
                 if pair&selected and not pair<=selected:selected.update(pair);changed=True
         ids=tuple(obj.id for obj in project.physical_world.objects if obj.id in selected);objects=[known[value] for value in ids]
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before changing this group.")
         if any(obj.properties.get("physical_locked") for obj in objects):raise ValueError("PHYSICAL_GROUP_LOCKED")
         service=PlaneSolidService();reports=[service.analyze(brush) for obj in objects for brush in obj.brushes]
         if any(report.metrics is None for report in reports):raise ValueError("PHYSICAL_GROUP_INVALID")
@@ -128,12 +145,27 @@ class TransformPhysicalGroupsCommand(_BrushCommand):
                 else:raise ValueError(operation)
                 values_out.append(candidate)
             new[obj.id]=tuple(values_out)
+        self.moved_openings=[]
+        if operation=="MOVE":
+            owners={o.semantic_object_id for o in objects if o.semantic_object_id}
+            for i,opening in enumerate(project.physical_world.openings):
+                ends={opening.get("source_semantic_id"),opening.get("target_semantic_id")}
+                if not ends.intersection(owners):continue
+                if not ends<=owners:
+                    raise ValueError("Select the entire connected layout before moving it.")
+                old=opening["bounds"]
+                moved=[v+values[j%3] for j,v in enumerate(old)]
+                self.moved_openings.append((i,deepcopy(old),moved))
         super().__init__(project,f"{operation.title()} {len(ids)} Physical Group(s)",on_change);self.requested_ids=requested;self.ids=ids;self.auto_included_ids=tuple(value for value in ids if value not in requested);self.operation=operation;self.values=tuple(values);self.old={obj.id:(deepcopy(obj.brushes),deepcopy(obj.properties)) for obj in objects};self.new=new;self.pivot=pivot
     def redo(self):
         service=PhysicalEditingService()
+        for i,_,bounds in self.moved_openings:
+            self.project.physical_world.openings[i]["bounds"]=list(bounds)
         for object_id,brushes in self.new.items():obj=next(item for item in self.project.physical_world.objects if item.id==object_id);obj.brushes=deepcopy(brushes);obj.properties=service.mark_group_transformed(obj,self.operation)
         self.changed()
     def undo(self):
+        for i,bounds,_ in self.moved_openings:
+            self.project.physical_world.openings[i]["bounds"]=deepcopy(bounds)
         for object_id,(brushes,props) in self.old.items():obj=next(item for item in self.project.physical_world.objects if item.id==object_id);obj.brushes=deepcopy(brushes);obj.properties=deepcopy(props)
         self.changed()
 
@@ -220,7 +252,7 @@ class CreateBrushCommand(_BrushCommand):
 class CreateAuthoredPathBrushCommand(_BrushCommand):
     """Commit one closed authored path and its safe physical extrusion atomically."""
     EXTENSION="org.doom-map-designer.brush-authored-paths-v1"
-    def __init__(self,project,record,height=128,material="_emptyname",on_change=None):
+    def __init__(self,project,record,height=128,material="_emptyname",on_change=None,*,hollow_thickness=None):
         record=deepcopy(record);points=tuple(tuple(map(float,point)) for point in record.get("points",()))
         if not record.get("closed") or len(points)<3:raise ValueError("AUTHORED_PATH_MUST_BE_CLOSED")
         plane=record.get("working_plane");height=float(height)
@@ -229,10 +261,25 @@ class CreateAuthoredPathBrushCommand(_BrushCommand):
         elif plane=="XZ":profile=[(x,z) for x,_y,z in points];base=sum(p[1] for p in points)/len(points);axis="Y"
         elif plane=="YZ":profile=[(y,z) for _x,y,z in points];base=sum(p[0] for p in points)/len(points);axis="X"
         else:raise ValueError("AUTHORED_PATH_WORKING_PLANE_INVALID")
-        footprint=Footprint2D(points=[Point2D(*point) for point in profile]);brushes=tuple(_profile_prism([(p.x,p.y) for p in part.normalized_vertices()],base,base+height,material,axis) for part in decompose_to_convex(footprint))
+        footprint=Footprint2D(points=[Point2D(*point) for point in profile])
+        if hollow_thickness is not None:
+            from dmd.project.svg_brush_candidate import SvgBrushCandidate, SvgBrushCandidateService
+            t = float(hollow_thickness)
+            if plane != "XY" or not 0 < 2*t < height:
+                raise ValueError("Use XY and a height greater than twice the thickness.")
+            shell = SvgBrushCandidateService().propose(SvgBrushCandidate(
+                "", (tuple(profile),), base_z=base, height=height, construction="HOLLOW",
+                wall_thickness=t, floor_thickness=t, ceiling_thickness=t, material=material))
+            if not shell.can_commit:
+                raise ValueError("Check the contour and reduce thickness. " + shell.diagnostics[0].code)
+            brushes = shell.brushes
+            roles = shell.metadata["brush_roles"]
+        else:
+            brushes=tuple(_profile_prism([(p.x,p.y) for p in part.normalized_vertices()],base,base+height,material,axis) for part in decompose_to_convex(footprint))
+            roles=["EXTRUDED_AUTHORED_PATH"]*len(brushes)
         if not brushes:raise ValueError("EXTRUDE_UNSUPPORTED_COMPLEX_GEOMETRY")
         for brush in brushes:PlaneSolidService()._validated(brush)
-        proposal=BrushAuthoringProposal("EXTRUDE_AUTHORED_PATH",AuthoringStatus.ACCEPTED,brushes,(record["id"],),metadata={"source_authored_path_id":record["id"],"working_plane":plane,"extrusion_axis":axis,"extrusion_amount":height,"brush_roles":["EXTRUDED_AUTHORED_PATH"]*len(brushes)})
+        proposal=BrushAuthoringProposal("EXTRUDE_AUTHORED_PATH",AuthoringStatus.ACCEPTED,brushes,(record["id"],),metadata={"source_authored_path_id":record["id"],"working_plane":plane,"extrusion_axis":axis,"extrusion_amount":height,"brush_roles":roles, **({"construction":"HOLLOW","thickness":t} if hollow_thickness is not None else {})})
         self.record=record;self.created=BrushAuthoringService().physical_object(proposal,record.get("name","Authored Shape")+" Brush",provenance="MANUAL_PHYSICAL");self.index=len(project.physical_world.objects);super().__init__(project,"Create Shape and Brush",on_change)
     def redo(self):
         items=self.project.extensions.setdefault(self.EXTENSION,{"version":1,"items":[]}).setdefault("items",[])
@@ -262,15 +309,6 @@ class ExtrudeSemanticProfileCommand(_BrushCommand):
         self.changed()
     def undo(self):self.project.physical_world.objects[:]=[item for item in self.project.physical_world.objects if item.id!=self.created.id];self.changed()
 
-def _profile_prism(points,minimum,maximum,material,axis):
-    brush=create_convex_prism_brush(points,minimum,maximum,material)
-    if axis=="Z":return brush
-    planes=[]
-    for plane in brush.planes:
-        if axis=="X":planes.append(Plane(plane.c,plane.a,plane.b,plane.d))
-        else:planes.append(Plane(plane.a,plane.c,plane.b,plane.d))
-    return Brush(planes,brush.material,list(brush.surfaces))
-
 class PhysicalProposalCommand(_BrushCommand):
     """One undo transaction for CSG, split, clip, shell, or face extrusion."""
     def __init__(self,project,source_brush_ids,proposal,on_change=None):
@@ -280,6 +318,8 @@ class PhysicalProposalCommand(_BrushCommand):
             obj,_=service.find(project,brush_id)
             if obj not in objects:objects.append(obj)
         if not objects:raise ValueError("PHYSICAL_SELECTION_EMPTY")
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before changing this group.")
         self.old=deepcopy(project.physical_world.objects);self.source_ids=tuple(obj.id for obj in objects);self.proposal=proposal;self.created=BrushAuthoringService().physical_object(proposal,f"{proposal.operation.title()} Result",provenance="CSG_DERIVED" if proposal.operation!="EXTRUDE_FACE" else "EXTRUDED_FACE");self.index=min(project.physical_world.objects.index(obj) for obj in objects);super().__init__(project,proposal.operation.replace("_"," ").title(),on_change)
     def redo(self):self.project.physical_world.objects[:]=[obj for obj in self.project.physical_world.objects if obj.id not in self.source_ids];self.project.physical_world.objects.insert(min(self.index,len(self.project.physical_world.objects)),deepcopy(self.created));self.changed()
     def undo(self):self.project.physical_world.objects=deepcopy(self.old);self.changed()
@@ -383,12 +423,19 @@ class MoveVisportalTechnicalCommand(_BrushCommand):
         entity=find_technical(project,entity_id);new=tuple(float(value) for value in origin)
         if entity.get("kind")!="VISPORTAL" or len(new)!=3 or not all(isfinite(value) for value in new):raise ValueError("VISPORTAL_INVALID_PLANE")
         owned=set(entity.get("owned_physical_ids",()));objects=tuple(obj for obj in project.physical_world.objects if obj.id in owned and obj.properties.get("technical_owner_id")==entity_id)
-        if {obj.id for obj in objects}!=owned:raise ValueError("VISPORTAL_INVALID_OWNER")
+        if not owned or {obj.id for obj in objects}!=owned:raise ValueError("VISPORTAL_INVALID_OWNER")
         super().__init__(project,"Move Visportal",on_change);self.entity_id=entity_id;self.old_entity=deepcopy(entity);self.new_entity=deepcopy(entity);delta=tuple(new[i]-entity["origin"][i] for i in range(3));self.new_entity["origin"]=list(new);self.new_entity["bounds"]=[value+delta[index%3] for index,value in enumerate(entity["bounds"])];self.old_objects=tuple(deepcopy(obj) for obj in objects);self.new_objects=tuple(deepcopy(obj) for obj in objects)
         for obj in self.new_objects:obj.brushes=tuple(PlaneSolidService().translated(brush,*delta) for brush in obj.brushes)
+        from dmd.project.physical_authoring import PortalSealValidator,VisportalValidator
+        bounds=tuple(self.new_entity["bounds"]);seal=PortalSealValidator().validate(project,bounds)
+        diagnostics=seal.diagnostics+VisportalValidator()._portal_conflicts(project,bounds,8,entity_id)
+        errors=[item.code for item in diagnostics if item.severity=="ERROR"]
+        if errors:raise ValueError("; ".join(errors))
+        self.diagnostics=diagnostics
+        for obj in self.new_objects:obj.properties["portal_seal"]={"LEFT":seal.left,"RIGHT":seal.right,"TOP":seal.top,"BOTTOM":seal.bottom,"overall":seal.overall}
     def _apply(self,entity_value,objects):
         from dmd.project.technical_authoring import find_technical
-        find_technical(self.project,self.entity_id).clear();find_technical(self.project,self.entity_id).update(deepcopy(entity_value))
+        entity=find_technical(self.project,self.entity_id);entity.clear();entity.update(deepcopy(entity_value))
         by_id={obj.id:obj for obj in objects}
         for index,obj in enumerate(self.project.physical_world.objects):
             if obj.id in by_id:self.project.physical_world.objects[index]=deepcopy(by_id[obj.id])
@@ -477,6 +524,8 @@ class DeletePhysicalGroupsCommand(_BrushCommand):
     def __init__(self,project,physical_ids,on_change=None):
         ids=tuple(dict.fromkeys(physical_ids));objects=[next((obj for obj in project.physical_world.objects if obj.id==value),None) for value in ids]
         if not ids or any(obj is None for obj in objects):raise ValueError("PHYSICAL_GROUP_SELECTION_INVALID")
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before deleting this group.")
         super().__init__(project,f"Delete {len(ids)} Physical Group(s)",on_change);self.ids=ids;self.old=[(project.physical_world.objects.index(obj),deepcopy(obj)) for obj in objects]
     def redo(self):self.project.physical_world.objects[:]=[obj for obj in self.project.physical_world.objects if obj.id not in self.ids];self.changed()
     def undo(self):
@@ -489,6 +538,8 @@ class UngroupPhysicalBrushesCommand(_BrushCommand):
         ids=tuple(dict.fromkeys(physical_ids));objects=[next((obj for obj in project.physical_world.objects if obj.id==value),None) for value in ids]
         if not ids or any(obj is None for obj in objects):raise ValueError("PHYSICAL_GROUP_SELECTION_INVALID")
         if any(len(obj.brushes)<2 for obj in objects):raise ValueError("PHYSICAL_GROUP_ALREADY_UNGROUPED")
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before changing its grouping or owner.")
         super().__init__(project,f"Ungroup {len(ids)} Physical Group(s)",on_change);self.ids=ids;self.old_objects=[(project.physical_world.objects.index(obj),deepcopy(obj)) for obj in objects];self.old_semantic={obj.id:deepcopy(obj.generated_object_ids) for obj in project.semantic_world.objects};self.old_imports={item.id:deepcopy(item.generated_object_ids) for item in project.imports};self.children=[];self.brush_ids=[]
         for _,obj in self.old_objects:
             brush_ids=PhysicalEditingService().brush_ids(obj);roles=list(obj.properties.get("brush_roles",()))
@@ -521,6 +572,8 @@ class GroupPhysicalObjectsCommand(_BrushCommand):
     def __init__(self,project,physical_ids,on_change=None):
         ids=tuple(dict.fromkeys(physical_ids));objects=[next((obj for obj in project.physical_world.objects if obj.id==value),None) for value in ids]
         if len(ids)<2 or any(obj is None for obj in objects):raise ValueError("GROUP_REQUIRES_INDEPENDENT_OBJECTS")
+        if any(o.properties.get("room_pair_edit") for o in objects):
+            raise ValueError("Undo the room edit before changing its grouping or owner.")
         super().__init__(project,"Group Physical Selection",on_change);self.old=deepcopy(project.physical_world.objects);self.ids=ids;self.index=min(project.physical_world.objects.index(obj) for obj in objects);group_id=new_id("physical");brushes=tuple(deepcopy(brush) for obj in objects for brush in obj.brushes);roles=tuple(role for obj in objects for role in obj.properties.get("brush_roles",["BRUSH"]*len(obj.brushes)));self.group=deepcopy(objects[0]);self.group.id=group_id;self.group.name="Physical Group";self.group.brushes=brushes;self.group.semantic_object_id=None;self.group.import_session_id=None;self.group.properties={"provenance":"MANUAL_PHYSICAL","physical_group_state":"MANUAL_GROUP","grouped_from":list(ids),"brush_ids":[f"brush:{group_id}:{i}" for i in range(len(brushes))],"brush_roles":list(roles),"internal_edit_locked":False}
     def redo(self):self.project.physical_world.objects[:]=[obj for obj in self.project.physical_world.objects if obj.id not in self.ids];self.project.physical_world.objects.insert(min(self.index,len(self.project.physical_world.objects)),deepcopy(self.group));self.changed()
     def undo(self):self.project.physical_world.objects[:]=deepcopy(self.old);self.changed()

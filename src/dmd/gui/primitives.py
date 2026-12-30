@@ -17,7 +17,7 @@ class PrimitiveShape(str, Enum):
 
 
 PRIMITIVE_LABELS = {
-    PrimitiveShape.RECTANGLE: "Rectangle",
+    PrimitiveShape.RECTANGLE: "Box",
     PrimitiveShape.TRIANGLE: "Triangle",
     PrimitiveShape.DIAMOND: "Diamond",
     PrimitiveShape.L_SHAPE: "L Shape",

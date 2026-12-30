@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doom-map-designer"
-version = "0.2.5"
+version = "0.3.0"
 description = "A vector-driven architectural blockout and Doom 3 map generation tool for id Tech 4."
 readme = "README.md"
 license = "MIT"
@@ -56,11 +56,8 @@ dev = [
 ]
 
 
-[project.urls]
-Homepage = "https://github.com/Hexzos/doom-map-designer"
-Repository = "https://github.com/Hexzos/doom-map-designer"
-Issues = "https://github.com/Hexzos/doom-map-designer/issues"
-
+[tool.setuptools.package-data]
+dmd = ["game_profiles/doom3/*.json"]
 
 [tool.setuptools]
 package-dir = { "" = "src" }

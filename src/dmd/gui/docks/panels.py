@@ -33,6 +33,10 @@ class ProjectPanel(QWidget):
             sessions=[value for value in project.imports if value.source_id==source.id];state=sessions[0].state.value if sessions else "SOURCE";marker="🔒" if state=="COMMITTED" else "?" if state=="IMPORTED" else "●"
             item=QTreeWidgetItem(sources,[f"{marker} {source.filename or source.path} [{state}]"]);item.setData(0,Qt.ItemDataRole.UserRole,source.id)
             for session in sessions:child=QTreeWidgetItem(item,[f"Import [{session.state.value}]"]);child.setToolTip(0,session.id)
+        meshes=QTreeWidgetItem(self.tree,["Imported Meshes"])
+        for mesh in sorted(project.imported_meshes,key=lambda value:value.name):
+            source=next((value for value in project.sources if value.id==mesh.source_id),None);missing=" · Missing Source" if source and not source.is_available(project.document_path) else "";state="Visible" if mesh.visible else "Hidden"
+            item=QTreeWidgetItem(meshes,[f"{mesh.name} · {state}{missing}"]);item.setData(0,Qt.ItemDataRole.UserRole,mesh.id);item.setToolTip(0,f"IMPORTED_SOURCE_GEOMETRY · {len(mesh.mesh.vertices)} vertices · {len(mesh.mesh.faces)} faces")
         locations=QTreeWidgetItem(self.tree,["Locations"])
         for zone in LocationService().all(project):
             item=QTreeWidgetItem(locations,[zone.display_name]);item.setToolTip(0,f"{zone.internal_name} · {len(zone.member_object_ids)} object(s)")
@@ -60,6 +64,9 @@ class ProjectPanel(QWidget):
             parent=manual_root if physical_provenance(physical).value=="MANUAL_PHYSICAL" else physical_root;group=QTreeWidgetItem(parent,[f"{display_name} · {len(physical.brushes)} Brush(es)"]);group.setData(0,Qt.ItemDataRole.UserRole,physical.id);group.setToolTip(0,f"{physical_provenance(physical).value} · {physical.id}")
             for index,brush_id in enumerate(editing.brush_ids(physical)):
                 child=QTreeWidgetItem(group,[f"Brush {index+1}"]);child.setData(0,Qt.ItemDataRole.UserRole,brush_id);child.setToolTip(0,brush_id)
+        openings_root=QTreeWidgetItem(self.tree,["Structural Openings"])
+        for opening in project.physical_world.openings:
+            item=QTreeWidgetItem(openings_root,[f"{opening.get('source','?')} ↔ {opening.get('target','?')} · {opening.get('type','OPENING')}"]);item.setData(0,Qt.ItemDataRole.UserRole,opening.get("id"));item.setToolTip(0,f"Resolved structural opening · {opening.get('bounds','bounds unavailable')}")
         technical=QTreeWidgetItem(self.tree,["Technical"]);branches={kind:QTreeWidgetItem(technical,[label]) for kind,label in (("PLAYER_SPAWN","Player Spawns"),("LIGHT","Lights"),("VISPORTAL","Visportals"))}
         for entity in project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",()):item=QTreeWidgetItem(branches.get(entity.get("kind"),technical),[f"{entity.get('name')} · {entity.get('light_type',entity.get('kind'))}"]);item.setData(0,Qt.ItemDataRole.UserRole,entity.get("id"));item.setToolTip(0,str(entity))
         self.tree.expandToDepth(2);self.tree.blockSignals(False);self._selection_changed(selected)
@@ -74,7 +81,7 @@ class ProjectPanel(QWidget):
             stack.extend(item.child(index) for index in range(item.childCount()))
         return None
     def _tree_changed(self):
-        ids=[item.data(0,Qt.ItemDataRole.UserRole) for item in self.tree.selectedItems() if item.data(0,Qt.ItemDataRole.UserRole)];semantic={obj.id for obj in self.project.semantic_world.objects} if self.project else set();physical={obj.id for obj in self.project.physical_world.objects} if self.project else set();brushes={ref.id for ref in PhysicalEditingService().refs(self.project)} if self.project else set();technical={item.get("id") for item in self.project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",())} if self.project else set();decks={item.id for item in self.project.decks} if self.project else set();allowed=semantic|physical|brushes|technical|decks;self.selection.set_selection(value for value in ids if value in allowed)
+        ids=[item.data(0,Qt.ItemDataRole.UserRole) for item in self.tree.selectedItems() if item.data(0,Qt.ItemDataRole.UserRole)];semantic={obj.id for obj in self.project.semantic_world.objects} if self.project else set();physical={obj.id for obj in self.project.physical_world.objects} if self.project else set();brushes={ref.id for ref in PhysicalEditingService().refs(self.project)} if self.project else set();technical={item.get("id") for item in self.project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",())} if self.project else set();openings={item.get("id") for item in self.project.physical_world.openings} if self.project else set();meshes={item.id for item in self.project.imported_meshes} if self.project else set();decks={item.id for item in self.project.decks} if self.project else set();allowed=semantic|physical|brushes|technical|openings|meshes|decks;self.selection.set_selection(value for value in ids if value in allowed)
     def _selection_changed(self,ids):
         self.tree.blockSignals(True);self.tree.clearSelection()
         for object_id in ids:
@@ -102,6 +109,9 @@ class InspectorPanel(QWidget):
     def refresh(self,ids=None):
         ids=tuple(ids if ids is not None else self.selection.selected_ids);self.objects=[];self.object=None;self.technical_target=None;self.physical_targets=();self._show_physical(False)
         if self.project is None or not ids:self.title.setText("No Selection");self._enabled(False);return
+        mesh=next((item for item in self.project.imported_meshes if item.id in ids),None)
+        if mesh:
+            source=next((item for item in self.project.sources if item.id==mesh.source_id),None);self.title.setText("IMPORTED MESH · "+mesh.name);self.name.setText(mesh.name);self.source.setText("OBJ · SOURCE ONLY");self.source_id.setText(source.path if source else mesh.source_id);self.geometry_origin.setText("IMPORTED_SOURCE_GEOMETRY");self.source_state.setText("AVAILABLE" if source and source.is_available(self.project.document_path) else "MISSING SOURCE");self.confidence.setText(f"{len(mesh.mesh.vertices)} vertices · {len(mesh.mesh.faces)} faces");self.persistent_id.setText(mesh.id);self.x.setValue(mesh.transform.position[0]);self.y.setValue(mesh.transform.position[1]);self.base_z.setValue(mesh.transform.position[2]);self.rotation.setValue(mesh.transform.rotation[2]);self.scale_x.setValue(mesh.transform.scale[0]);self.scale_y.setValue(mesh.transform.scale[1]);self.status.setText("Source/reference only · excluded from MAP");self.warnings.setText("; ".join(mesh.metadata.get("warnings",())) or "None");self._enabled(False);return
         technical=next((item for item in self.project.physical_world.extensions.get("org.doom-map-designer.technical-entities-v1",()) if item.get("id") in ids),None)
         if technical:
             self.technical_target=technical["id"];origin=technical.get("origin",(0,0,0));kind=technical.get("kind");title="PLAYER SPAWN" if kind=="PLAYER_SPAWN" else "VISPORTAL" if kind=="VISPORTAL" else f"{technical.get('light_type','Technical').title()} LIGHT";self.title.setText(title);self.name.setText(technical.get("name",""));self.technical_classname.setText(technical.get("classname","—"));self.technical_yaw.setValue(float(technical.get("angle",0)));radius=technical.get("light_radius",(1,1,1));self.light_radius_x.setValue(radius[0]);self.light_radius_y.setValue(radius[1]);self.light_radius_z.setValue(radius[2]);special={key:technical[key] for key in ("reference_bounds","bounds","light_target","light_right","light_up","light_start","light_end","texture","_color") if key in technical};self.technical_properties.setText(str(special) or "—");self.source.setText("TECHNICAL");self.source_id.setText("Brushes / Technical");self.geometry_origin.setText("USER TRANSFORM" if technical.get("placement_source") else "MANUAL");self.confidence.setText("Engine spawnargs");self.source_state.setText("LOCKED" if technical.get("locked") else "EDITABLE");self.persistent_id.setText(technical["id"]);self.status.setText("YES");self.warnings.setText("None");self.x.setValue(origin[0]);self.y.setValue(origin[1]);self.base_z.setValue(origin[2]);self._enabled(False);editable=not technical.get("locked");self.x.setEnabled(editable);self.y.setEnabled(editable);self.base_z.setEnabled(editable);self.technical_yaw.setEnabled(editable and (kind=="PLAYER_SPAWN" or technical.get("light_type")=="PROJECTED"));point=kind=="LIGHT" and technical.get("light_type")=="POINT"
@@ -208,7 +218,10 @@ class InspectorPanel(QWidget):
     def apply_transform(self,operation):
         if self.technical_target and operation=="position":
             from dmd.project.technical_authoring import find_technical
-            entity=find_technical(self.project,self.technical_target);target=(self.x.value(),self.y.value(),self.base_z.value());self.document.push(MoveVisportalTechnicalCommand(self.project,self.technical_target,target,self._changed) if entity.get("kind")=="VISPORTAL" else TransformTechnicalEntityCommand(self.project,self.technical_target,target,self._changed));return
+            entity=find_technical(self.project,self.technical_target);target=(self.x.value(),self.y.value(),self.base_z.value())
+            try:self.document.push(MoveVisportalTechnicalCommand(self.project,self.technical_target,target,self._changed) if entity.get("kind")=="VISPORTAL" else TransformTechnicalEntityCommand(self.project,self.technical_target,target,self._changed))
+            except ValueError as error:self.source.setText(f"Move blocked: {error}")
+            return
         if self.object is None:return
         obj=self.object;callback=self._changed
         if operation=="position":command=PositionVectorObjectCommand(self.project,obj.id,self.x.value(),self.y.value(),callback)
@@ -238,6 +251,9 @@ class ImportReviewPanel(QWidget):
         service=AuthoringReadinessService();results=[service.evaluate(project,obj) for obj in project.semantic_world.objects];ready=sum(result.ready for result in results);blocked=len(results)-ready;self.summary.setText(f"{len(results)} objects · {ready} ready · {blocked} blocked")
         for obj,result in zip(project.semantic_world.objects,results):
             source=obj.source_object_id or "DMD";confidence=str(obj.properties.get("confidence","USER"));connections=[r for r in project.semantic_world.relationships if r.get("contract")=="SVG_AUTHORING_V2" and obj.id in {r.get("source_id"),r.get("target_id")}];connection_text="; ".join(f"Connection {r.get('relationship')}"+(f" ({r.get('gap_mm'):g} mm)" if r.get("gap_mm") is not None else "") for r in connections);message="; ".join(filter(None,("; ".join(item.message for item in result.diagnostics),connection_text))) or "Ready for Assembly";item=QTreeWidgetItem(self.tree,[result.status.value,source,obj.kind,confidence,obj.deck_id,obj.construction,f"{obj.height:g}",f"{obj.thickness:g}",f"{obj.base_z:g}",message]);item.setData(0,Qt.ItemDataRole.UserRole,obj.id)
+        for mesh in project.imported_meshes:
+            source=next((value for value in project.sources if value.id==mesh.source_id),None);available=bool(source and source.is_available(project.document_path));message=f"{len(mesh.mesh.vertices)} vertices · {len(mesh.mesh.faces)} faces · {mesh.axis_conversion} · scale {mesh.scale_factor:g}"+("" if available else " · Missing Source; embedded mesh retained");item=QTreeWidgetItem(self.tree,["SOURCE ONLY" if available else "MISSING SOURCE",source.filename if source else mesh.source_id,"IMPORTED_MESH","OBJ","—","—","—","—",f"{mesh.transform.position[2]:g}",message]);item.setData(0,Qt.ItemDataRole.UserRole,mesh.id)
+        self.summary.setText(f"{len(results)} authored · {len(project.imported_meshes)} imported mesh(es) · {ready} ready · {blocked} blocked")
     def _activate(self,item,_column):
         object_id=item.data(0,Qt.ItemDataRole.UserRole)
         if object_id:self.selection.select(object_id)

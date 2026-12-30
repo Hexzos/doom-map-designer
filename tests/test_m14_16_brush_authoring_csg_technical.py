@@ -67,6 +67,74 @@ def test_visportal_manual_opening_assist_and_invalid_diagnostics():
     opening={"id":"opening:1","bounds":bounds};assert service.create(bounds,8,opening).metadata["opening_id"]=="opening:1"
     invalid=service.create((0,0,0,0,64,64),8);assert invalid.status is AuthoringStatus.REJECTED and {item.code for item in invalid.diagnostics}>={"VISPORTAL_ZERO_AREA"}
 
+def test_visportal_structural_fit_minimal_overlap_and_four_edge_seal():
+    from dmd.project import PortalSealValidator,SemanticObject
+    value=project();value.semantic_world.objects.extend((SemanticObject("room","Room","ROOM",None),SemanticObject("corridor","Corridor","CORRIDOR",None)))
+    # Opening lies on X=64. Structural frame covers left/right/top/bottom;
+    # technical/decorative geometry is deliberately not needed for the seal.
+    boxes=((60,0,0,68,30,100),(60,70,0,68,100,100),(60,30,0,68,70,20),(60,30,80,68,70,100))
+    for index,bounds in enumerate(boxes):add_manual(value,bounds,f"frame:{index}")
+    opening={"id":"opening:fit","source_semantic_id":"room","target_semantic_id":"corridor","bounds":[60,30,20,68,70,80],"contact_axis":"x"}
+    proposal=VisportalValidator().fit_opening(value,opening,16);assert proposal.can_commit and proposal.metadata["structural_overlap"]==2
+    assert proposal.metadata["base_bounds"]==opening["bounds"] and proposal.metadata["fitted_bounds"]==[63.5,28,18,64.5,72,82]
+    assert proposal.metadata["seal"]=={"LEFT":"SEALED","RIGHT":"SEALED","TOP":"SEALED","BOTTOM":"SEALED","overall":"VALID"}
+    assert PortalSealValidator().validate(value,proposal.metadata["fitted_bounds"],0,16).valid
+    assert proposal.metadata["portal_face"]==4
+
+def test_visportal_seal_requires_gap_free_edge_coverage_and_supports_any_plane():
+    from dmd.project import PortalSealValidator
+    value=project()
+    # The left band has two separated supports. Any-overlap validation would
+    # incorrectly accept it, but the middle of the perimeter is open.
+    for index,bounds in enumerate(((60,28,18,68,32,36),(60,28,64,68,32,82),(60,68,18,68,72,82),(60,28,18,68,72,22),(60,28,78,68,72,82))):add_manual(value,bounds,f"partial:{index}")
+    report=PortalSealValidator().validate(value,(63.5,28,18,64.5,72,82),0,16)
+    assert report.left=="UNSEALED" and report.right==report.top==report.bottom=="SEALED" and report.overall=="UNSEALED"
+
+    horizontal=project()
+    for index,bounds in enumerate(((0,0,60,30,100,68),(70,0,60,100,100,68),(30,0,60,70,30,68),(30,70,60,70,100,68))):add_manual(horizontal,bounds,f"horizontal:{index}")
+    opening={"id":"opening:horizontal","bounds":[30,30,60,70,70,68],"contact_axis":"z"}
+    proposal=VisportalValidator().fit_opening(horizontal,opening,16,advanced=True)
+    assert proposal.can_commit and proposal.metadata["thin_axis"]==2
+    assert proposal.metadata["fitted_bounds"]==[28,28,63.5,72,72,64.5]
+    assert proposal.metadata["seal"]["overall"]=="VALID" and proposal.metadata["portal_face"]==0
+
+def test_visportal_unsealed_intersection_nearby_and_semantic_modes():
+    from dmd.project import SemanticObject
+    value=project();value.semantic_world.objects.extend((SemanticObject("a","A","ROOM",None),SemanticObject("b","B","ROOM",None)))
+    opening={"id":"opening:advanced","source_semantic_id":"a","target_semantic_id":"b","bounds":[60,30,20,68,70,80],"contact_axis":"x"}
+    preset=VisportalValidator().fit_opening(value,opening,16);assert not preset.can_commit and "VISPORTAL_PRESET_REQUIRES_ROOM_CORRIDOR" in {item.code for item in preset.diagnostics}
+    advanced=VisportalValidator().fit_opening(value,opening,16,advanced=True);assert not advanced.can_commit and {item.code for item in advanced.diagnostics}>={"VISPORTAL_LEFT_UNSEALED","VISPORTAL_RIGHT_UNSEALED","VISPORTAL_TOP_UNSEALED","VISPORTAL_BOTTOM_UNSEALED"}
+    value.physical_world.extensions.setdefault("org.doom-map-designer.technical-entities-v1",[]).append({"kind":"VISPORTAL","name":"existing","bounds":[63.5,28,18,64.5,72,82]})
+    diagnostics=VisportalValidator().validate((63.5,28,18,64.5,72,82),16,opening,value,True);assert "VISPORTAL_INTERSECTS_EXISTING" in {item.code for item in diagnostics}
+    nearby=VisportalValidator().validate((63.5,84,18,64.5,128,82),16,opening,value,True)
+    assert "VISPORTAL_NEARBY_REDUNDANT" in {item.code for item in nearby}
+
+def test_visportal_technical_and_decorative_brushes_cannot_fake_structural_seal():
+    from dmd.project import PortalSealValidator
+    value=project();bounds=(63.5,28,18,64.5,72,82)
+    for index,box in enumerate(((60,0,0,68,30,100),(60,70,0,68,100,100),(60,30,0,68,70,20),(60,30,80,68,70,100))):
+        add_manual(value,box,f"fake:{index}")
+        value.physical_world.objects[-1].properties["decorative"]=True
+    report=PortalSealValidator().validate(value,bounds,0,16)
+    assert report.overall=="UNSEALED" and {report.left,report.right,report.top,report.bottom}=={"UNSEALED"}
+
+def test_advanced_visportal_accepts_sealed_room_room_corridor_corridor_and_brush_contexts():
+    from dmd.project import SemanticObject
+    for kinds in (("ROOM","ROOM"),("CORRIDOR","CORRIDOR"),(None,None)):
+        value=project()
+        if kinds[0]:value.semantic_world.objects.extend((SemanticObject("a","A",kinds[0],None),SemanticObject("b","B",kinds[1],None)))
+        for index,bounds in enumerate(((60,0,0,68,30,100),(60,70,0,68,100,100),(60,30,0,68,70,20),(60,30,80,68,70,100))):add_manual(value,bounds,f"advanced:{kinds[0]}:{index}")
+        opening={"id":f"opening:{kinds[0]}","source_semantic_id":"a" if kinds[0] else None,"target_semantic_id":"b" if kinds[1] else None,"bounds":[60,30,20,68,70,80],"contact_axis":"x"}
+        proposal=VisportalValidator().fit_opening(value,opening,16,advanced=True);assert proposal.can_commit and proposal.metadata["seal"]["overall"]=="VALID"
+
+def test_fitted_visportal_exports_one_portal_surface_and_round_trips(tmp_path):
+    from dmd.persistence.dmd_v1 import deserialize_project,serialize_project
+    from dmd.project import SemanticObject
+    value=project();value.semantic_world.objects.extend((SemanticObject("room","Room","ROOM",None,footprint=((0,0),(100,0),(100,100),(0,100)),height=100,thickness=8),SemanticObject("corridor","Corridor","CORRIDOR",None,footprint=((100,30),(180,30),(180,70),(100,70)),height=100,thickness=8)))
+    for index,bounds in enumerate(((60,0,0,68,30,100),(60,70,0,68,100,100),(60,30,0,68,70,20),(60,30,80,68,70,100))):add_manual(value,bounds,f"export-frame:{index}")
+    opening={"id":"opening:export","source_semantic_id":"room","target_semantic_id":"corridor","source":"Room","target":"Corridor","bounds":[60,30,20,68,70,80],"contact_axis":"x"};value.physical_world.openings.append(opening);proposal=VisportalValidator().fit_opening(value,opening,16);physical=BrushAuthoringService().physical_object(proposal,"Portal",provenance="TECHNICAL_VISPORTAL");entity=TechnicalEntityService().visportal(value,proposal.metadata["fitted_bounds"],physical.id,source_opening_id=opening["id"]);physical.properties.update({"technical_owner_id":entity["id"],"technical_role":"VISPORTAL_SURFACE","portal_seal":proposal.metadata["seal"]});from dmd.gui.commands import CreateVisportalTechnicalCommand;CreateVisportalTechnicalCommand(value,entity,physical).redo()
+    restored=deserialize_project(serialize_project(value));text=Doom3MapExporter().export_project(restored.as_map_project(),tmp_path/"portal.map",include_player_start=False,include_light=False).read_text();assert text.count("textures/editor/visportal")==1 and text.count("brushDef3")==5
+
 def test_generated_delete_tracks_override_and_blocks_silent_regeneration():
     value,obj=committed_room();physical=value.physical_world.objects[0];physical.properties["internal_edit_locked"]=False;brush_id=physical.properties["brush_ids"][0];source=copy.deepcopy(obj.footprint);command=DeletePhysicalBrushCommand(value,brush_id);command.redo();assert obj.footprint==source and value.physical_world.objects[0].properties["physical_manual_divergence"]
     assert not PhysicalCommitService().propose(value,(obj.id,)).can_commit

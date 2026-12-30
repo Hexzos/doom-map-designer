@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "format": "DMD architectural references, validated by dmd.tools.architectural_references (not JSON Schema)",
+  "required_fields": [
+    "architectural_category",
+    "confidence",
+    "decorative_features",
+    "dmd_mapping",
+    "evidence",
+    "geometry_features",
+    "license_status",
+    "limitations",
+    "provenance",
+    "reference_id",
+    "schema_version",
+    "source",
+    "source_type",
+    "spatial_relationships",
+    "title",
+    "visual_style"
+  ],
+  "claim": {
+    "status": [
+      "OBSERVED",
+      "INFERRED",
+      "UNKNOWN"
+    ],
+    "value": "JSON value; null for UNKNOWN",
+    "evidence": "IDs within the same reference; mandatory unless UNKNOWN",
+    "reason": "required for INFERRED",
+    "dimension": "optional boolean; explicit numerical dimensions only",
+    "units": "doom_units when dimension=true"
+  },
+  "evidence": {
+    "kind": [
+      "SOURCE_VALUE",
+      "VISUAL"
+    ],
+    "pointer": "JSON pointer into original DMD JSON or dataclass output of existing parse_map",
+    "value": "exact comparison for SOURCE_VALUE"
+  },
+  "certification": "geometry_certified must be false; this catalog never certifies geometry",
+  "scope": "No DMDProject persistence or generator integration"
+}

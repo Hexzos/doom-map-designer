@@ -28,7 +28,16 @@ class WorkspaceStack(QWidget):
             if name=="BRUSH":
                 self.brush_view=self._view_combo(self.views["BRUSH"]);self.brush_texture_display=QComboBox();self.brush_texture_display.setObjectName("brushTextureDisplay");self.brush_texture_display.addItems(("Full Textures","No Textures","Selected Textures","Visible Textures"));self.brush_texture_display.setToolTip("Viewport-only texture detail. Material assignments and MAP export are unchanged.");self.brush_texture_display.currentTextChanged.connect(self.views["BRUSH"].set_texture_display_mode);self.brush_primary_mode=QComboBox();self.brush_primary_mode.addItems(("OBJECT","NODE"));self.brush_mode=QComboBox();self.brush_mode.addItems(("GROUP / OBJECT","BRUSH","FACE","EDGE","VERTEX"));self.brush_label_overlay=QComboBox();self.brush_label_overlay.setObjectName("brushLabelOverlay");self.brush_label_overlay.addItems(("Labels Off","Selected Labels","All Labels"));self.brush_label_overlay.setCurrentText("Labels Off");self.brush_label_overlay.currentTextChanged.connect(lambda value:self.views["BRUSH"].set_label_mode({"Labels Off":"OFF","Selected Labels":"SELECTED_ONLY","All Labels":"ALL"}[value]));self.brush_semantic_overlay=QCheckBox("Semantic Overlay");self.brush_semantic_overlay.setObjectName("brushSemanticOverlay");self.brush_semantic_overlay.setChecked(True);self.brush_semantic_overlay.toggled.connect(self.views["BRUSH"].set_semantic_overlay);hide=QPushButton("Hide Selected");hide.setObjectName("brushHideSelected");hide.clicked.connect(lambda:self.brush_view_action_requested.emit("hide_physical"));show=QPushButton("Show All");show.setObjectName("brushShowAll");show.clicked.connect(lambda:self.brush_view_action_requested.emit("show_all_physical"));layout.addWidget(self._viewport_bar("View",self.brush_view,"Textures",self.brush_texture_display,"Selection",self.brush_mode,"Edit",self.brush_primary_mode,"Labels",self.brush_label_overlay,self.brush_semantic_overlay,hide,show));self.brush_mode.currentTextChanged.connect(self.views["BRUSH"].set_edit_mode);self.brush_primary_mode.currentTextChanged.connect(self._brush_primary_changed)
             if name=="3D":
-                self.spatial_view=self._view_combo(self.views["3D"]);layout.addWidget(self._viewport_bar("View",self.spatial_view))
+                self.spatial_view=self._view_combo(self.views["3D"]);self.spatial_view.addItem("Orbital")
+                self.cutaway=QCheckBox("Cutaway")
+                self.cutaway.setChecked(True)
+                self.cutaway.hide()
+                self.cutaway.setToolTip("Reveal interiors on the active deck. Turn off to pick the shell.")
+                self.cutaway.toggled.connect(self.views["3D"].set_cutaway)
+                self.spatial_view.currentTextChanged.connect(lambda text:self.cutaway.setVisible(text=="Orbital"))
+                self.spatial_view.setToolTip("Orbital: middle drag rotates, Shift pans, wheel zooms. Alt + arrows turn 90 degrees. Right click for framing.")
+                self.spatial_visualization=QComboBox();self.spatial_visualization.setObjectName("spatialVisualization");self.spatial_visualization.addItems(("Wireframe","Solid","Textured","Textured + Wire Overlay"));self.spatial_visualization.setCurrentText("Solid");self.spatial_visualization.currentTextChanged.connect(self.views["3D"].set_visualization);self.spatial_selection=QComboBox();self.spatial_selection.setObjectName("spatialSelectionMode");self.spatial_selection.addItems(("Object","Face"));self.spatial_selection.currentTextChanged.connect(self.views["3D"].set_selection_mode);self.spatial_orientation=QComboBox();self.spatial_orientation.setObjectName("spatialTransformOrientation");self.spatial_orientation.addItems(("World","Local"));self.spatial_orientation.currentTextChanged.connect(self.views["3D"].set_transform_orientation);layout.addWidget(self._viewport_bar("View",self.spatial_view,self.cutaway,"Display",self.spatial_visualization,"Selection",self.spatial_selection,"Orientation",self.spatial_orientation))
+            if name=="3D":self.spatial_view.setCurrentText("Perspective")
             layout.addWidget(self.views[name],1);self.stack.addWidget(container)
         layout=QVBoxLayout(self);layout.setContentsMargins(0,0,0,0);layout.addWidget(self.stack)
         self.views["SVG"].set_document(document)
@@ -48,6 +57,9 @@ class WorkspaceStack(QWidget):
         if name not in WORKSPACES:raise ValueError(name)
         self.stack.setCurrentIndex(WORKSPACES.index(name));self.views["SVG"].reset_pick_cycle();self.changed.emit(name)
     def set_project(self,project,regenerate_proposal=True):
+        if project and sum(len(o.brushes) for o in project.physical_world.objects)>=128:
+            from dmd.core.geometry_budget import prepare_geometry
+            prepare_geometry(b for o in project.physical_world.objects for b in o.brushes)
         for name,view in self.views.items():
             if name=="ASSEMBLY":view.set_project(project,regenerate_proposal)
             else:view.set_project(project)

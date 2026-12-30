@@ -44,7 +44,8 @@ def window(app, tmp_path):
 
 
 def _click_scene(view, app, point):
-    position = view.mapFromScene(*point)
+    # World +Y is displayed as scene -Y in the authoritative Top view.
+    position = view.mapFromScene(point[0], -point[1])
     QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, position)
     app.processEvents()
     return position
