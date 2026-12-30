@@ -19,7 +19,13 @@
 - **Architectural tools.** Preview Box Arrays, raised floors, lowered ceilings, wall projections, supports and modular stairs. Edit dimensions, contours, vertices and faces locally.
 - **Modular construction.** Place presets in occupied projects, extend connected rooms from intact walls and branch from compatible straight corridors. Horizontal and vertical connections support multi-level layouts. Compatible networks on one Deck can be reused as prefabs.
 - **Connection editing.** Resize a passage or move a central room between two opposing corridors with [Edit Connection](docs/user-guide/edit-connection.md). Direct 3D changes require groups that can be reconstructed safely. Connectivity alone does not certify player traversal.
-- **3D authoring.** Import OBJ meshes, work with materials and place lights, player starts and Visportals. See the [performance notes](docs/research/performance.md) for the scope of adaptive processing.
+- **3D authoring.** Import OBJ meshes, work with materials and place lights, player starts and Visportals.
+
+### Adaptive performance
+
+- DMD now checks which logical processors it can use and how much RAM is free before preparing brush geometry. Large batches can use up to 16 processes including the main process. Small or memory-constrained batches stay local.
+- Both viewports share cached solid measurements. The cache adapts from 512 to 32,768 entries according to available memory.
+- Connection previews, Accept and Undo/Redo reuse immutable data and copy less project state. See [measurements and limitations](docs/research/performance.md).
 
 ### Running the beta
 

@@ -1,5 +1,20 @@
 # Pausas y coste de edición
 
+## Adaptive geometry processing in Beta 0.3.0
+
+DMD samples available logical CPUs and free physical memory before preparing a batch. It estimates work from the number of planes in uncached solids. These examples show limits from the [resource policy](../../src/dmd/core/geometry_budget.py) and its [tests](../../tests/test_geometry_budget.py).
+
+| Available logical CPUs | Free RAM | Maximum processes, including the main process | Cache entries |
+|---:|---:|---:|---:|
+| 2 | 2 GiB | 2 | 4,096 |
+| 8 | 1 GiB | 2 | 2,048 |
+| 8 | 8 GiB | 7 | 16,384 |
+| 64 | 64 GiB | 16 | 32,768 |
+
+These are calculated limits. Actual use depends on the workload. The cache limit counts entries rather than bytes. Qt stays in the main process, which waits for geometry results. The timings below include other editing optimizations and do not isolate multicore speedup.
+
+## Mediciones históricas
+
 Antecedentes históricos medidos por separado, sin mediciones M20.4. Medianas en ms con un calentamiento y tres muestras.
 
 Post M19, dos salas y 988 obstáculos. Connect Preview 622,82 → 64,76. Picking 8,68 → 8,21. Frame con lectura sincronizada 443,96 → 211,87. Accept 1849 → 296,94. Undo 1277,48 → 214,74. Redo 1322,31 → 220,68. Se acotaron snapshots, se compartieron valores inmutables y se reutilizaron proyecciones. LRU de PlaneSolidService por planos y tolerancia de 512 a 32768 entradas según memoria, sin garantía de bytes totales.

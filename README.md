@@ -37,6 +37,12 @@ Draw a floor plan, preview its volumes and refine the resulting convex brushes i
 - Resize a passage or move a room between two opposite corridors with a reversible preview.
 - Generate experimental floor plans from a seed and export physical geometry to MAP.
 
+## Performance on different hardware
+
+DMD automatically adjusts geometry processing to **available CPU cores, free RAM and scene complexity**. Small edits stay in the main process to avoid startup overhead. For large batches of uncached brushes, DMD can distribute solid analysis across multiple cores. Both viewports reuse the results, and the cache shrinks when less memory is available.
+
+No manual tuning is required. See the [performance notes](docs/research/performance.md) for limits and measurements.
+
 ## Screenshots
 
 | SVG Design | Modular construction | Connection editing |
