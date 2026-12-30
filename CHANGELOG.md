@@ -1,30 +1,30 @@
-# Evolución
+# Changelog
 
-## Beta 0.3.0 · Modular Construction & Procedural Foundations
+## Beta 0.3.0 — Interface redesign and modular construction
 
-Beta pública con lanzador de Windows para ejecución y compilación. Consolida construcción modular, edición de conexiones, generación experimental de plantas SVG y documentación de extensibilidad. Conserva los formatos de proyecto existentes.
+[Compare the September 13, 2026 revision with the consolidated beta](https://github.com/Hexzos/doom-map-designer/compare/6e431dc9b9a87522e112050a1eda36284f8b7130...299f9fb8682187cd8b1d03fc6ed0f9e59575aa63). The September revision was the last update to the original branch after the Beta 0.2.5 tag. This section covers the work that followed through M20.
 
-## Beta 0.2.5 · Base de desarrollo
+### A new editing workflow
 
-- M20.4. Consolidación local, lanzador de escritorio, aislamiento de capturas y guías. Pendiente de publicación.
-- M20.1–M20.3.1. Acoplamiento horizontal, niveles, conexiones entre módulos existentes y prefabs físicos de un Deck. Edición limitada a enlaces restaurables.
-- M19. Edición local, perfiles, navegación contextual y conexiones protegidas. Rendimiento adaptativo posterior.
-- M17–M18. Generación determinista, propuestas, estructuras y modelado aditivo.
-- Hasta M16. Diseño vectorial, extrusión, edición física y vista 3D.
+- **Design** keeps the project hierarchy on the left and combines the shape catalog, tool settings and contextual help in the Inspector. Draw a **Box** once and assign its meaning later. **Object Type** can classify multiple shapes.
+- **Build and Precision** bring construction and detailed brush editing into the 3D workflow. Switch selection levels to work on a grouped room, a single brush or a face. Orbit the camera to inspect a placement without discarding its preview.
+- **Smaller windows** use an adaptive Inspector, toolbar overflow and viewport-sized manipulation handles. Collapse and reopen the Inspector while placing a module. Use **Cancel** to discard the proposal.
+- **Preview and feedback** let you inspect proposed geometry before accepting. Changes that invalidate the proposal require another check. Accepted edits use the document’s Undo/Redo history.
 
-Sin garantía de navegación humana ni compatibilidad universal con archivos externos.
+[Design screenshot](docs/images/design.png) · [Build screenshot](docs/images/build.png) · [Editing a connection](docs/images/edit.png)
 
-M20.4.E · Generador experimental de plantas nativas, categorías Build y manipulación de habitaciones y prefabs libres. Sin cambios de versión ni publicación.
+### From floor plan to connected spaces
 
+- **SVG and extrusion.** Generate an experimental floor plan from a repeatable seed. Review the shapes, repair supported contacts and run [Connect / Preflight](docs/user-guide/connections.md) before extrusion. The full check runs on request.
+- **Architectural tools.** Preview Box Arrays, raised floors, lowered ceilings, wall projections, supports and modular stairs. Edit dimensions, contours, vertices and faces locally.
+- **Modular construction.** Place presets in occupied projects, extend connected rooms from intact walls and branch from compatible straight corridors. Horizontal and vertical connections support multi-level layouts. Compatible networks on one Deck can be reused as prefabs.
+- **Connection editing.** Resize a passage or move a central room between two opposing corridors with [Edit Connection](docs/user-guide/edit-connection.md). Direct 3D changes require groups that can be reconstructed safely. Connectivity alone does not certify player traversal.
+- **3D authoring.** Import OBJ meshes, work with materials and place lights, player starts and Visportals. See the [performance notes](docs/research/performance.md) for the scope of adaptive processing.
 
-## M20.4.E.9
+### Running the beta
 
-Use the overflow menu (…) on narrow viewports. Collapse and reopen the Inspector without losing a placement preview. Use Cancel to discard it. Manipulator handles adapt to the viewport.
+The [Windows launcher](README.md#quick-start-on-windows) prepares a local Python environment and supports running, testing and building from source. Existing project formats are retained. See [known test failures](docs/development/testing.md) and the [milestone history](docs/milestones/history.md).
 
-## Beta 0.2.5 · refinamientos aprobados
+## Beta 0.2.5 — September 2026 baseline
 
-- E/E.9 incorporaron propuestas de plantas SVG reproducibles y un inspector adaptable.
-- F/G añadieron reparación de contactos y preflight opcional.
-- H/H.1 añadieron edición local reversible, clasificación múltiple y arrastre 3D en grupos reproducibles. Dos tramos opuestos pueden adaptarse a una sala central.
-- El árbol Project queda a la izquierda. El catálogo y los parámetros comparten el inspector. Box crea una referencia rectangular. Room y Corridor son tipos semánticos.
-- D prepara fuentes y documentación independientes. No hay publicación remota todavía.
+The [September 12 tag](https://github.com/Hexzos/doom-map-designer/tree/v0.2.5) predates the [September 13 physical CSG update](https://github.com/Hexzos/doom-map-designer/commit/6e431dc9b9a87522e112050a1eda36284f8b7130). The earlier editor already supported vector design, extrusion and physical editing. The workflow and tools described above arrived in the consolidated Beta 0.3.0.

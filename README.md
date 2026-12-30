@@ -10,6 +10,19 @@ Draw a floor plan, preview its volumes and refine the resulting convex brushes i
 
 **Beta 0.3.0** · M20 functional baseline approved. This development beta has [known test failures](docs/development/testing.md).
 
+## What changed since September 2026?
+
+**Beta 0.3.0 redesigns the editor around the viewport.** The Project tree stays on the left. The Inspector on the right brings the tool catalog and settings together. If you used Beta 0.2.5, start here.
+
+| To… | In the redesigned editor |
+|---|---|
+| Draw a room or corridor | In **Design**, draw a **Box** or another closed shape. Assign **Room** or **Corridor** with **Object Type**, then preview **Extrude**. |
+| Extend a layout | In **Build**, choose a free position for a preset or select compatible walls for **Connect Rooms**. Inspect the preview before accepting. |
+| Edit a grouped room | In **Precision**, switch from **Object** to **Brush** or **Face** to work on one component. |
+| Make space on a small screen | Collapse the Inspector during placement. Use **…** for toolbar actions that do not fit. |
+
+[Full Beta 0.3.0 changes since September 13](CHANGELOG.md) · [Quick start](#quick-start-on-windows)
+
 ## Supported targets
 
 - **Current native support** — Doom 3 is the reference game. DMD exports id Tech 4 MAP files for its toolchain.
@@ -107,7 +120,7 @@ Curves, arbitrary intersections and complex room moves have limited support. A r
 
 ## Contributing
 
-Read the [contribution guide](CONTRIBUTING.md) and [engineering rules](AGENTS.md).
+Read the [contribution guide in English](CONTRIBUTING.md#english) or [Español](CONTRIBUTING.md#español) and [engineering rules](AGENTS.md).
 
 ## License
 
